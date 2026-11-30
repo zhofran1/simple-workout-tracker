@@ -11,7 +11,7 @@ import { normalizeExerciseV1ToV2, normalizeSessionV2ToV3 } from '../database/mig
 
 const REAL_BACKUP_PATH = path.resolve(
   process.cwd(),
-  'public/assets/aistudio/latihanku-backup-2026-11-30_8c6cf0af.json'
+  'src/data/backup/fixtures/latihanku-backup-2026-11-30_8c6cf0af.json'
 );
 
 test('real personal v2 backup JSON parses, preserves all IDs/snapshots/nulls/archived, and round-trips identically', () => {
