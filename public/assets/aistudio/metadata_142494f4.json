@@ -1,0 +1,6 @@
+{
+  "name": "LatihanKu",
+  "description": "Aplikasi pelacak jadwal latihan kalistenik, martial art, dan lari berbasis kalender dengan 4 split, kustomisasi penuh, streak disiplin, BMI, dan grafik progres.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

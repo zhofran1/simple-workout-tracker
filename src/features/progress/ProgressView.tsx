@@ -1,0 +1,556 @@
+import React, { useEffect, useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { Edit3, Plus, Trash2 } from 'lucide-react';
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { progressRepository } from '../../data/repository/progressRepository';
+import { calculateBMI } from '../../core/calculators';
+import { formatDateKeyDisplay } from '../../core/dateKey';
+import { bodyMetricEntrySchema, profileGoalSchema } from '../../core/validation';
+import { formatHeight, formatWeight } from '../../core/utils';
+import type { BodyMetricEntry, UserProfileGoal } from '../../core/types';
+import {
+  Button,
+  ConfirmDialog,
+  EmptyState,
+  FieldError,
+  FieldLabel,
+  Input,
+  ModalDialog,
+  Panel,
+} from '../../components/ui/Primitives';
+
+interface ProgressViewProps {
+  todayKey: string;
+  profile: UserProfileGoal | null;
+  bodyMetrics: BodyMetricEntry[];
+}
+
+type ProfileFormInput = z.input<typeof profileGoalSchema>;
+type ProfileFormOutput = z.output<typeof profileGoalSchema>;
+type MetricFormInput = z.input<typeof bodyMetricEntrySchema>;
+type MetricFormOutput = z.output<typeof bodyMetricEntrySchema>;
+
+export const ProgressView: React.FC<ProgressViewProps> = ({
+  todayKey,
+  profile,
+  bodyMetrics,
+}) => {
+  const [profileSavedMsg, setProfileSavedMsg] = useState<string | null>(null);
+  const [metricModalOpen, setMetricModalOpen] = useState(false);
+  const [editingMetric, setEditingMetric] = useState<BodyMetricEntry | null>(null);
+  const [metricToDelete, setMetricToDelete] = useState<BodyMetricEntry | null>(null);
+
+  const profileForm = useForm<ProfileFormInput, unknown, ProfileFormOutput>({
+    resolver: zodResolver(profileGoalSchema),
+    defaultValues: {
+      displayName: profile?.displayName ?? 'Atlet Pribadi',
+      age: profile?.age ?? '',
+      currentWeightKg: profile?.currentWeightKg ?? '',
+      currentHeightCm: profile?.currentHeightCm ?? '',
+      targetWeightKg: profile?.targetWeightKg ?? '',
+      targetHeightCm: profile?.targetHeightCm ?? '',
+      targetDurationWeeks: profile?.targetDurationWeeks ?? '',
+      trackingStartDate: profile?.trackingStartDate ?? todayKey,
+    },
+  });
+
+  useEffect(() => {
+    if (profile) {
+      profileForm.reset({
+        displayName: profile.displayName,
+        age: profile.age ?? '',
+        currentWeightKg: profile.currentWeightKg ?? '',
+        currentHeightCm: profile.currentHeightCm ?? '',
+        targetWeightKg: profile.targetWeightKg ?? '',
+        targetHeightCm: profile.targetHeightCm ?? '',
+        targetDurationWeeks: profile.targetDurationWeeks ?? '',
+        trackingStartDate: profile.trackingStartDate,
+      });
+    }
+  }, [profile, profileForm]);
+
+  const onSaveProfile = async (values: ProfileFormOutput) => {
+    await progressRepository.saveProfileGoal(values);
+    setProfileSavedMsg('Profil dan target tubuh berhasil diperbarui.');
+  };
+
+  const metricForm = useForm<MetricFormInput, unknown, MetricFormOutput>({
+    resolver: zodResolver(bodyMetricEntrySchema),
+    defaultValues: {
+      dateKey: todayKey,
+      weightKg: profile?.currentWeightKg ?? undefined,
+      heightCm: profile?.currentHeightCm ?? '',
+      bodyFatPercent: '',
+      waistCm: '',
+      chestCm: '',
+      armCm: '',
+      notes: '',
+    },
+  });
+
+  const openAddMetric = () => {
+    setEditingMetric(null);
+    metricForm.reset({
+      dateKey: todayKey,
+      weightKg: bodyMetrics[0]?.weightKg ?? profile?.currentWeightKg ?? undefined,
+      heightCm: bodyMetrics[0]?.heightCm ?? profile?.currentHeightCm ?? '',
+      bodyFatPercent: '',
+      waistCm: '',
+      chestCm: '',
+      armCm: '',
+      notes: '',
+    });
+    setMetricModalOpen(true);
+  };
+
+  const openEditMetric = (entry: BodyMetricEntry) => {
+    setEditingMetric(entry);
+    metricForm.reset({
+      dateKey: entry.dateKey,
+      weightKg: entry.weightKg,
+      heightCm: entry.heightCm ?? '',
+      bodyFatPercent: entry.bodyFatPercent ?? '',
+      waistCm: entry.waistCm ?? '',
+      chestCm: entry.chestCm ?? '',
+      armCm: entry.armCm ?? '',
+      notes: entry.notes,
+    });
+    setMetricModalOpen(true);
+  };
+
+  const onSaveMetric = async (values: MetricFormOutput) => {
+    if (editingMetric) {
+      await progressRepository.updateBodyMetricEntry(editingMetric.id, values);
+    } else {
+      await progressRepository.addBodyMetricEntry(values);
+    }
+    setMetricModalOpen(false);
+  };
+
+  const latestWeight = bodyMetrics[0]?.weightKg ?? profile?.currentWeightKg ?? null;
+  const latestHeight =
+    bodyMetrics.find((m) => m.heightCm !== null)?.heightCm ?? profile?.currentHeightCm ?? null;
+
+  const bmiResult =
+    latestWeight && latestHeight && latestWeight > 0 && latestHeight > 0
+      ? calculateBMI(latestWeight, latestHeight, profile?.age)
+      : null;
+
+  const chartData = [...bodyMetrics]
+    .sort((a, b) => a.dateKey.localeCompare(b.dateKey))
+    .map((m) => ({
+      date: formatDateKeyDisplay(m.dateKey, 'd MMM'),
+      weight: m.weightKg,
+    }));
+
+  const formatCircumferences = (m: BodyMetricEntry): string => {
+    const parts: string[] = [];
+    if (m.waistCm !== null) parts.push(`P ${m.waistCm}`);
+    if (m.chestCm !== null) parts.push(`D ${m.chestCm}`);
+    if (m.armCm !== null) parts.push(`L ${m.armCm}`);
+    return parts.length > 0 ? `${parts.join(' · ')} cm` : '—';
+  };
+
+  return (
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Profile & Optional Body Targets */}
+        <Panel className="lg:col-span-7 p-6 space-y-5">
+          <div>
+            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+              Profil Dasar & Target Tubuh
+            </h2>
+            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+              Data fisik saat ini, tanggal mulai pelacakan, dan target opsional Anda.
+            </p>
+          </div>
+
+          {profileSavedMsg && (
+            <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/8 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-400">
+              {profileSavedMsg}
+            </div>
+          )}
+
+          <form onSubmit={profileForm.handleSubmit(onSaveProfile)} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <FieldLabel htmlFor="prof-name">Nama Panggilan</FieldLabel>
+                <Input id="prof-name" {...profileForm.register('displayName')} />
+                <FieldError message={profileForm.formState.errors.displayName?.message} />
+              </div>
+              <div>
+                <FieldLabel htmlFor="prof-age" hint="Opsional">
+                  Usia (tahun)
+                </FieldLabel>
+                <Input id="prof-age" type="number" {...profileForm.register('age')} />
+                <FieldError message={profileForm.formState.errors.age?.message} />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <FieldLabel htmlFor="prof-w">Berat Saat Ini (kg)</FieldLabel>
+                <Input
+                  id="prof-w"
+                  type="number"
+                  step="0.1"
+                  {...profileForm.register('currentWeightKg')}
+                />
+                <FieldError message={profileForm.formState.errors.currentWeightKg?.message} />
+              </div>
+              <div>
+                <FieldLabel htmlFor="prof-h">Tinggi Saat Ini (cm)</FieldLabel>
+                <Input
+                  id="prof-h"
+                  type="number"
+                  step="0.5"
+                  {...profileForm.register('currentHeightCm')}
+                />
+                <FieldError message={profileForm.formState.errors.currentHeightCm?.message} />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <FieldLabel htmlFor="prof-tw" hint="Opsional">
+                  Target Berat (kg)
+                </FieldLabel>
+                <Input
+                  id="prof-tw"
+                  type="number"
+                  step="0.1"
+                  {...profileForm.register('targetWeightKg')}
+                />
+                <FieldError message={profileForm.formState.errors.targetWeightKg?.message} />
+              </div>
+              <div>
+                <FieldLabel htmlFor="prof-th" hint="Opsional">
+                  Target Tinggi (cm)
+                </FieldLabel>
+                <Input
+                  id="prof-th"
+                  type="number"
+                  step="0.5"
+                  {...profileForm.register('targetHeightCm')}
+                />
+                <FieldError message={profileForm.formState.errors.targetHeightCm?.message} />
+              </div>
+              <div>
+                <FieldLabel htmlFor="prof-dur" hint="Minggu · Opsional">
+                  Durasi Target
+                </FieldLabel>
+                <Input
+                  id="prof-dur"
+                  type="number"
+                  {...profileForm.register('targetDurationWeeks')}
+                />
+                <FieldError message={profileForm.formState.errors.targetDurationWeeks?.message} />
+              </div>
+            </div>
+
+            <div>
+              <FieldLabel htmlFor="prof-start" hint="Awal perhitungan streak">
+                Tanggal Mulai Pelacakan
+              </FieldLabel>
+              <Input id="prof-start" type="date" {...profileForm.register('trackingStartDate')} />
+              <FieldError message={profileForm.formState.errors.trackingStartDate?.message} />
+            </div>
+
+            <div className="flex justify-end pt-2">
+              <Button type="submit">Simpan Profil</Button>
+            </div>
+          </form>
+        </Panel>
+
+        {/* Body Summary & Target Comparison */}
+        <Panel className="lg:col-span-5 p-6 space-y-5">
+          <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+            Ringkasan Tubuh
+          </h3>
+
+          <div className="grid grid-cols-2 gap-4 pb-4 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Berat Terakhir</p>
+              <p className="mt-1 text-2xl font-bold font-mono tabular-nums">
+                {formatWeight(latestWeight)}
+              </p>
+              {profile?.targetWeightKg && (
+                <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
+                  Target: {formatWeight(profile.targetWeightKg)}
+                </p>
+              )}
+            </div>
+            <div>
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">Tinggi Terakhir</p>
+              <p className="mt-1 text-2xl font-bold font-mono tabular-nums">
+                {formatHeight(latestHeight)}
+              </p>
+              {profile?.targetHeightCm && (
+                <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
+                  Target: {formatHeight(profile.targetHeightCm)}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {!bmiResult ? (
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              Isi berat dan tinggi badan untuk menampilkan referensi indeks massa tubuh.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              <div className="flex items-baseline justify-between">
+                <span className="text-xs text-zinc-500 dark:text-zinc-400">BMI</span>
+                <span className="text-lg font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                  {bmiResult.bmi} · {bmiResult.category}
+                </span>
+              </div>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                {bmiResult.note}
+              </p>
+            </div>
+          )}
+        </Panel>
+      </div>
+
+      {/* Simple Weight Progression Chart & Measurement History */}
+      <Panel className="overflow-hidden">
+        <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              Perkembangan & Riwayat Pengukuran ({bodyMetrics.length})
+            </h3>
+            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+              Catatan berat badan, tinggi, persentase lemak tubuh, dan lingkar tubuh.
+            </p>
+          </div>
+          <Button variant="primary" size="sm" onClick={openAddMetric}>
+            <Plus className="w-4 h-4" />
+            Catat Pengukuran
+          </Button>
+        </div>
+
+        {chartData.length >= 2 && (
+          <div className="p-5 border-b border-zinc-200 dark:border-zinc-800/80 h-60">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#27272a" opacity={0.25} />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#71717a' }} />
+                <YAxis
+                  domain={['auto', 'auto']}
+                  tick={{ fontSize: 11, fill: '#71717a' }}
+                  width={42}
+                />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#12161B',
+                    border: '1px solid #27272a',
+                    borderRadius: '8px',
+                    color: '#f4f4f5',
+                    fontSize: '12px',
+                  }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="weight"
+                  name="Berat (kg)"
+                  stroke="#10b981"
+                  strokeWidth={2.5}
+                  dot={{ r: 4 }}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+
+        {bodyMetrics.length === 0 ? (
+          <EmptyState
+            title="Belum ada riwayat pengukuran tubuh"
+            description="Tambahkan entri pengukuran pertama Anda untuk mulai mencatat perkembangan berat dan ukuran tubuh."
+            actionLabel="Catat Pengukuran Pertama"
+            onAction={openAddMetric}
+          />
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400">
+                  <th className="py-3 px-4 font-medium">Tanggal</th>
+                  <th className="py-3 px-4 font-medium text-right">Berat</th>
+                  <th className="py-3 px-4 font-medium text-right">Tinggi</th>
+                  <th className="py-3 px-4 font-medium text-right">Body Fat</th>
+                  <th className="py-3 px-4 font-medium text-right">Lingkar (P/D/L)</th>
+                  <th className="py-3 px-4 font-medium">Catatan</th>
+                  <th className="py-3 px-4 font-medium text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
+                {bodyMetrics.map((m) => (
+                  <tr key={m.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-900/40">
+                    <td className="py-3 px-4 font-medium whitespace-nowrap">
+                      {formatDateKeyDisplay(m.dateKey, 'd MMM yyyy')}
+                    </td>
+                    <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold">
+                      {formatWeight(m.weightKg)}
+                    </td>
+                    <td className="py-3 px-4 text-right font-mono tabular-nums">
+                      {formatHeight(m.heightCm)}
+                    </td>
+                    <td className="py-3 px-4 text-right font-mono tabular-nums">
+                      {m.bodyFatPercent !== null ? `${m.bodyFatPercent}%` : '—'}
+                    </td>
+                    <td className="py-3 px-4 text-right font-mono tabular-nums whitespace-nowrap">
+                      {formatCircumferences(m)}
+                    </td>
+                    <td className="py-3 px-4 text-zinc-500 dark:text-zinc-400 max-w-[200px] truncate">
+                      {m.notes || '—'}
+                    </td>
+                    <td className="py-3 px-4 text-right whitespace-nowrap">
+                      <button
+                        type="button"
+                        aria-label={`Ubah entri ${m.dateKey}`}
+                        onClick={() => openEditMetric(m)}
+                        className="p-1.5 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Hapus entri ${m.dateKey}`}
+                        onClick={() => setMetricToDelete(m)}
+                        className="p-1.5 text-rose-500 hover:text-rose-600 cursor-pointer ml-1"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Panel>
+
+      {/* Add/Edit Body Metric Modal */}
+      <ModalDialog
+        open={metricModalOpen}
+        onClose={() => setMetricModalOpen(false)}
+        title={editingMetric ? 'Ubah Catatan Pengukuran' : 'Tambah Pengukuran Tubuh'}
+      >
+        <form onSubmit={metricForm.handleSubmit(onSaveMetric)} className="space-y-4">
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <FieldLabel htmlFor="bm-date">Tanggal</FieldLabel>
+              <Input id="bm-date" type="date" {...metricForm.register('dateKey')} />
+              <FieldError message={metricForm.formState.errors.dateKey?.message} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="bm-weight">Berat Badan (kg)</FieldLabel>
+              <Input
+                id="bm-weight"
+                type="number"
+                step="0.1"
+                {...metricForm.register('weightKg')}
+              />
+              <FieldError message={metricForm.formState.errors.weightKg?.message} />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <FieldLabel htmlFor="bm-height" hint="Opsional">
+                Tinggi (cm)
+              </FieldLabel>
+              <Input
+                id="bm-height"
+                type="number"
+                step="0.5"
+                {...metricForm.register('heightCm')}
+              />
+              <FieldError message={metricForm.formState.errors.heightCm?.message} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="bm-bf" hint="Opsional">
+                Lemak Tubuh (%)
+              </FieldLabel>
+              <Input
+                id="bm-bf"
+                type="number"
+                step="0.1"
+                {...metricForm.register('bodyFatPercent')}
+              />
+              <FieldError message={metricForm.formState.errors.bodyFatPercent?.message} />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <FieldLabel htmlFor="bm-waist" hint="cm · Opsional">
+                Pinggang
+              </FieldLabel>
+              <Input id="bm-waist" type="number" step="0.5" {...metricForm.register('waistCm')} />
+              <FieldError message={metricForm.formState.errors.waistCm?.message} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="bm-chest" hint="cm · Opsional">
+                Dada
+              </FieldLabel>
+              <Input id="bm-chest" type="number" step="0.5" {...metricForm.register('chestCm')} />
+              <FieldError message={metricForm.formState.errors.chestCm?.message} />
+            </div>
+            <div>
+              <FieldLabel htmlFor="bm-arm" hint="cm · Opsional">
+                Lengan
+              </FieldLabel>
+              <Input id="bm-arm" type="number" step="0.5" {...metricForm.register('armCm')} />
+              <FieldError message={metricForm.formState.errors.armCm?.message} />
+            </div>
+          </div>
+
+          <div>
+            <FieldLabel htmlFor="bm-notes" hint="Opsional">
+              Catatan
+            </FieldLabel>
+            <Input
+              id="bm-notes"
+              placeholder="Contoh: Setelah makan / pagi hari"
+              {...metricForm.register('notes')}
+            />
+            <FieldError message={metricForm.formState.errors.notes?.message} />
+          </div>
+
+          <div className="flex justify-end gap-3 pt-2">
+            <Button variant="outline" onClick={() => setMetricModalOpen(false)}>
+              Batal
+            </Button>
+            <Button type="submit">Simpan</Button>
+          </div>
+        </form>
+      </ModalDialog>
+
+      <ConfirmDialog
+        open={!!metricToDelete}
+        onClose={() => setMetricToDelete(null)}
+        onConfirm={async () => {
+          if (metricToDelete) {
+            await progressRepository.deleteBodyMetricEntry(metricToDelete.id);
+            setMetricToDelete(null);
+          }
+        }}
+        title="Hapus Catatan Pengukuran?"
+        message={`Catatan berat ${metricToDelete?.weightKg} kg pada tanggal ${metricToDelete?.dateKey} akan dihapus permanen.`}
+        confirmLabel="Hapus Catatan"
+      />
+    </div>
+  );
+};

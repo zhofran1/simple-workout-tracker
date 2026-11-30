@@ -1,0 +1,8 @@
+{
+  "name": "LatihanKu 2.0",
+  "description": "Platform pelacakan kebugaran pribadi offline-first untuk program latihan, kalender disiplin, sesi latihan, dan progres tubuh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

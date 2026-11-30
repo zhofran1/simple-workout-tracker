@@ -1,0 +1,91 @@
+import type { BmiResult } from './types';
+
+/**
+ * Calculates Body Mass Index: BMI = Weight (kg) / Height (m)^2.
+ * Adult classifications are strictly limited to users aged >= 18 (or when age is unspecified).
+ */
+export function calculateBMI(
+  weightKg: number,
+  heightCm: number,
+  age?: number | null
+): BmiResult {
+  if (!Number.isFinite(weightKg) || weightKg <= 0) {
+    throw new Error('Berat badan harus lebih dari 0 kg.');
+  }
+  if (!Number.isFinite(heightCm) || heightCm <= 0) {
+    throw new Error('Tinggi badan harus lebih dari 0 cm.');
+  }
+
+  const heightMeters = heightCm / 100;
+  const rawBmi = weightKg / (heightMeters * heightMeters);
+  const bmi = Math.round(rawBmi * 10) / 10;
+
+  if (age !== undefined && age !== null && age < 18) {
+    return {
+      bmi,
+      category: 'Usia di bawah 18 tahun',
+      isAdultClassificationApplied: false,
+      note: 'Kategori BMI dewasa tidak diterapkan untuk usia di bawah 18 tahun karena standar pertumbuhan remaja menggunakan persentil usia dan jenis kelamin.',
+    };
+  }
+
+  let category = 'Normal';
+  if (bmi < 18.5) {
+    category = 'Berat Badan Kurang';
+  } else if (bmi < 25) {
+    category = 'Berat Badan Normal';
+  } else if (bmi < 30) {
+    category = 'Berat Badan Berlebih';
+  } else {
+    category = 'Obesitas';
+  }
+
+  return {
+    bmi,
+    category,
+    isAdultClassificationApplied: true,
+    note: 'Estimasi indeks massa tubuh bersifat informatif dan tidak menggantikan evaluasi komposisi tubuh atau saran medis profesional.',
+  };
+}
+
+export function calculateSetVolume(reps: number, weightKg: number): number {
+  if (!Number.isFinite(reps) || !Number.isFinite(weightKg)) return 0;
+  if (reps <= 0 || weightKg <= 0) return 0;
+  return Math.round(reps * weightKg * 100) / 100;
+}
+
+export function calculateSessionVolume(
+  sets: Array<{ reps: number; weightKg: number; completed?: boolean }>
+): number {
+  let total = 0;
+  for (const s of sets) {
+    if (s.completed === false) continue;
+    total += calculateSetVolume(s.reps, s.weightKg);
+  }
+  return Math.round(total * 100) / 100;
+}
+
+export function formatDurationSeconds(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const hours = Math.floor(safe / 3600);
+  const minutes = Math.floor((safe % 3600) / 60);
+  const seconds = safe % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  if (hours > 0) {
+    return `${hours}:${pad(minutes)}:${pad(seconds)}`;
+  }
+  return `${pad(minutes)}:${pad(seconds)}`;
+}
+
+export function formatDurationHuman(totalSeconds: number): string {
+  const safe = Math.max(0, Math.floor(totalSeconds));
+  const hours = Math.floor(safe / 3600);
+  const minutes = Math.floor((safe % 3600) / 60);
+  if (hours > 0) {
+    return `${hours} jam ${minutes} mnt`;
+  }
+  if (minutes > 0) {
+    return `${minutes} menit`;
+  }
+  return `${safe} detik`;
+}

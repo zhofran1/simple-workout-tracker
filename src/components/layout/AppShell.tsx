@@ -1,0 +1,230 @@
+import React, { useState } from 'react';
+import {
+  CalendarDays,
+  Download,
+  Dumbbell,
+  Play,
+  Settings,
+  TrendingUp,
+  WifiOff,
+} from 'lucide-react';
+import { formatDateKeyDisplay } from '../../core/dateKey';
+import { cn } from '../../core/utils';
+import type { NavSection } from '../../core/types';
+import { useOnlineStatus, usePWAInstall } from '../../hooks/usePWAInstall';
+import { Button, ModalDialog } from '../ui/Primitives';
+
+interface PrimaryTab {
+  id: Exclude<NavSection, 'settings'>;
+  label: string;
+  icon: React.FC<{ className?: string }>;
+}
+
+export const PRIMARY_TABS: PrimaryTab[] = [
+  { id: 'program', label: 'Program', icon: Dumbbell },
+  { id: 'calendar', label: 'Calendar', icon: CalendarDays },
+  { id: 'progress', label: 'Progress', icon: TrendingUp },
+];
+
+interface AppShellProps {
+  activeSection: NavSection;
+  onNavigate: (section: NavSection) => void;
+  todayKey: string;
+  onQuickStartWorkout: () => void;
+  hasActiveSession: boolean;
+  updateAvailable?: boolean;
+  onApplyUpdate?: () => void;
+  children: React.ReactNode;
+}
+
+export const AppShell: React.FC<AppShellProps> = ({
+  activeSection,
+  onNavigate,
+  todayKey,
+  onQuickStartWorkout,
+  hasActiveSession,
+  updateAvailable,
+  onApplyUpdate,
+  children,
+}) => {
+  const isOnline = useOnlineStatus();
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const [showIOSGuide, setShowIOSGuide] = useState(false);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
+      {/* Three-Zone Top Header */}
+      <header className="sticky top-0 z-30 h-14 sm:h-16 border-b border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-[#0F1318]/95 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto h-full px-4 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
+          {/* Zone 1: Wordmark */}
+          <a
+            href="#calendar"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('calendar');
+            }}
+            className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0"
+          >
+            LatihanKu
+          </a>
+
+          {/* Zone 2: 3 Primary Navigation Tabs (Desktop) */}
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden md:flex items-center gap-6 h-full"
+          >
+            {PRIMARY_TABS.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeSection === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => onNavigate(tab.id)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={cn(
+                    'relative h-full inline-flex items-center gap-2 px-1 text-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer',
+                    isActive
+                      ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 font-medium'
+                  )}
+                >
+                  <Icon className="w-4 h-4 shrink-0" />
+                  <span>{tab.label}</span>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600 dark:bg-emerald-400 rounded-full"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Quick Workout Action + Settings Gear */}
+          <div className="flex items-center gap-2 shrink-0">
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={onQuickStartWorkout}
+              className="h-9 sm:h-10 px-3 sm:px-4"
+            >
+              <Play className="w-3.5 h-3.5" />
+              <span>{hasActiveSession ? 'Lanjut Sesi' : 'Mulai Latihan'}</span>
+            </Button>
+
+            <button
+              type="button"
+              onClick={() =>
+                onNavigate(activeSection === 'settings' ? 'calendar' : 'settings')
+              }
+              aria-label="Pengaturan"
+              aria-current={activeSection === 'settings' ? 'page' : undefined}
+              title="Pengaturan & Cadangan"
+              className={cn(
+                'min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border transition-colors cursor-pointer shrink-0',
+                activeSection === 'settings'
+                  ? 'border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                  : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+              )}
+            >
+              <Settings className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-8 py-5 sm:py-6 pb-24 md:pb-10 space-y-5">
+        {/* Contextual Status Strip (Offline / App Update / Install) */}
+        {(!isOnline || updateAvailable || (!isInstalled && (isInstallable || isIOS))) && (
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+            <span>{formatDateKeyDisplay(todayKey)}</span>
+            <div className="flex flex-wrap items-center gap-2">
+              {!isOnline && (
+                <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-medium">
+                  <WifiOff className="w-3.5 h-3.5" />
+                  Mode Offline
+                </span>
+              )}
+              {updateAvailable && onApplyUpdate && (
+                <Button variant="outline" size="sm" onClick={onApplyUpdate}>
+                  Perbarui Aplikasi
+                </Button>
+              )}
+              {!isInstalled && isInstallable && (
+                <Button variant="outline" size="sm" onClick={install}>
+                  <Download className="w-3.5 h-3.5" />
+                  Pasang Aplikasi
+                </Button>
+              )}
+              {!isInstalled && !isInstallable && isIOS && (
+                <Button variant="outline" size="sm" onClick={() => setShowIOSGuide(true)}>
+                  <Download className="w-3.5 h-3.5" />
+                  Pasang di iOS
+                </Button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {children}
+      </main>
+
+      {/* Mobile Bottom 3-Tab Bar */}
+      <nav
+        aria-label="Navigasi seluler"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-16 border-t border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-[#0F1318]/95 backdrop-blur-md grid grid-cols-3 items-center"
+      >
+        {PRIMARY_TABS.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeSection === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => onNavigate(tab.id)}
+              aria-current={isActive ? 'page' : undefined}
+              className={cn(
+                'h-full flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors cursor-pointer',
+                isActive
+                  ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                  : 'text-zinc-500 dark:text-zinc-400'
+              )}
+            >
+              <Icon className="w-5 h-5" />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* iOS PWA Installation Guide Modal */}
+      <ModalDialog
+        open={showIOSGuide}
+        onClose={() => setShowIOSGuide(false)}
+        title="Pasang LatihanKu di iPhone / iPad"
+        description="Simpan aplikasi ke layar utama untuk akses penuh offline."
+        maxWidthClass="max-w-sm"
+      >
+        <ol className="space-y-3 text-sm text-zinc-700 dark:text-zinc-300 list-decimal pl-5">
+          <li>
+            Ketuk tombol <strong>Bagikan (Share)</strong> di bilah navigasi Safari.
+          </li>
+          <li>
+            Gulir ke bawah lalu pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong>.
+          </li>
+          <li>
+            Ketuk <strong>Tambah</strong> untuk membuka LatihanKu secara offline.
+          </li>
+        </ol>
+        <div className="mt-5 flex justify-end">
+          <Button variant="secondary" onClick={() => setShowIOSGuide(false)}>
+            Mengerti
+          </Button>
+        </div>
+      </ModalDialog>
+    </div>
+  );
+};

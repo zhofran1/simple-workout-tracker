@@ -1,0 +1,1926 @@
+{
+  "format": "latihanku-backup",
+  "backupVersion": 2,
+  "schemaVersion": 2,
+  "exportedAt": "2026-11-30T08:00:37.930Z",
+  "data": {
+    "workoutSplits": [
+      {
+        "id": "split_586b27cb-e84a-49a7-88a8-d780cb4de9ab",
+        "name": "Martial Art",
+        "color": "rose",
+        "description": "",
+        "sortOrder": 2,
+        "createdAt": "2026-11-21T14:02:19.948Z",
+        "updatedAt": "2026-11-21T14:02:19.948Z"
+      },
+      {
+        "id": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "name": "Upper / Core",
+        "color": "sky",
+        "description": "",
+        "sortOrder": 0,
+        "createdAt": "2026-11-21T13:50:36.046Z",
+        "updatedAt": "2026-11-21T13:50:36.046Z"
+      },
+      {
+        "id": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "name": "Lower / Core",
+        "color": "amber",
+        "description": "",
+        "sortOrder": 1,
+        "createdAt": "2026-11-21T13:55:28.509Z",
+        "updatedAt": "2026-11-21T13:55:28.509Z"
+      }
+    ],
+    "exerciseItems": [
+      {
+        "id": "ex_05af28ba-a696-4cf0-8b6e-2248534987c6",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "name": "Crunch",
+        "targetSets": 3,
+        "targetReps": "20",
+        "weightKg": 0,
+        "variations": [
+          {
+            "id": "var_0df67b28-eca8-4e8a-ab94-065244858cdf",
+            "name": "Reverse"
+          }
+        ],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 7,
+        "isArchived": false,
+        "createdAt": "2026-11-21T13:58:23.865Z",
+        "updatedAt": "2026-11-21T23:23:39.568Z"
+      },
+      {
+        "id": "ex_10442d67-9eec-4860-bbfe-04f113cc2476",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "name": "Crunch",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 20,
+        "variations": [
+          {
+            "id": "var_295c10c1-5733-4c27-bd8c-67abeaab5a48",
+            "name": "Reverse"
+          }
+        ],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 6,
+        "isArchived": false,
+        "createdAt": "2026-11-21T15:13:29.888Z",
+        "updatedAt": "2026-11-21T23:26:38.709Z"
+      },
+      {
+        "id": "ex_1641a56a-0bcc-42fb-a369-141813eb706e",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "name": "Bicep Curl",
+        "targetSets": 3,
+        "targetReps": "12",
+        "weightKg": 5,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 4,
+        "isArchived": true,
+        "createdAt": "2026-11-21T13:52:27.799Z",
+        "updatedAt": "2026-11-24T23:00:12.627Z"
+      },
+      {
+        "id": "ex_1645ffa9-573b-4bcf-bd78-188141cb47b5",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "name": "Lateral Raise",
+        "targetSets": 3,
+        "targetReps": "12",
+        "weightKg": 4,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 5,
+        "isArchived": false,
+        "createdAt": "2026-11-21T13:52:42.239Z",
+        "updatedAt": "2026-11-21T23:23:39.568Z"
+      },
+      {
+        "id": "ex_168d27cd-9648-43c1-9984-f4a243cd57fd",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "name": "Dumbell",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 20,
+        "variations": [
+          {
+            "id": "var_02309769-ab71-4928-83a2-43b011db59a1",
+            "name": "Row"
+          }
+        ],
+        "activeVariationId": "var_02309769-ab71-4928-83a2-43b011db59a1",
+        "notes": "",
+        "sortOrder": 3,
+        "isArchived": false,
+        "createdAt": "2026-11-21T23:23:30.013Z",
+        "updatedAt": "2026-11-21T23:23:46.791Z"
+      },
+      {
+        "id": "ex_3462e640-6631-42f1-bdfa-b040c9182c99",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "name": "Lunges",
+        "targetSets": 3,
+        "targetReps": "12",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 4,
+        "isArchived": false,
+        "createdAt": "2026-11-21T15:13:19.018Z",
+        "updatedAt": "2026-11-21T23:26:38.709Z"
+      },
+      {
+        "id": "ex_494f844d-b371-4740-ad04-44c08c362013",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "name": "Dumbell",
+        "targetSets": 3,
+        "targetReps": "12",
+        "weightKg": 5,
+        "variations": [
+          {
+            "id": "var_17de0aed-ef5b-45bb-b436-40790882b5c7",
+            "name": "Romanian Deadlift"
+          }
+        ],
+        "activeVariationId": "var_17de0aed-ef5b-45bb-b436-40790882b5c7",
+        "notes": "",
+        "sortOrder": 2,
+        "isArchived": false,
+        "createdAt": "2026-11-21T23:22:51.981Z",
+        "updatedAt": "2026-11-21T23:26:38.709Z"
+      },
+      {
+        "id": "ex_521e3fba-c4d7-4d33-ba70-caf29027f39f",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "name": "Push Up",
+        "targetSets": 3,
+        "targetReps": "12",
+        "weightKg": 0,
+        "variations": [
+          {
+            "id": "var_f6d9978c-cde2-4151-a9e0-57981ce41628",
+            "name": "Archer"
+          },
+          {
+            "id": "var_dc0b436c-bc91-4583-ba29-7253a5fd5ef2",
+            "name": "Russian"
+          },
+          {
+            "id": "var_3fa45c7a-3aaa-4678-90cf-2239a0ab5dda",
+            "name": "Tricep Extension"
+          },
+          {
+            "id": "var_b9f6b0f9-0ab3-458a-8ceb-7512f5e95342",
+            "name": "Pike"
+          },
+          {
+            "id": "var_14ed6ef5-1290-4150-a7a0-4c1f9c271565",
+            "name": "Wide"
+          },
+          {
+            "id": "var_e5ad432b-6160-4e79-8e6d-d6f896d6fb6b",
+            "name": "Diamond"
+          },
+          {
+            "id": "var_611ea219-9f61-4ea7-a9c8-be3f7e83eb96",
+            "name": "One Arm"
+          },
+          {
+            "id": "var_c0e2dd2d-4e2e-43bd-810d-aedb225c2141",
+            "name": "Fingertip"
+          }
+        ],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 0,
+        "isArchived": false,
+        "createdAt": "2026-11-21T13:50:54.413Z",
+        "updatedAt": "2026-11-21T23:23:53.499Z"
+      },
+      {
+        "id": "ex_5890adf0-59d6-4c3a-9503-535b7b0cbe45",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "name": "Calf Raise",
+        "targetSets": 3,
+        "targetReps": "20",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 1,
+        "isArchived": false,
+        "createdAt": "2026-11-21T13:56:05.478Z",
+        "updatedAt": "2026-11-21T23:26:38.709Z"
+      },
+      {
+        "id": "ex_73decc34-21b3-4f97-9c33-49f2bcf2e1b4",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "name": "Squat",
+        "targetSets": 3,
+        "targetReps": "12",
+        "weightKg": 5,
+        "variations": [
+          {
+            "id": "var_4bb17618-0eae-4488-84a6-0be9a344ba6c",
+            "name": "Jump"
+          },
+          {
+            "id": "var_2146c1ba-4a54-4cca-9339-582ec4159d79",
+            "name": "Goblet"
+          }
+        ],
+        "activeVariationId": "var_2146c1ba-4a54-4cca-9339-582ec4159d79",
+        "notes": "",
+        "sortOrder": 0,
+        "isArchived": false,
+        "createdAt": "2026-11-21T13:55:43.631Z",
+        "updatedAt": "2026-11-21T23:26:38.709Z"
+      },
+      {
+        "id": "ex_9bbc6d97-2ff1-40d7-a464-93f335b648dc",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "name": "Dips",
+        "targetSets": 3,
+        "targetReps": "12",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 2,
+        "isArchived": false,
+        "createdAt": "2026-11-21T13:51:37.618Z",
+        "updatedAt": "2026-11-21T23:23:39.568Z"
+      },
+      {
+        "id": "ex_be9581e1-9499-447c-8a5c-0ddeb37d2ae0",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "name": "Leg Raise",
+        "targetSets": 3,
+        "targetReps": "10",
+        "weightKg": 0,
+        "variations": [
+          {
+            "id": "var_94dac93d-ddba-45dc-b602-fa5f736b634a",
+            "name": "Hanging"
+          }
+        ],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 6,
+        "isArchived": false,
+        "createdAt": "2026-11-21T13:53:07.968Z",
+        "updatedAt": "2026-11-21T23:23:39.568Z"
+      },
+      {
+        "id": "ex_d76db9cb-9b6c-4e49-aeaa-b77a85a21a3f",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "name": "Leg Bridge",
+        "targetSets": 3,
+        "targetReps": "12",
+        "weightKg": 0,
+        "variations": [
+          {
+            "id": "var_d1af9ffe-a34e-462a-be77-935e2980c895",
+            "name": "Single"
+          }
+        ],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 3,
+        "isArchived": false,
+        "createdAt": "2026-11-21T15:09:23.224Z",
+        "updatedAt": "2026-11-21T23:26:38.709Z"
+      },
+      {
+        "id": "ex_dcde7af1-baff-400a-b918-ce9f2ba27187",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "name": "Leg Raise",
+        "targetSets": 3,
+        "targetReps": "10",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 5,
+        "isArchived": false,
+        "createdAt": "2026-11-21T23:25:05.572Z",
+        "updatedAt": "2026-11-21T23:26:38.709Z"
+      },
+      {
+        "id": "ex_dea33b8a-7582-4d26-965e-4c3d55d77b60",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "name": "Pull Up",
+        "targetSets": 3,
+        "targetReps": "7",
+        "weightKg": 0,
+        "variations": [
+          {
+            "id": "var_b5e51050-73eb-472a-89b9-46d3bd18773a",
+            "name": "Archer"
+          }
+        ],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 1,
+        "isArchived": false,
+        "createdAt": "2026-11-21T13:51:21.292Z",
+        "updatedAt": "2026-11-22T01:12:38.857Z"
+      }
+    ],
+    "weeklyDayRules": [
+      {
+        "dayOfWeek": 1,
+        "splitId": null,
+        "isRestDay": true,
+        "updatedAt": "2026-11-25T14:04:15.586Z"
+      },
+      {
+        "dayOfWeek": 2,
+        "splitId": "split_586b27cb-e84a-49a7-88a8-d780cb4de9ab",
+        "isRestDay": false,
+        "updatedAt": "2026-11-21T14:02:25.012Z"
+      },
+      {
+        "dayOfWeek": 3,
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "isRestDay": false,
+        "updatedAt": "2026-11-21T14:08:09.917Z"
+      },
+      {
+        "dayOfWeek": 4,
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "isRestDay": false,
+        "updatedAt": "2026-11-21T14:08:11.510Z"
+      },
+      {
+        "dayOfWeek": 5,
+        "splitId": "split_586b27cb-e84a-49a7-88a8-d780cb4de9ab",
+        "isRestDay": false,
+        "updatedAt": "2026-11-21T14:02:26.686Z"
+      },
+      {
+        "dayOfWeek": 6,
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "isRestDay": false,
+        "updatedAt": "2026-11-21T14:03:53.529Z"
+      },
+      {
+        "dayOfWeek": 7,
+        "splitId": null,
+        "isRestDay": true,
+        "updatedAt": "2026-11-21T14:50:15.673Z"
+      }
+    ],
+    "dateScheduleOverrides": [
+      {
+        "dateKey": "2026-11-23",
+        "splitId": null,
+        "isRestDay": true,
+        "note": "",
+        "expectedExerciseIdsSnapshot": [],
+        "updatedAt": "2026-11-25T09:09:12.169Z"
+      },
+      {
+        "dateKey": "2026-11-25",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "isRestDay": false,
+        "note": "",
+        "splitNameSnapshot": "Lower / Core",
+        "expectedExerciseIdsSnapshot": [
+          "ex_10442d67-9eec-4860-bbfe-04f113cc2476",
+          "ex_3462e640-6631-42f1-bdfa-b040c9182c99",
+          "ex_494f844d-b371-4740-ad04-44c08c362013",
+          "ex_5890adf0-59d6-4c3a-9503-535b7b0cbe45",
+          "ex_73decc34-21b3-4f97-9c33-49f2bcf2e1b4",
+          "ex_d76db9cb-9b6c-4e49-aeaa-b77a85a21a3f",
+          "ex_dcde7af1-baff-400a-b918-ce9f2ba27187"
+        ],
+        "updatedAt": "2026-11-25T09:08:36.326Z"
+      },
+      {
+        "dateKey": "2026-11-26",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "isRestDay": false,
+        "note": "",
+        "splitNameSnapshot": "Upper / Core",
+        "expectedExerciseIdsSnapshot": [
+          "ex_05af28ba-a696-4cf0-8b6e-2248534987c6",
+          "ex_1645ffa9-573b-4bcf-bd78-188141cb47b5",
+          "ex_168d27cd-9648-43c1-9984-f4a243cd57fd",
+          "ex_521e3fba-c4d7-4d33-ba70-caf29027f39f",
+          "ex_9bbc6d97-2ff1-40d7-a464-93f335b648dc",
+          "ex_be9581e1-9499-447c-8a5c-0ddeb37d2ae0",
+          "ex_dea33b8a-7582-4d26-965e-4c3d55d77b60"
+        ],
+        "updatedAt": "2026-11-25T09:08:54.505Z"
+      }
+    ],
+    "dailyExerciseLogs": [
+      {
+        "id": "dlog_009af734-1ba8-4ad3-bd48-7f06c7489607",
+        "dateKey": "2026-11-24",
+        "exerciseId": "ex_dcde7af1-baff-400a-b918-ce9f2ba27187",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-24T07:29:13.344Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_06cd9e26-cc80-49cf-9177-44477460391e",
+        "dateKey": "2026-11-25",
+        "exerciseId": "ex_73decc34-21b3-4f97-9c33-49f2bcf2e1b4",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": "Goblet",
+        "completed": true,
+        "completedAt": "2026-11-25T10:24:03.075Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_07e19f23-1d86-4081-9d77-1d610852f503",
+        "dateKey": "2026-11-28",
+        "exerciseId": "ex_05af28ba-a696-4cf0-8b6e-2248534987c6",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-28T10:42:01.683Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_111d9b9c-2266-4808-868d-9c6fe5a02acc",
+        "dateKey": "2026-11-25",
+        "exerciseId": "ex_d76db9cb-9b6c-4e49-aeaa-b77a85a21a3f",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-25T10:24:03.075Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_239ba631-c152-4c4c-8a99-9a4ea071deff",
+        "dateKey": "2026-11-21",
+        "exerciseId": "ex_521e3fba-c4d7-4d33-ba70-caf29027f39f",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": "Fingertip",
+        "completed": true,
+        "completedAt": "2026-11-21T15:21:07.239Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_2a23c8b5-0524-4fc9-88b4-c6733b448c4b",
+        "dateKey": "2026-11-23",
+        "exerciseId": "ex_05af28ba-a696-4cf0-8b6e-2248534987c6",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-23T10:38:38.159Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_2c17d2ae-4e4f-4aff-9d1f-723f8f547ef0",
+        "dateKey": "2026-11-24",
+        "exerciseId": "ex_494f844d-b371-4740-ad04-44c08c362013",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": "Romanian Deadlift",
+        "completed": true,
+        "completedAt": "2026-11-24T07:29:13.344Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_3c8440bb-d67c-4d6d-8f92-fe8077a45b9e",
+        "dateKey": "2026-11-24",
+        "exerciseId": "ex_73decc34-21b3-4f97-9c33-49f2bcf2e1b4",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": "Goblet",
+        "completed": true,
+        "completedAt": "2026-11-24T07:29:13.344Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_3ceb7648-c1f1-4c7e-81a2-9463e3cb78b9",
+        "dateKey": "2026-11-23",
+        "exerciseId": "ex_1641a56a-0bcc-42fb-a369-141813eb706e",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-23T10:38:38.159Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_3e31eafb-78da-4c11-b09a-3de2f2edefa5",
+        "dateKey": "2026-11-25",
+        "exerciseId": "ex_494f844d-b371-4740-ad04-44c08c362013",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": "Romanian Deadlift",
+        "completed": true,
+        "completedAt": "2026-11-25T10:24:03.075Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_5021ca3a-7790-4ec5-930b-1216724adecb",
+        "dateKey": "2026-11-21",
+        "exerciseId": "ex_be9581e1-9499-447c-8a5c-0ddeb37d2ae0",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-21T15:21:14.322Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_5ae14854-b9e7-42bc-93fe-b411a3566862",
+        "dateKey": "2026-11-24",
+        "exerciseId": "ex_5890adf0-59d6-4c3a-9503-535b7b0cbe45",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-24T07:29:13.344Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_64f92717-1caa-43b4-9617-25645d098d97",
+        "dateKey": "2026-11-21",
+        "exerciseId": "ex_05af28ba-a696-4cf0-8b6e-2248534987c6",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-21T15:21:14.785Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_653bc33f-ed70-4a8d-b904-931e138ea284",
+        "dateKey": "2026-11-23",
+        "exerciseId": "ex_168d27cd-9648-43c1-9984-f4a243cd57fd",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": "Row",
+        "completed": true,
+        "completedAt": "2026-11-23T10:38:38.159Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_660bcf41-3369-4ed5-8db7-9e49f3b768e9",
+        "dateKey": "2026-11-23",
+        "exerciseId": "ex_521e3fba-c4d7-4d33-ba70-caf29027f39f",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-23T10:38:38.159Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_662760ea-85be-4c9f-b70a-f05af940358f",
+        "dateKey": "2026-11-21",
+        "exerciseId": "ex_dea33b8a-7582-4d26-965e-4c3d55d77b60",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": "Archer",
+        "completed": true,
+        "completedAt": "2026-11-21T15:21:08.342Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_67f69da4-cea6-464c-8213-de89797f4aa9",
+        "dateKey": "2026-11-25",
+        "exerciseId": "ex_3462e640-6631-42f1-bdfa-b040c9182c99",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-25T10:24:03.075Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_6dcc550d-903d-4797-8914-fb3457635b65",
+        "dateKey": "2026-11-23",
+        "exerciseId": "ex_be9581e1-9499-447c-8a5c-0ddeb37d2ae0",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-23T10:38:38.159Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_6e1ecb0b-9bbe-4fd4-950b-1473c806b29b",
+        "dateKey": "2026-11-24",
+        "exerciseId": "ex_d76db9cb-9b6c-4e49-aeaa-b77a85a21a3f",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-24T07:29:13.344Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_77da33ad-033d-48d6-a033-d20e2dbdaba6",
+        "dateKey": "2026-11-21",
+        "exerciseId": "ex_9bbc6d97-2ff1-40d7-a464-93f335b648dc",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-21T15:21:09.577Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_78b4224e-9446-402a-af36-193bc85d3484",
+        "dateKey": "2026-11-21",
+        "exerciseId": "ex_1641a56a-0bcc-42fb-a369-141813eb706e",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-21T15:21:10.460Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_7e4f11b8-8ba6-49ae-866a-59a3893ccdb0",
+        "dateKey": "2026-11-28",
+        "exerciseId": "ex_9bbc6d97-2ff1-40d7-a464-93f335b648dc",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-28T10:42:01.683Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_7f3d59c2-135f-4513-864c-8e859794bf98",
+        "dateKey": "2026-11-28",
+        "exerciseId": "ex_dea33b8a-7582-4d26-965e-4c3d55d77b60",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-28T10:42:01.683Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_821e72fe-f2f6-4b59-82e3-8976d2e8a731",
+        "dateKey": "2026-11-21",
+        "exerciseId": "ex_168d27cd-9648-43c1-9984-f4a243cd57fd",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": "Row",
+        "completed": true,
+        "completedAt": "2026-11-21T23:29:44.037Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_8c8fff16-601a-4bf4-8027-3dc5d7489507",
+        "dateKey": "2026-11-23",
+        "exerciseId": "ex_9bbc6d97-2ff1-40d7-a464-93f335b648dc",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-23T10:38:38.159Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_90091451-c6a6-43eb-8a80-eb4986b1862e",
+        "dateKey": "2026-11-28",
+        "exerciseId": "ex_521e3fba-c4d7-4d33-ba70-caf29027f39f",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-28T10:42:01.683Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_9f5bd548-1c9f-48ad-8f4a-447347f4702a",
+        "dateKey": "2026-11-25",
+        "exerciseId": "ex_10442d67-9eec-4860-bbfe-04f113cc2476",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-25T10:24:03.075Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_a29074d8-3985-4637-bad3-075a515eb04e",
+        "dateKey": "2026-11-28",
+        "exerciseId": "ex_168d27cd-9648-43c1-9984-f4a243cd57fd",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": "Row",
+        "completed": true,
+        "completedAt": "2026-11-28T10:42:01.683Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_aa156335-1914-4f53-826d-ca3edf0d4b71",
+        "dateKey": "2026-11-25",
+        "exerciseId": "ex_dcde7af1-baff-400a-b918-ce9f2ba27187",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-25T10:24:03.075Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_b10c6cbb-c567-4ef2-9f7f-a908d836b2eb",
+        "dateKey": "2026-11-25",
+        "exerciseId": "ex_5890adf0-59d6-4c3a-9503-535b7b0cbe45",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-25T10:24:03.075Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_cef5e4e8-6d6d-4671-844b-37fea8057fbe",
+        "dateKey": "2026-11-24",
+        "exerciseId": "ex_10442d67-9eec-4860-bbfe-04f113cc2476",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-24T07:29:13.344Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_d70fb546-b7cd-4ce5-893b-1de301c06c5a",
+        "dateKey": "2026-11-23",
+        "exerciseId": "ex_dea33b8a-7582-4d26-965e-4c3d55d77b60",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-23T10:38:38.159Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_dbfc5277-3d25-4e96-8e32-067b87c167e1",
+        "dateKey": "2026-11-21",
+        "exerciseId": "ex_1645ffa9-573b-4bcf-bd78-188141cb47b5",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-21T15:21:14.501Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_dcb3980c-f55c-4b4f-b4fb-5cd450a4e360",
+        "dateKey": "2026-11-24",
+        "exerciseId": "ex_3462e640-6631-42f1-bdfa-b040c9182c99",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-24T07:29:13.344Z",
+        "notes": ""
+      },
+      {
+        "id": "dlog_f78c1d15-1ae1-492b-833c-890f463d7a15",
+        "dateKey": "2026-11-23",
+        "exerciseId": "ex_1645ffa9-573b-4bcf-bd78-188141cb47b5",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-11-23T10:38:38.159Z",
+        "notes": ""
+      }
+    ],
+    "workoutSessions": [
+      {
+        "id": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "dateKey": "2026-11-23",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "splitNameSnapshot": "Upper / Core",
+        "startedAt": "2026-11-23T09:15:45.738Z",
+        "completedAt": "2026-11-23T10:38:38.159Z",
+        "durationSeconds": 4972,
+        "totalVolumeKg": 468,
+        "notes": "",
+        "status": "completed"
+      },
+      {
+        "id": "sess_cc793558-b569-4ae2-8b69-6f9b9485eaf2",
+        "dateKey": "2026-11-27",
+        "splitId": "split_586b27cb-e84a-49a7-88a8-d780cb4de9ab",
+        "splitNameSnapshot": "Martial Art",
+        "startedAt": "2026-11-28T09:24:21.786Z",
+        "completedAt": "2026-11-28T09:24:23.506Z",
+        "durationSeconds": 1,
+        "totalVolumeKg": 0,
+        "notes": "",
+        "status": "completed"
+      },
+      {
+        "id": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "dateKey": "2026-11-28",
+        "splitId": "split_9984166d-5394-4063-937b-4ae83bb57fe4",
+        "splitNameSnapshot": "Upper / Core",
+        "startedAt": "2026-11-28T09:28:12.715Z",
+        "completedAt": "2026-11-28T10:42:01.683Z",
+        "durationSeconds": 4428,
+        "totalVolumeKg": 400,
+        "notes": "",
+        "status": "completed"
+      },
+      {
+        "id": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "dateKey": "2026-11-25",
+        "splitId": "split_f8f3f24b-9842-4b6f-8756-c4b9a8b7a7ce",
+        "splitNameSnapshot": "Lower / Core",
+        "startedAt": "2026-11-25T09:41:40.953Z",
+        "completedAt": "2026-11-25T10:24:03.075Z",
+        "durationSeconds": 2541,
+        "totalVolumeKg": 861,
+        "notes": "Teknik RDL buruk.",
+        "status": "completed"
+      }
+    ],
+    "workoutSessionExercises": [
+      {
+        "id": "sex_033b3671-5c66-4d65-9c8b-3158d863feab",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "exerciseId": "ex_5890adf0-59d6-4c3a-9503-535b7b0cbe45",
+        "exerciseNameSnapshot": "Calf Raise",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "20",
+        "sortOrder": 1,
+        "notes": ""
+      },
+      {
+        "id": "sex_156b3c59-98e4-49d1-b366-4013e5e49019",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "exerciseId": "ex_521e3fba-c4d7-4d33-ba70-caf29027f39f",
+        "exerciseNameSnapshot": "Push Up",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 0,
+        "notes": ""
+      },
+      {
+        "id": "sex_2cd4869d-24d4-43f6-b142-086027b61423",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "exerciseId": "ex_dcde7af1-baff-400a-b918-ce9f2ba27187",
+        "exerciseNameSnapshot": "Leg Raise",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "10",
+        "sortOrder": 5,
+        "notes": ""
+      },
+      {
+        "id": "sex_39b653bc-9968-4e0d-b9f2-74dc18f1a367",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "exerciseId": "ex_168d27cd-9648-43c1-9984-f4a243cd57fd",
+        "exerciseNameSnapshot": "Dumbell",
+        "variationNameSnapshot": "Row",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 3,
+        "notes": ""
+      },
+      {
+        "id": "sex_4cb6381b-b22f-4f26-a532-7c41e40bb0dc",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "exerciseId": "ex_521e3fba-c4d7-4d33-ba70-caf29027f39f",
+        "exerciseNameSnapshot": "Push Up",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 0,
+        "notes": ""
+      },
+      {
+        "id": "sex_7086571a-2b41-4d34-ac09-3505c3171e78",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "exerciseId": "ex_be9581e1-9499-447c-8a5c-0ddeb37d2ae0",
+        "exerciseNameSnapshot": "Leg Raise",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "10",
+        "sortOrder": 5,
+        "notes": ""
+      },
+      {
+        "id": "sex_77bd41aa-b1fa-4d92-93ee-6709f58978ce",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "exerciseId": "ex_9bbc6d97-2ff1-40d7-a464-93f335b648dc",
+        "exerciseNameSnapshot": "Dips",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 2,
+        "notes": ""
+      },
+      {
+        "id": "sex_77e2034a-9bed-497d-90b3-ca702e15b862",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "exerciseId": "ex_1641a56a-0bcc-42fb-a369-141813eb706e",
+        "exerciseNameSnapshot": "Bicep Curl",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 4,
+        "notes": ""
+      },
+      {
+        "id": "sex_7a354193-552c-4ac7-bf36-685fe0056d55",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "exerciseId": "ex_168d27cd-9648-43c1-9984-f4a243cd57fd",
+        "exerciseNameSnapshot": "Dumbell",
+        "variationNameSnapshot": "Row",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 3,
+        "notes": ""
+      },
+      {
+        "id": "sex_817eef10-d65b-4310-8f57-848ffcd34389",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "exerciseId": "ex_73decc34-21b3-4f97-9c33-49f2bcf2e1b4",
+        "exerciseNameSnapshot": "Squat",
+        "variationNameSnapshot": "Goblet",
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 0,
+        "notes": ""
+      },
+      {
+        "id": "sex_8aa190e4-1356-46ea-9841-c85fe90fc431",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "exerciseId": "ex_dea33b8a-7582-4d26-965e-4c3d55d77b60",
+        "exerciseNameSnapshot": "Pull Up",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "7",
+        "sortOrder": 1,
+        "notes": ""
+      },
+      {
+        "id": "sex_a0a1754f-5f4f-4973-b107-6bcbdcaa1d4c",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "exerciseId": "ex_3462e640-6631-42f1-bdfa-b040c9182c99",
+        "exerciseNameSnapshot": "Lunges",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 4,
+        "notes": ""
+      },
+      {
+        "id": "sex_a286ae3c-dbb7-412d-bbb9-e1df642d9b33",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "exerciseId": "ex_dea33b8a-7582-4d26-965e-4c3d55d77b60",
+        "exerciseNameSnapshot": "Pull Up",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "7",
+        "sortOrder": 1,
+        "notes": ""
+      },
+      {
+        "id": "sex_b93f9aeb-eb6c-4744-a594-cc710f9592d4",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "exerciseId": "ex_494f844d-b371-4740-ad04-44c08c362013",
+        "exerciseNameSnapshot": "Dumbell",
+        "variationNameSnapshot": "Romanian Deadlift",
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 2,
+        "notes": ""
+      },
+      {
+        "id": "sex_bd9542de-81d1-4c15-af76-01ad13ef31a2",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "exerciseId": "ex_1645ffa9-573b-4bcf-bd78-188141cb47b5",
+        "exerciseNameSnapshot": "Lateral Raise",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 4,
+        "notes": ""
+      },
+      {
+        "id": "sex_bff8c54a-69ed-4971-954f-07b2ac827591",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "exerciseId": "ex_be9581e1-9499-447c-8a5c-0ddeb37d2ae0",
+        "exerciseNameSnapshot": "Leg Raise",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "10",
+        "sortOrder": 6,
+        "notes": ""
+      },
+      {
+        "id": "sex_c257a070-861f-4d93-8d9b-4523f30b2c08",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "exerciseId": "ex_1645ffa9-573b-4bcf-bd78-188141cb47b5",
+        "exerciseNameSnapshot": "Lateral Raise",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 5,
+        "notes": ""
+      },
+      {
+        "id": "sex_c9bb840b-085d-49c1-9651-63ec69e9dabb",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "exerciseId": "ex_9bbc6d97-2ff1-40d7-a464-93f335b648dc",
+        "exerciseNameSnapshot": "Dips",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 2,
+        "notes": ""
+      },
+      {
+        "id": "sex_dc28f58a-4e20-4d33-8392-d98d8f683226",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "exerciseId": "ex_05af28ba-a696-4cf0-8b6e-2248534987c6",
+        "exerciseNameSnapshot": "Crunch",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "20",
+        "sortOrder": 7,
+        "notes": ""
+      },
+      {
+        "id": "sex_e42d6db6-e977-47e4-968d-a5b3cad9c651",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "exerciseId": "ex_10442d67-9eec-4860-bbfe-04f113cc2476",
+        "exerciseNameSnapshot": "Crunch",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 6,
+        "notes": ""
+      },
+      {
+        "id": "sex_e49b0016-2c2b-4979-9a80-567bb01be4ed",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "exerciseId": "ex_05af28ba-a696-4cf0-8b6e-2248534987c6",
+        "exerciseNameSnapshot": "Crunch",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "20",
+        "sortOrder": 6,
+        "notes": ""
+      },
+      {
+        "id": "sex_e6a35e6b-56cc-4892-ba9a-15af03d85f91",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "exerciseId": "ex_d76db9cb-9b6c-4e49-aeaa-b77a85a21a3f",
+        "exerciseNameSnapshot": "Leg Bridge",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "12",
+        "sortOrder": 3,
+        "notes": ""
+      }
+    ],
+    "workoutSets": [
+      {
+        "id": "set_0122f2f4-7a8e-42a2-9c4e-d30b4c079918",
+        "sessionExerciseId": "sex_e6a35e6b-56cc-4892-ba9a-15af03d85f91",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 1,
+        "reps": 27,
+        "weightKg": 3,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:43:59.996Z"
+      },
+      {
+        "id": "set_04dd1d64-bd64-4907-b05b-8f0c6a433e80",
+        "sessionExerciseId": "sex_c9bb840b-085d-49c1-9651-63ec69e9dabb",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:17:18.689Z"
+      },
+      {
+        "id": "set_064bd49a-7712-48c5-a6e7-63c2aca67968",
+        "sessionExerciseId": "sex_e42d6db6-e977-47e4-968d-a5b3cad9c651",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 3,
+        "reps": 8,
+        "weightKg": 20,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T10:11:31.052Z"
+      },
+      {
+        "id": "set_09ea6bcb-0074-4c56-9a37-2a6905ab410d",
+        "sessionExerciseId": "sex_bff8c54a-69ed-4971-954f-07b2ac827591",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 1,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:24:15.477Z"
+      },
+      {
+        "id": "set_0ce9c198-b5b5-45cc-b476-75761761a7c3",
+        "sessionExerciseId": "sex_39b653bc-9968-4e0d-b9f2-74dc18f1a367",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 2,
+        "reps": 20,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:57:27.054Z"
+      },
+      {
+        "id": "set_1106ae02-1a02-49c4-a2cb-251b9b8e9ddf",
+        "sessionExerciseId": "sex_c9bb840b-085d-49c1-9651-63ec69e9dabb",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:16:18.847Z"
+      },
+      {
+        "id": "set_13ae5be6-4d0b-4eee-b051-64ba85e29c3a",
+        "sessionExerciseId": "sex_033b3671-5c66-4d65-9c8b-3158d863feab",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 4,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T10:17:32.525Z"
+      },
+      {
+        "id": "set_16293555-f06a-4038-9f65-aad66412c866",
+        "sessionExerciseId": "sex_bd9542de-81d1-4c15-af76-01ad13ef31a2",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 4,
+        "completed": false,
+        "restSeconds": 0,
+        "completedAt": null
+      },
+      {
+        "id": "set_163ebc43-639f-48bf-a56f-48062e1e95e8",
+        "sessionExerciseId": "sex_156b3c59-98e4-49d1-b366-4013e5e49019",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:27:52.829Z"
+      },
+      {
+        "id": "set_19e6af2c-d87f-438e-89c1-62c183e7b28f",
+        "sessionExerciseId": "sex_c257a070-861f-4d93-8d9b-4523f30b2c08",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 3,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:22:38.366Z"
+      },
+      {
+        "id": "set_20a65b7f-2715-4912-9d97-5812fdd1a194",
+        "sessionExerciseId": "sex_4cb6381b-b22f-4f26-a532-7c41e40bb0dc",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 4,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T09:47:11.090Z"
+      },
+      {
+        "id": "set_228d00b3-12ed-4484-95fe-8a86dc4384ff",
+        "sessionExerciseId": "sex_817eef10-d65b-4310-8f57-848ffcd34389",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:41:48.477Z"
+      },
+      {
+        "id": "set_2b64e2af-73e6-43f1-8def-85571198ce25",
+        "sessionExerciseId": "sex_156b3c59-98e4-49d1-b366-4013e5e49019",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:27:52.203Z"
+      },
+      {
+        "id": "set_2b6ab1ce-6d85-4df9-83ec-c96ce5e327ed",
+        "sessionExerciseId": "sex_bd9542de-81d1-4c15-af76-01ad13ef31a2",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 4,
+        "completed": false,
+        "restSeconds": 0,
+        "completedAt": null
+      },
+      {
+        "id": "set_2d628383-888c-402c-a9b6-df49276a1b41",
+        "sessionExerciseId": "sex_817eef10-d65b-4310-8f57-848ffcd34389",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:41:48.257Z"
+      },
+      {
+        "id": "set_2e5bc2fa-e37c-47cd-99ed-532acf5551cc",
+        "sessionExerciseId": "sex_e6a35e6b-56cc-4892-ba9a-15af03d85f91",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 3,
+        "reps": 15,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:52:00.412Z"
+      },
+      {
+        "id": "set_2ed70582-4d8b-4e34-90ef-d6089aff770d",
+        "sessionExerciseId": "sex_4cb6381b-b22f-4f26-a532-7c41e40bb0dc",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T09:31:18.466Z"
+      },
+      {
+        "id": "set_322bd1ca-59a6-48c1-9bc5-b7afd77e615e",
+        "sessionExerciseId": "sex_7a354193-552c-4ac7-bf36-685fe0056d55",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:41:38.106Z"
+      },
+      {
+        "id": "set_32c796a1-b601-48a6-b740-943255185b85",
+        "sessionExerciseId": "sex_817eef10-d65b-4310-8f57-848ffcd34389",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:41:42.093Z"
+      },
+      {
+        "id": "set_3466934c-d360-46b4-aae9-76fdef0cbb0f",
+        "sessionExerciseId": "sex_39b653bc-9968-4e0d-b9f2-74dc18f1a367",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 1,
+        "reps": 20,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:53:16.524Z"
+      },
+      {
+        "id": "set_38317e27-4d6a-42ed-a129-db2bf246552d",
+        "sessionExerciseId": "sex_dc28f58a-4e20-4d33-8392-d98d8f683226",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 2,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:38:24.260Z"
+      },
+      {
+        "id": "set_3acdacef-6818-4607-bf72-8139c61a1421",
+        "sessionExerciseId": "sex_4cb6381b-b22f-4f26-a532-7c41e40bb0dc",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T09:32:52.346Z"
+      },
+      {
+        "id": "set_40d24bf6-5423-4fb9-b64e-edb586021d16",
+        "sessionExerciseId": "sex_a0a1754f-5f4f-4973-b107-6bcbdcaa1d4c",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T10:09:41.287Z"
+      },
+      {
+        "id": "set_4327c9b2-d36a-4ac0-a797-37f735ed6cea",
+        "sessionExerciseId": "sex_77bd41aa-b1fa-4d92-93ee-6709f58978ce",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:43:03.052Z"
+      },
+      {
+        "id": "set_44f5223e-137d-44fa-9f2f-2af23278b2d3",
+        "sessionExerciseId": "sex_39b653bc-9968-4e0d-b9f2-74dc18f1a367",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 3,
+        "reps": 20,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:03:42.616Z"
+      },
+      {
+        "id": "set_477a1163-b5e7-4b12-adca-f00aed572ff1",
+        "sessionExerciseId": "sex_b93f9aeb-eb6c-4744-a594-cc710f9592d4",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:41:51.708Z"
+      },
+      {
+        "id": "set_48c4ede0-1eaf-46f8-9231-96eae0f679df",
+        "sessionExerciseId": "sex_7a354193-552c-4ac7-bf36-685fe0056d55",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 4,
+        "reps": 10,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:41:47.497Z"
+      },
+      {
+        "id": "set_4ae906c8-ee45-43c4-b3b5-e6f8f296aecc",
+        "sessionExerciseId": "sex_2cd4869d-24d4-43f6-b142-086027b61423",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T10:23:36.296Z"
+      },
+      {
+        "id": "set_5984ea59-348e-40d9-af35-6a674105ea79",
+        "sessionExerciseId": "sex_e6a35e6b-56cc-4892-ba9a-15af03d85f91",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 2,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:48:33.118Z"
+      },
+      {
+        "id": "set_5d512dbe-0f49-407a-8e99-4e33ef22725a",
+        "sessionExerciseId": "sex_e49b0016-2c2b-4979-9a80-567bb01be4ed",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 1,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:07:50.406Z"
+      },
+      {
+        "id": "set_60c1fc29-86f7-47bc-b8fa-750645e31cd6",
+        "sessionExerciseId": "sex_dc28f58a-4e20-4d33-8392-d98d8f683226",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 1,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:34:09.470Z"
+      },
+      {
+        "id": "set_6d6f74bb-58f5-461b-8fcf-537afbfbbc7b",
+        "sessionExerciseId": "sex_e49b0016-2c2b-4979-9a80-567bb01be4ed",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 2,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:11:50.969Z"
+      },
+      {
+        "id": "set_715e3083-6dc2-4bcd-b652-a25e0a7ada8e",
+        "sessionExerciseId": "sex_b93f9aeb-eb6c-4744-a594-cc710f9592d4",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": false,
+        "restSeconds": 0,
+        "completedAt": null
+      },
+      {
+        "id": "set_71602986-2dea-4511-9ad2-428fb7532cca",
+        "sessionExerciseId": "sex_b93f9aeb-eb6c-4744-a594-cc710f9592d4",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:41:51.465Z"
+      },
+      {
+        "id": "set_73cc16d4-f948-4d5a-9f74-c6d89673dd31",
+        "sessionExerciseId": "sex_4cb6381b-b22f-4f26-a532-7c41e40bb0dc",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 5,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:06:25.332Z"
+      },
+      {
+        "id": "set_75d144fa-5b46-44a1-be59-734c2250b6f2",
+        "sessionExerciseId": "sex_a0a1754f-5f4f-4973-b107-6bcbdcaa1d4c",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:56:53.069Z"
+      },
+      {
+        "id": "set_7614f83d-0620-43b7-9762-bd86c7c47498",
+        "sessionExerciseId": "sex_e49b0016-2c2b-4979-9a80-567bb01be4ed",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 3,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:19:56.995Z"
+      },
+      {
+        "id": "set_77416bbd-c0fc-490f-b49c-519ec5a67f2c",
+        "sessionExerciseId": "sex_8aa190e4-1356-46ea-9841-c85fe90fc431",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 1,
+        "reps": 15,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:33:03.618Z"
+      },
+      {
+        "id": "set_7de36349-e019-421f-aca4-f20f87b6fcfb",
+        "sessionExerciseId": "sex_4cb6381b-b22f-4f26-a532-7c41e40bb0dc",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T09:41:56.244Z"
+      },
+      {
+        "id": "set_801da1a3-19e6-476b-838b-fd8f5ea4cc6e",
+        "sessionExerciseId": "sex_77e2034a-9bed-497d-90b3-ca702e15b862",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": false,
+        "restSeconds": 0,
+        "completedAt": null
+      },
+      {
+        "id": "set_86637341-7cb2-47d1-8c62-c801c85d6a3b",
+        "sessionExerciseId": "sex_8aa190e4-1356-46ea-9841-c85fe90fc431",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:39:51.345Z"
+      },
+      {
+        "id": "set_866800a2-f89f-4cfc-8f9c-dfd78c0fd618",
+        "sessionExerciseId": "sex_033b3671-5c66-4d65-9c8b-3158d863feab",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 1,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:41:48.831Z"
+      },
+      {
+        "id": "set_8a23839a-21c0-410f-91b7-e368a86d17ac",
+        "sessionExerciseId": "sex_7a354193-552c-4ac7-bf36-685fe0056d55",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 1,
+        "reps": 10,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:41:37.247Z"
+      },
+      {
+        "id": "set_8af803a7-10b5-4f08-b0ef-e3a7b708bc5b",
+        "sessionExerciseId": "sex_7086571a-2b41-4d34-ac09-3505c3171e78",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": false,
+        "restSeconds": 0,
+        "completedAt": null
+      },
+      {
+        "id": "set_8bdf3d88-0bab-404c-b526-284f3e1db0e4",
+        "sessionExerciseId": "sex_8aa190e4-1356-46ea-9841-c85fe90fc431",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 2,
+        "reps": 11,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:36:26.199Z"
+      },
+      {
+        "id": "set_8d624f22-2e4e-44b6-9430-b46205ea055c",
+        "sessionExerciseId": "sex_77bd41aa-b1fa-4d92-93ee-6709f58978ce",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:46:03.351Z"
+      },
+      {
+        "id": "set_8e154bb7-5d84-42fc-a3fc-eb9be35a7133",
+        "sessionExerciseId": "sex_a286ae3c-dbb7-412d-bbb9-e1df642d9b33",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 1,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T09:36:34.678Z"
+      },
+      {
+        "id": "set_8e37b2af-173c-486f-8640-cdc65896c8aa",
+        "sessionExerciseId": "sex_c9bb840b-085d-49c1-9651-63ec69e9dabb",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:21:41.353Z"
+      },
+      {
+        "id": "set_8fa08885-6547-4942-ab84-27ceb8ca9330",
+        "sessionExerciseId": "sex_c257a070-861f-4d93-8d9b-4523f30b2c08",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 3,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:17:38.126Z"
+      },
+      {
+        "id": "set_9e341f8e-5636-46e7-b0aa-f6cf40b889d9",
+        "sessionExerciseId": "sex_bd9542de-81d1-4c15-af76-01ad13ef31a2",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 4,
+        "completed": false,
+        "restSeconds": 0,
+        "completedAt": null
+      },
+      {
+        "id": "set_9e74e11a-dcd2-420d-a9af-95c0b6d5c215",
+        "sessionExerciseId": "sex_a286ae3c-dbb7-412d-bbb9-e1df642d9b33",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 3,
+        "reps": 7,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:09:12.443Z"
+      },
+      {
+        "id": "set_a133cd4c-9b28-4109-90bc-6bc8ce41dd4c",
+        "sessionExerciseId": "sex_bff8c54a-69ed-4971-954f-07b2ac827591",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:26:51.252Z"
+      },
+      {
+        "id": "set_a6cd3d23-dbdf-430f-8c25-5d7b2e16664f",
+        "sessionExerciseId": "sex_156b3c59-98e4-49d1-b366-4013e5e49019",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:29:39.467Z"
+      },
+      {
+        "id": "set_a87d2486-643a-4e30-91d9-e38978c83975",
+        "sessionExerciseId": "sex_bff8c54a-69ed-4971-954f-07b2ac827591",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:31:05.066Z"
+      },
+      {
+        "id": "set_a9c0e19f-213f-493f-9a0b-4f5b4caa4810",
+        "sessionExerciseId": "sex_2cd4869d-24d4-43f6-b142-086027b61423",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 1,
+        "reps": 13,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T10:15:57.168Z"
+      },
+      {
+        "id": "set_adc66082-5dc1-4e2b-8510-7868ebd18940",
+        "sessionExerciseId": "sex_77bd41aa-b1fa-4d92-93ee-6709f58978ce",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 3,
+        "reps": 5,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T09:50:01.938Z"
+      },
+      {
+        "id": "set_ae0d47b4-8999-4889-8920-543df3e9f5f2",
+        "sessionExerciseId": "sex_7086571a-2b41-4d34-ac09-3505c3171e78",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 1,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": false,
+        "restSeconds": 0,
+        "completedAt": null
+      },
+      {
+        "id": "set_b0943bc1-90ed-4a6e-93a8-c5fff0ecd7f9",
+        "sessionExerciseId": "sex_7a354193-552c-4ac7-bf36-685fe0056d55",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:41:37.524Z"
+      },
+      {
+        "id": "set_bbc9219d-a73b-4507-806e-f5bc5193193f",
+        "sessionExerciseId": "sex_033b3671-5c66-4d65-9c8b-3158d863feab",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 3,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:41:49.761Z"
+      },
+      {
+        "id": "set_c2b790e3-773a-482c-aa0c-138fb4adc9b9",
+        "sessionExerciseId": "sex_dc28f58a-4e20-4d33-8392-d98d8f683226",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 3,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:38:33.054Z"
+      },
+      {
+        "id": "set_c3cf5834-7766-473c-a63c-28be5fac0ff7",
+        "sessionExerciseId": "sex_77e2034a-9bed-497d-90b3-ca702e15b862",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": false,
+        "restSeconds": 0,
+        "completedAt": null
+      },
+      {
+        "id": "set_c742f067-0a29-4de3-a17f-a229f882b7cf",
+        "sessionExerciseId": "sex_033b3671-5c66-4d65-9c8b-3158d863feab",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 2,
+        "reps": 20,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T09:41:49.560Z"
+      },
+      {
+        "id": "set_c8ec5b2a-18ca-42c0-9909-16ee06fabf7c",
+        "sessionExerciseId": "sex_a286ae3c-dbb7-412d-bbb9-e1df642d9b33",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 2,
+        "reps": 7,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-28T10:04:29.543Z"
+      },
+      {
+        "id": "set_cacf6cd9-a7af-4c31-8a0c-732ea7b7a569",
+        "sessionExerciseId": "sex_2cd4869d-24d4-43f6-b142-086027b61423",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T10:19:24.316Z"
+      },
+      {
+        "id": "set_d4593b87-33f1-40bb-93da-06b62488433d",
+        "sessionExerciseId": "sex_7086571a-2b41-4d34-ac09-3505c3171e78",
+        "sessionId": "sess_d45f12af-3bda-4236-9f2c-d7b9fbe76932",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 0,
+        "completed": false,
+        "restSeconds": 0,
+        "completedAt": null
+      },
+      {
+        "id": "set_de2c1ad4-1bec-4957-a8f5-edf4a6f62ce1",
+        "sessionExerciseId": "sex_a0a1754f-5f4f-4973-b107-6bcbdcaa1d4c",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 0,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T10:04:50.001Z"
+      },
+      {
+        "id": "set_e883e533-572d-43d2-804c-668578984a27",
+        "sessionExerciseId": "sex_e42d6db6-e977-47e4-968d-a5b3cad9c651",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 1,
+        "reps": 8,
+        "weightKg": 20,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T10:03:17.462Z"
+      },
+      {
+        "id": "set_ea176b18-50c9-43c0-910b-6c5dea0674e3",
+        "sessionExerciseId": "sex_77e2034a-9bed-497d-90b3-ca702e15b862",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:08:52.373Z"
+      },
+      {
+        "id": "set_fb8e4b8b-65b2-4f59-ab9f-d93325675504",
+        "sessionExerciseId": "sex_c257a070-861f-4d93-8d9b-4523f30b2c08",
+        "sessionId": "sess_92138ec3-4529-41b8-bcef-ff223a286435",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 3,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-23T10:19:53.981Z"
+      },
+      {
+        "id": "set_fe3361f2-9b9a-40b9-817f-acd0d2f10748",
+        "sessionExerciseId": "sex_e42d6db6-e977-47e4-968d-a5b3cad9c651",
+        "sessionId": "sess_f0f1d3aa-eabd-485f-858f-c819cfd695ef",
+        "setNumber": 2,
+        "reps": 8,
+        "weightKg": 20,
+        "completed": true,
+        "restSeconds": 90,
+        "completedAt": "2026-11-25T10:07:41.941Z"
+      }
+    ],
+    "userProfileGoal": [
+      {
+        "displayName": "Atlet Pribadi",
+        "age": 15,
+        "currentWeightKg": 53.3,
+        "currentHeightCm": 171,
+        "targetWeightKg": 65,
+        "targetHeightCm": 178,
+        "targetDurationWeeks": 26,
+        "trackingStartDate": "2026-11-21",
+        "id": "default",
+        "updatedAt": "2026-11-24T23:00:37.561Z"
+      }
+    ],
+    "bodyMetricEntries": [
+      {
+        "dateKey": "2026-11-25",
+        "weightKg": 53.3,
+        "heightCm": 171,
+        "bodyFatPercent": null,
+        "waistCm": null,
+        "chestCm": null,
+        "armCm": null,
+        "notes": "",
+        "id": "metric_031dae0a-843a-4035-9469-98ea8925d2f6",
+        "createdAt": "2026-11-24T23:00:37.540Z",
+        "updatedAt": "2026-11-24T23:00:37.540Z"
+      },
+      {
+        "dateKey": "2026-11-22",
+        "weightKg": 53.3,
+        "heightCm": 171,
+        "bodyFatPercent": null,
+        "waistCm": null,
+        "chestCm": null,
+        "armCm": null,
+        "notes": "Setelah Makan",
+        "id": "metric_7d66028c-3c2e-4f15-9acb-78600691f584",
+        "createdAt": "2026-11-22T10:12:51.158Z",
+        "updatedAt": "2026-11-22T10:13:08.465Z"
+      },
+      {
+        "dateKey": "2026-11-21",
+        "weightKg": 52,
+        "heightCm": 171,
+        "bodyFatPercent": 17,
+        "waistCm": null,
+        "chestCm": null,
+        "armCm": null,
+        "notes": "",
+        "id": "metric_9a16bf8a-7a60-4852-b219-c9f61a15f8de",
+        "createdAt": "2026-11-21T13:48:46.731Z",
+        "updatedAt": "2026-11-21T13:49:34.134Z"
+      },
+      {
+        "dateKey": "2026-11-23",
+        "weightKg": 53.2,
+        "heightCm": 171,
+        "bodyFatPercent": null,
+        "waistCm": null,
+        "chestCm": null,
+        "armCm": null,
+        "notes": "",
+        "id": "metric_f0041911-cef4-444f-b1fb-df5733e34338",
+        "createdAt": "2026-11-23T10:18:51.226Z",
+        "updatedAt": "2026-11-23T10:18:51.226Z"
+      }
+    ],
+    "appSettings": [
+      {
+        "id": "default",
+        "theme": "dark",
+        "countRestDaysInDiscipline": true,
+        "defaultRestTimerSeconds": 90,
+        "backupReminderIntervalDays": 3,
+        "lastBackupAt": "2026-11-25T14:05:26.402Z",
+        "updatedAt": "2026-11-25T14:05:26.404Z"
+      }
+    ]
+  }
+}
