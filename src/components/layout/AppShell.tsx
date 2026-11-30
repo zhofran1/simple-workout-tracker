@@ -14,7 +14,7 @@ import { formatDateKeyDisplay } from '../../core/dateKey';
 import { cn } from '../../core/utils';
 import type { NavSection } from '../../core/types';
 import { useOnlineStatus, usePWAInstall } from '../../hooks/usePWAInstall';
-import { Button, ModalDialog } from '../ui/Primitives';
+import { BrandLogo, Button, ModalDialog } from '../ui/Primitives';
 
 interface PrimaryTab {
   id: Exclude<NavSection, 'settings'>;
@@ -59,16 +59,17 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Three-Zone Top Header */}
       <header className="sticky top-0 z-30 pt-safe border-b border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-[#0F1318]/95 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto h-14 sm:h-16 px-3.5 sm:px-4 lg:px-8 flex items-center justify-between gap-3 sm:gap-8">
-          {/* Zone 1: Wordmark */}
+          {/* Zone 1: Brand Logo & Wordmark */}
           <a
             href="#calendar"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('calendar');
             }}
-            className="min-h-[44px] inline-flex items-center text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0"
           >
-            LatihanKu
+            <BrandLogo className="w-7 h-7 sm:w-8 sm:h-8" />
+            <span>Dashboard</span>
           </a>
 
           {/* Zone 2: 3 Primary Navigation Tabs (Desktop) */}
@@ -250,7 +251,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       <ModalDialog
         open={showIOSGuide}
         onClose={() => setShowIOSGuide(false)}
-        title="Pasang LatihanKu di iPhone / iPad"
+        title="Pasang Dashboard di iPhone / iPad"
         description="Simpan aplikasi ke layar utama untuk akses penuh offline."
         maxWidthClass="max-w-sm"
       >
@@ -262,7 +263,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             Gulir ke bawah lalu pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong>.
           </li>
           <li>
-            Ketuk <strong>Tambah</strong> untuk membuka LatihanKu secara offline.
+            Ketuk <strong>Tambah</strong> untuk membuka Dashboard secara offline.
           </li>
         </ol>
         <div className="mt-5 flex justify-end">

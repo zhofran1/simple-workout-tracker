@@ -12,12 +12,12 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        includeAssets: ['favicon.ico', 'icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'LatihanKu 2.0',
-          short_name: 'LatihanKu',
-          description: 'Pelacak kebugaran pribadi offline-first dengan kalender disiplin, program latihan 4-split, dan analitik lokal.',
+          name: 'Dashboard',
+          short_name: 'Dashboard',
+          description: 'Dashboard kebugaran pribadi offline-first dengan kalender disiplin, program latihan, dan analitik lokal.',
           theme_color: '#0F1419',
           background_color: '#0B0E11',
           display: 'standalone',

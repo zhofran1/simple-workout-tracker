@@ -3,6 +3,26 @@ import { AnimatePresence, motion } from 'motion/react';
 import { X } from 'lucide-react';
 import { cn } from '../../core/utils';
 
+export interface BrandLogoProps {
+  className?: string;
+}
+
+export const BrandLogo: React.FC<BrandLogoProps> = ({ className }) => (
+  <svg
+    viewBox="0 0 512 512"
+    fill="none"
+    aria-hidden="true"
+    className={cn('w-7 h-7 shrink-0 rounded-lg shadow-xs', className)}
+  >
+    <rect width="512" height="512" rx="112" fill="#0F1419" />
+    <rect x="6" y="6" width="500" height="500" rx="106" stroke="#1E293B" strokeWidth="14" />
+    <rect x="88" y="88" width="154" height="194" rx="30" fill="#10B981" />
+    <rect x="88" y="310" width="154" height="114" rx="28" fill="#1E293B" />
+    <rect x="270" y="88" width="154" height="114" rx="28" fill="#F8FAFC" />
+    <rect x="270" y="230" width="154" height="194" rx="30" fill="#34D399" />
+  </svg>
+);
+
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';

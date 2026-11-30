@@ -91,14 +91,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `latihanku-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `dashboard-backup-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
       setFeedback({
         type: 'success',
-        message: 'Cadangan JSON lengkap (format latihanku-backup v2) berhasil diekspor.',
+        message: 'Cadangan JSON lengkap berhasil diekspor.',
       });
     } catch (err) {
       setFeedback({
@@ -220,7 +220,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               Backup & Restore JSON
             </h2>
             <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              Ekspor dan pulihkan seluruh data LatihanKu dengan menjaga ID, relasi, histori, catatan, dan rating.
+              Ekspor dan pulihkan seluruh data Dashboard dengan menjaga ID, relasi, histori, catatan, dan rating.
             </p>
           </div>
           <Button
@@ -242,7 +242,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0D1014] px-4 py-5 sm:py-6 text-center text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 hover:bg-emerald-500/[0.03] active:scale-[0.995] transition-all duration-150 cursor-pointer"
             >
               <Upload className="w-4 h-4 shrink-0 text-emerald-500" />
-              <span>Pilih file backup JSON LatihanKu untuk divalidasi & dipratinjau</span>
+              <span>Pilih file backup JSON Dashboard untuk divalidasi & dipratinjau</span>
               <input
                 id="backup-file-input"
                 type="file"

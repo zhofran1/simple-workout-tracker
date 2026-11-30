@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { registerSW } from 'virtual:pwa-register';
 import { AppShell } from './components/layout/AppShell';
-import { Panel } from './components/ui/Primitives';
+import { BrandLogo, Panel } from './components/ui/Primitives';
 import type { NavSection } from './core/types';
 import { settingsRepository } from './data/repository/settingsRepository';
 import { workoutRepository } from './data/repository/workoutRepository';
@@ -102,8 +102,9 @@ export default function App() {
   if (!isReady || !data || !derived) {
     return (
       <div className="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 pt-safe pb-safe bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
-        <div className="space-y-2 text-center">
-          <p className="text-sm font-semibold">LatihanKu</p>
+        <div className="space-y-2.5 text-center">
+          <BrandLogo className="w-10 h-10 mx-auto" />
+          <p className="text-sm font-semibold">Dashboard</p>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
             Memuat database lokal IndexedDB...
           </p>
