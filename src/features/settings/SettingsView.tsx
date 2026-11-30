@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   AlertTriangle,
   Download,
@@ -158,38 +159,58 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
   return (
     <div className="space-y-6">
-      {feedback && (
-        <Panel
-          className={`px-4 py-3 text-xs font-medium ${
-            feedback.type === 'success'
-              ? 'border-emerald-500/40 bg-emerald-500/8 text-emerald-700 dark:text-emerald-400'
-              : 'border-rose-500/40 bg-rose-500/8 text-rose-700 dark:text-rose-400'
-          }`}
-        >
-          {feedback.message}
-        </Panel>
-      )}
+      <AnimatePresence>
+        {feedback && (
+          <motion.div
+            key="settings-feedback"
+            initial={{ opacity: 0, y: -4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+          >
+            <Panel
+              className={`px-4 py-3 text-xs font-medium ${
+                feedback.type === 'success'
+                  ? 'border-emerald-500/40 bg-emerald-500/8 text-emerald-700 dark:text-emerald-400'
+                  : 'border-rose-500/40 bg-rose-500/8 text-rose-700 dark:text-rose-400'
+              }`}
+            >
+              {feedback.message}
+            </Panel>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
-      {lastRestoreSummary && (
-        <Panel className="p-4 text-xs space-y-2">
-          <p className="font-semibold text-zinc-900 dark:text-zinc-100">
-            Ringkasan Import Data
-          </p>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums text-zinc-600 dark:text-zinc-300">
-            <div>Split: {lastRestoreSummary.counts.splits}</div>
-            <div>Gerakan: {lastRestoreSummary.counts.exercises}</div>
-            <div>Aturan Mingguan: {lastRestoreSummary.counts.weeklyRules}</div>
-            <div>Jadwal Khusus: {lastRestoreSummary.counts.dateOverrides}</div>
-            <div>Log Harian: {lastRestoreSummary.counts.dailyLogs}</div>
-            <div>Sesi Latihan: {lastRestoreSummary.counts.workoutSessions}</div>
-            <div>Gerakan Sesi: {lastRestoreSummary.counts.workoutSessionExercises}</div>
-            <div>Set Latihan: {lastRestoreSummary.counts.workoutSets}</div>
-            <div>Profil: {lastRestoreSummary.counts.userProfileGoal}</div>
-            <div>Pengukuran: {lastRestoreSummary.counts.bodyMetrics}</div>
-            <div>Pengaturan: {lastRestoreSummary.counts.appSettings}</div>
-          </div>
-        </Panel>
-      )}
+      <AnimatePresence>
+        {lastRestoreSummary && (
+          <motion.div
+            key="restore-summary"
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 4 }}
+            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <Panel className="p-4 text-xs space-y-2">
+              <p className="font-semibold text-zinc-900 dark:text-zinc-100">
+                Ringkasan Import Data
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums text-zinc-600 dark:text-zinc-300">
+                <div>Split: {lastRestoreSummary.counts.splits}</div>
+                <div>Gerakan: {lastRestoreSummary.counts.exercises}</div>
+                <div>Aturan Mingguan: {lastRestoreSummary.counts.weeklyRules}</div>
+                <div>Jadwal Khusus: {lastRestoreSummary.counts.dateOverrides}</div>
+                <div>Log Harian: {lastRestoreSummary.counts.dailyLogs}</div>
+                <div>Sesi Latihan: {lastRestoreSummary.counts.workoutSessions}</div>
+                <div>Gerakan Sesi: {lastRestoreSummary.counts.workoutSessionExercises}</div>
+                <div>Set Latihan: {lastRestoreSummary.counts.workoutSets}</div>
+                <div>Profil: {lastRestoreSummary.counts.userProfileGoal}</div>
+                <div>Pengukuran: {lastRestoreSummary.counts.bodyMetrics}</div>
+                <div>Pengaturan: {lastRestoreSummary.counts.appSettings}</div>
+              </div>
+            </Panel>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Backup Export & Import */}
       <Panel className="p-6 space-y-5">
@@ -213,7 +234,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <FieldLabel htmlFor="backup-file-input">Impor dari File Cadangan (.json)</FieldLabel>
             <label
               htmlFor="backup-file-input"
-              className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0D1014] px-4 py-6 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 cursor-pointer"
+              className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0D1014] px-4 py-6 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 hover:bg-emerald-500/[0.03] active:scale-[0.995] transition-all duration-150 cursor-pointer"
             >
               <Upload className="w-4 h-4 text-emerald-500" />
               <span>Pilih file backup JSON LatihanKu untuk divalidasi & dipratinjau</span>

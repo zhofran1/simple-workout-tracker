@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -175,11 +176,19 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
             </p>
           </div>
 
-          {profileSavedMsg && (
-            <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/8 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-400">
-              {profileSavedMsg}
-            </div>
-          )}
+          <AnimatePresence>
+            {profileSavedMsg && (
+              <motion.div
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.16, ease: 'easeOut' }}
+                className="rounded-lg border border-emerald-500/40 bg-emerald-500/8 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-400"
+              >
+                {profileSavedMsg}
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <form onSubmit={profileForm.handleSubmit(onSaveProfile)} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -341,7 +350,12 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
         </div>
 
         {chartData.length >= 2 && (
-          <div className="p-5 border-b border-zinc-200 dark:border-zinc-800/80 h-60">
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            className="p-5 border-b border-zinc-200 dark:border-zinc-800/80 h-60"
+          >
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#27272a" opacity={0.25} />
@@ -370,7 +384,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                 />
               </LineChart>
             </ResponsiveContainer>
-          </div>
+          </motion.div>
         )}
 
         {bodyMetrics.length === 0 ? (
@@ -396,7 +410,10 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
               </thead>
               <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
                 {bodyMetrics.map((m) => (
-                  <tr key={m.id} className="hover:bg-zinc-50 dark:hover:bg-zinc-900/40">
+                  <tr
+                    key={m.id}
+                    className="hover:bg-zinc-50 dark:hover:bg-zinc-900/40 transition-colors duration-150"
+                  >
                     <td className="py-3 px-4 font-medium whitespace-nowrap">
                       {formatDateKeyDisplay(m.dateKey, 'd MMM yyyy')}
                     </td>
@@ -420,7 +437,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                         type="button"
                         aria-label={`Ubah entri ${m.dateKey}`}
                         onClick={() => openEditMetric(m)}
-                        className="p-1.5 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+                        className="inline-flex items-center justify-center rounded-lg p-2 text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
                       </button>
@@ -428,7 +445,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                         type="button"
                         aria-label={`Hapus entri ${m.dateKey}`}
                         onClick={() => setMetricToDelete(m)}
-                        className="p-1.5 text-rose-500 hover:text-rose-600 cursor-pointer ml-1"
+                        className="inline-flex items-center justify-center rounded-lg p-2 text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer ml-1"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>

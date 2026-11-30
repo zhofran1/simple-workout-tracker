@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -225,10 +226,10 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                 type="button"
                 onClick={() => setSelectedSplitId(split.id)}
                 className={cn(
-                  'h-10 px-3.5 rounded-lg border text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer',
+                  'h-10 px-3.5 rounded-lg border text-sm font-medium inline-flex items-center gap-2 transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                   isActive
-                    ? 'border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold'
-                    : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12161B] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 dark:hover:bg-zinc-800/70'
+                    ? 'border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold shadow-sm'
+                    : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12161B] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 hover:border-zinc-300 dark:hover:bg-zinc-800/70 dark:hover:border-zinc-700'
                 )}
               >
                 <span
@@ -322,7 +323,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                         : `Tutup konten split ${activeSplit.name}`
                     }
                     onClick={() => toggleSplitCollapsed(activeSplit.id)}
-                    className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                    className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
                   >
                     {isSplitCollapsed ? (
                       <ChevronDown className="w-4 h-4" />
@@ -333,79 +334,92 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                 </div>
               </div>
 
-              {!isSplitCollapsed && (splitExercises.length === 0 ? (
-                <EmptyState
-                  title="Belum ada gerakan di split ini"
-                  description="Tambahkan gerakan latihan beserta target set, repetisi, beban, dan variasinya."
-                  actionLabel="Tambah Gerakan"
-                  onAction={openCreateExercise}
-                />
-              ) : (
-                <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
-                  {splitExercises.map((ex, index) => (
-                    <div key={ex.id} className="p-5 space-y-3">
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs text-zinc-400 tabular-nums">
-                              {String(index + 1).padStart(2, '0')}.
-                            </span>
-                            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                              {ex.name}
-                            </h3>
-                          </div>
-                          <p className="mt-1 text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
-                            Target: {ex.targetSets} set × {ex.targetReps} rep · Beban {ex.weightKg} kg
-                          </p>
-                          {ex.notes && (
-                            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                              {ex.notes}
-                            </p>
-                          )}
-                        </div>
+              <AnimatePresence initial={false}>
+                {!isSplitCollapsed && (
+                  <motion.div
+                    key={`split-body-${activeSplit.id}`}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    {splitExercises.length === 0 ? (
+                      <EmptyState
+                        title="Belum ada gerakan di split ini"
+                        description="Tambahkan gerakan latihan beserta target set, repetisi, beban, dan variasinya."
+                        actionLabel="Tambah Gerakan"
+                        onAction={openCreateExercise}
+                      />
+                    ) : (
+                      <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
+                        {splitExercises.map((ex, index) => (
+                          <div
+                            key={ex.id}
+                            className="p-5 space-y-3 transition-colors duration-150 hover:bg-zinc-50/70 dark:hover:bg-white/[0.015]"
+                          >
+                            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-2">
+                                  <span className="font-mono text-xs text-zinc-400 tabular-nums">
+                                    {String(index + 1).padStart(2, '0')}.
+                                  </span>
+                                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                                    {ex.name}
+                                  </h3>
+                                </div>
+                                <p className="mt-1 text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
+                                  Target: {ex.targetSets} set × {ex.targetReps} rep · Beban {ex.weightKg} kg
+                                </p>
+                                {ex.notes && (
+                                  <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                                    {ex.notes}
+                                  </p>
+                                )}
+                              </div>
 
-                        <div className="flex items-center gap-1 shrink-0">
-                          <button
-                            type="button"
-                            disabled={index === 0}
-                            aria-label={`Naikkan urutan ${ex.name}`}
-                            onClick={() =>
-                              programRepository.reorderExercise(activeSplit.id, ex.id, 'up')
-                            }
-                            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-30 cursor-pointer"
-                          >
-                            <ArrowUp className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            disabled={index === splitExercises.length - 1}
-                            aria-label={`Turunkan urutan ${ex.name}`}
-                            onClick={() =>
-                              programRepository.reorderExercise(activeSplit.id, ex.id, 'down')
-                            }
-                            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:opacity-30 cursor-pointer"
-                          >
-                            <ArrowDown className="w-3.5 h-3.5" />
-                          </button>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            aria-label={`Edit ${ex.name}`}
-                            onClick={() => openEditExercise(ex)}
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                            Ubah
-                          </Button>
-                          <button
-                            type="button"
-                            aria-label={`Hapus ${ex.name}`}
-                            onClick={() => setExerciseToDelete(ex)}
-                            className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 cursor-pointer"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      </div>
+                              <div className="flex items-center gap-1 shrink-0">
+                                <button
+                                  type="button"
+                                  disabled={index === 0}
+                                  aria-label={`Naikkan urutan ${ex.name}`}
+                                  onClick={() =>
+                                    programRepository.reorderExercise(activeSplit.id, ex.id, 'up')
+                                  }
+                                  className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-30 cursor-pointer"
+                                >
+                                  <ArrowUp className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  disabled={index === splitExercises.length - 1}
+                                  aria-label={`Turunkan urutan ${ex.name}`}
+                                  onClick={() =>
+                                    programRepository.reorderExercise(activeSplit.id, ex.id, 'down')
+                                  }
+                                  className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-30 cursor-pointer"
+                                >
+                                  <ArrowDown className="w-3.5 h-3.5" />
+                                </button>
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  aria-label={`Edit ${ex.name}`}
+                                  onClick={() => openEditExercise(ex)}
+                                >
+                                  <Edit3 className="w-3.5 h-3.5" />
+                                  Ubah
+                                </Button>
+                                <button
+                                  type="button"
+                                  aria-label={`Hapus ${ex.name}`}
+                                  onClick={() => setExerciseToDelete(ex)}
+                                  className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </div>
 
                       {/* Variations Management */}
                       <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -475,7 +489,10 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                     </div>
                   ))}
                 </div>
-              ))}
+              )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </>
           )}
         </Panel>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig, motion } from 'motion/react';
 import { registerSW } from 'virtual:pwa-register';
 import { AppShell } from './components/layout/AppShell';
 import { Panel } from './components/ui/Primitives';
@@ -112,56 +113,65 @@ export default function App() {
   }
 
   return (
-    <AppShell
-      activeSection={activeSection}
-      onNavigate={setActiveSection}
-      todayKey={todayKey}
-      onQuickStartWorkout={handleQuickStartWorkout}
-      hasActiveSession={!!derived.inProgressSession}
-      updateAvailable={updateAvailable}
-      onApplyUpdate={() => updateFn?.()}
-    >
-      {activeSection === 'program' && (
-        <ProgramView
-          splits={data.splits}
-          exercises={data.exercises}
-          weeklyRules={data.weeklyRules}
-          dateOverrides={data.dateOverrides}
-        />
-      )}
+    <MotionConfig reducedMotion="user">
+      <AppShell
+        activeSection={activeSection}
+        onNavigate={setActiveSection}
+        todayKey={todayKey}
+        onQuickStartWorkout={handleQuickStartWorkout}
+        hasActiveSession={!!derived.inProgressSession}
+        updateAvailable={updateAvailable}
+        onApplyUpdate={() => updateFn?.()}
+      >
+        <motion.div
+          key={activeSection}
+          initial={{ opacity: 0, y: 7 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {activeSection === 'program' && (
+            <ProgramView
+              splits={data.splits}
+              exercises={data.exercises}
+              weeklyRules={data.weeklyRules}
+              dateOverrides={data.dateOverrides}
+            />
+          )}
 
-      {activeSection === 'calendar' && (
-        <CalendarView
-          todayKey={todayKey}
-          trackingStartDate={data.profile?.trackingStartDate ?? todayKey}
-          calcInput={derived.calcInput}
-          streaks={derived.streaks}
-          splits={data.splits}
-          exercises={data.exercises}
-          dateOverrides={data.dateOverrides}
-          sessions={data.workoutSessions}
-          sessionExercises={data.workoutSessionExercises}
-          sets={data.workoutSets}
-          settings={data.settings}
-        />
-      )}
+          {activeSection === 'calendar' && (
+            <CalendarView
+              todayKey={todayKey}
+              trackingStartDate={data.profile?.trackingStartDate ?? todayKey}
+              calcInput={derived.calcInput}
+              streaks={derived.streaks}
+              splits={data.splits}
+              exercises={data.exercises}
+              dateOverrides={data.dateOverrides}
+              sessions={data.workoutSessions}
+              sessionExercises={data.workoutSessionExercises}
+              sets={data.workoutSets}
+              settings={data.settings}
+            />
+          )}
 
-      {activeSection === 'progress' && (
-        <ProgressView
-          todayKey={todayKey}
-          profile={data.profile}
-          bodyMetrics={data.bodyMetrics}
-        />
-      )}
+          {activeSection === 'progress' && (
+            <ProgressView
+              todayKey={todayKey}
+              profile={data.profile}
+              bodyMetrics={data.bodyMetrics}
+            />
+          )}
 
-      {activeSection === 'settings' && (
-        <SettingsView
-          settings={data.settings}
-          metadata={data.metadata}
-          theme={theme}
-          onToggleTheme={handleToggleTheme}
-        />
-      )}
-    </AppShell>
+          {activeSection === 'settings' && (
+            <SettingsView
+              settings={data.settings}
+              metadata={data.metadata}
+              theme={theme}
+              onToggleTheme={handleToggleTheme}
+            />
+          )}
+        </motion.div>
+      </AppShell>
+    </MotionConfig>
   );
 }

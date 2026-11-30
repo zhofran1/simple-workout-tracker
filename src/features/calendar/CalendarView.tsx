@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   addDays,
   addMonths,
@@ -105,7 +106,7 @@ const RatingPicker: React.FC<{
             aria-label={`Beri rating ${star} dari 5`}
             aria-pressed={active}
             className={cn(
-              'flex items-center justify-center rounded-md transition-colors cursor-pointer',
+              'flex items-center justify-center rounded-md transition-all duration-150 hover:scale-110 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 cursor-pointer',
               size === 'md' ? 'min-h-[40px] min-w-[40px]' : 'min-h-[32px] min-w-[32px]',
               active
                 ? 'text-amber-500 hover:text-amber-400'
@@ -525,7 +526,13 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             const exVolume = calculateSessionVolume(exSets.filter((s) => s.completed));
 
             return (
-              <Panel key={sessEx.id} className="overflow-hidden">
+              <motion.div
+                key={sessEx.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <Panel className="overflow-hidden">
                 <div className="px-4 sm:px-5 py-4 border-b border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div>
                     <h3 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
@@ -553,7 +560,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     <div
                       key={setRow.id}
                       className={cn(
-                        'grid grid-cols-12 gap-2 items-center rounded-lg p-1.5',
+                        'grid grid-cols-12 gap-2 items-center rounded-lg p-1.5 transition-colors duration-150',
                         setRow.completed ? 'bg-emerald-500/8' : 'bg-zinc-50 dark:bg-[#0D1014]'
                       )}
                     >
@@ -614,7 +621,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                               : `Selesaikan set ${setRow.setNumber}`
                           }
                           className={cn(
-                            'h-11 w-full max-w-[96px] rounded-lg flex items-center justify-center gap-1 text-xs font-semibold cursor-pointer',
+                            'h-11 w-full max-w-[96px] rounded-lg flex items-center justify-center gap-1 text-xs font-semibold transition-all duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                             setRow.completed
                               ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950'
                               : 'border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#12161B] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
@@ -642,7 +649,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     </Button>
                   </div>
                 </div>
-              </Panel>
+                </Panel>
+              </motion.div>
             );
           })}
         </div>
@@ -726,23 +734,23 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     <div className="space-y-6">
       {/* Compact Streak & Period Discipline Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Panel className="p-4">
+        <Panel className="p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Streak Aktif</p>
           <p className="mt-1 text-xl font-bold font-mono tabular-nums">
             {streaks.currentStreak} hari
           </p>
         </Panel>
-        <Panel className="p-4">
+        <Panel className="p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Streak Terpanjang</p>
           <p className="mt-1 text-xl font-bold font-mono tabular-nums">
             {streaks.longestStreak} hari
           </p>
         </Panel>
-        <Panel className="p-4">
+        <Panel className="p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Disiplin Mingguan</p>
           <p className="mt-1 text-xl font-bold font-mono tabular-nums">{weekSummary.percentage}%</p>
         </Panel>
-        <Panel className="p-4">
+        <Panel className="p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Disiplin Bulanan</p>
           <p className="mt-1 text-xl font-bold font-mono tabular-nums">{monthSummary.percentage}%</p>
         </Panel>
@@ -757,7 +765,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 type="button"
                 onClick={() => navigatePeriod(-1)}
                 aria-label="Periode sebelumnya"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -770,7 +778,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 type="button"
                 onClick={() => navigatePeriod(1)}
                 aria-label="Periode berikutnya"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
+                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -793,31 +801,53 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   type="button"
                   onClick={() => setViewMode('monthly')}
                   className={cn(
-                    'px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer',
+                    'relative px-2.5 py-1 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer',
                     viewMode === 'monthly'
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm'
-                      : 'text-zinc-500 dark:text-zinc-400'
+                      ? 'text-zinc-900 dark:text-zinc-100'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
                   )}
                 >
-                  Bulanan
+                  {viewMode === 'monthly' && (
+                    <motion.span
+                      layoutId="calendar-view-mode"
+                      transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">Bulanan</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode('weekly')}
                   className={cn(
-                    'px-2.5 py-1 text-xs font-medium rounded-md cursor-pointer',
+                    'relative px-2.5 py-1 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer',
                     viewMode === 'weekly'
-                      ? 'bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-sm'
-                      : 'text-zinc-500 dark:text-zinc-400'
+                      ? 'text-zinc-900 dark:text-zinc-100'
+                      : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
                   )}
                 >
-                  Mingguan
+                  {viewMode === 'weekly' && (
+                    <motion.span
+                      layoutId="calendar-view-mode"
+                      transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">Mingguan</span>
                 </button>
               </div>
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-7 gap-1.5 text-center">
+          <motion.div
+            key={`${viewMode}-${format(cursorDate, 'yyyy-MM-dd')}`}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="mt-4 grid grid-cols-7 gap-1.5 text-center"
+          >
             {WEEKDAY_HEADERS.map((h) => (
               <div key={h} className="py-1.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                 {h}
@@ -833,18 +863,18 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
               const statusColor = (() => {
                 if (ev.status === DisciplineStatus.DISCIPLINED_WORKOUT) {
-                  return 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
+                  return 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/15';
                 }
                 if (ev.status === DisciplineStatus.DISCIPLINED_REST) {
-                  return 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300';
+                  return 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300 hover:bg-sky-500/15';
                 }
                 if (ev.status === DisciplineStatus.MISSED) {
-                  return 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300';
+                  return 'border-rose-500/35 bg-rose-500/10 text-rose-700 dark:text-rose-300 hover:bg-rose-500/15';
                 }
                 if (ev.status === DisciplineStatus.PENDING) {
-                  return 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300';
+                  return 'border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300 hover:bg-amber-500/15';
                 }
-                return 'border-zinc-200 dark:border-zinc-800/70 bg-transparent text-zinc-700 dark:text-zinc-300';
+                return 'border-zinc-200 dark:border-zinc-800/70 bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/40';
               })();
 
               return (
@@ -857,7 +887,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   }}
                   aria-label={`Tanggal ${formatDateKeyDisplay(key, 'd MMMM yyyy')}`}
                   className={cn(
-                    'min-h-[54px] sm:min-h-[64px] p-1.5 rounded-lg border flex flex-col items-start justify-between text-left cursor-pointer',
+                    'min-h-[54px] sm:min-h-[64px] p-1.5 rounded-lg border flex flex-col items-start justify-between text-left transition-all duration-150 hover:-translate-y-[1px] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                     statusColor,
                     !inCurrentMonth && 'opacity-40',
                     isSelected &&
@@ -886,7 +916,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 </button>
               );
             })}
-          </div>
+          </motion.div>
 
           <div className="mt-4 pt-3 border-t border-zinc-200 dark:border-zinc-800/80 flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-zinc-500 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1.5">
@@ -1138,7 +1168,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 : 'Minimize Riwayat Sesi Latihan'
             }
             onClick={() => setIsHistoryCollapsed((prev) => !prev)}
-            className="min-h-[36px] min-w-[36px] shrink-0 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+            className="min-h-[36px] min-w-[36px] shrink-0 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
           >
             {isHistoryCollapsed ? (
               <ChevronDown className="w-4 h-4" />
@@ -1148,112 +1178,139 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </button>
         </div>
 
-        {!isHistoryCollapsed &&
-          (completedSessions.length === 0 ? (
-            <EmptyState
-              title="Belum ada riwayat sesi latihan"
-              description="Pilih tanggal di kalender atau tekan Mulai Latihan untuk mencatat sesi latihan pertama Anda."
-            />
-          ) : (
-            <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
-              {completedSessions.map((sess) => {
-                const isExpanded = expandedHistoryId === sess.id;
-                const sessExs = sessionExercises
-                  .filter((se) => se.sessionId === sess.id)
-                  .sort((a, b) => a.sortOrder - b.sortOrder);
+        <AnimatePresence initial={false}>
+          {!isHistoryCollapsed && (
+            <motion.div
+              key="history-body"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden"
+            >
+              {completedSessions.length === 0 ? (
+                <EmptyState
+                  title="Belum ada riwayat sesi latihan"
+                  description="Pilih tanggal di kalender atau tekan Mulai Latihan untuk mencatat sesi latihan pertama Anda."
+                />
+              ) : (
+                <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
+                  {completedSessions.map((sess) => {
+                    const isExpanded = expandedHistoryId === sess.id;
+                    const sessExs = sessionExercises
+                      .filter((se) => se.sessionId === sess.id)
+                      .sort((a, b) => a.sortOrder - b.sortOrder);
 
-                return (
-                  <div key={sess.id} id={`history-sess-${sess.id}`} className="p-5 space-y-3">
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                          {sess.splitNameSnapshot}
-                        </p>
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
-                          <span>{formatDateKeyDisplay(sess.dateKey, 'EEE, d MMM yyyy')}</span>
-                          <span aria-hidden="true">·</span>
-                          <span className="inline-flex items-center gap-1 font-mono tabular-nums">
-                            <Clock className="w-3 h-3" />
-                            {formatDurationHuman(sess.durationSeconds)}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-mono tabular-nums text-emerald-600 dark:text-emerald-400 font-medium">
-                            {formatVolume(sess.totalVolumeKg)}
-                          </span>
-                        </p>
-                        {sess.notes && (
-                          <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-300">
-                            Catatan: {sess.notes}
-                          </p>
-                        )}
-                      </div>
+                    return (
+                      <div
+                        key={sess.id}
+                        id={`history-sess-${sess.id}`}
+                        className="p-5 space-y-3 transition-colors duration-150 hover:bg-zinc-50/70 dark:hover:bg-white/[0.015]"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                              {sess.splitNameSnapshot}
+                            </p>
+                            <p className="text-xs text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                              <span>{formatDateKeyDisplay(sess.dateKey, 'EEE, d MMM yyyy')}</span>
+                              <span aria-hidden="true">·</span>
+                              <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                                <Clock className="w-3 h-3" />
+                                {formatDurationHuman(sess.durationSeconds)}
+                              </span>
+                              <span aria-hidden="true">·</span>
+                              <span className="font-mono tabular-nums text-emerald-600 dark:text-emerald-400 font-medium">
+                                {formatVolume(sess.totalVolumeKg)}
+                              </span>
+                            </p>
+                            {sess.notes && (
+                              <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-300">
+                                Catatan: {sess.notes}
+                              </p>
+                            )}
+                          </div>
 
-                      <div className="flex flex-wrap items-center gap-2">
-                        <RatingPicker
-                          value={sess.rating}
-                          onChange={(r) => workoutRepository.updateSessionRating(sess.id, r)}
-                        />
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setExpandedHistoryId(isExpanded ? null : sess.id)}
-                        >
-                          {isExpanded ? 'Tutup' : 'Detail'}
-                        </Button>
-                        <button
-                          type="button"
-                          aria-label={`Hapus sesi ${sess.splitNameSnapshot}`}
-                          onClick={() => setSessionToDelete(sess)}
-                          className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-rose-500 hover:bg-rose-500/10 cursor-pointer"
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </button>
-                      </div>
-                    </div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <RatingPicker
+                              value={sess.rating}
+                              onChange={(r) => workoutRepository.updateSessionRating(sess.id, r)}
+                            />
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => setExpandedHistoryId(isExpanded ? null : sess.id)}
+                            >
+                              {isExpanded ? 'Tutup' : 'Detail'}
+                            </Button>
+                            <button
+                              type="button"
+                              aria-label={`Hapus sesi ${sess.splitNameSnapshot}`}
+                              onClick={() => setSessionToDelete(sess)}
+                              className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-rose-500 hover:bg-rose-500/10 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
 
-                    {isExpanded && (
-                      <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/70 space-y-3">
-                        {sessExs.length === 0 ? (
-                          <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                            Tidak ada detail set pada sesi ini.
-                          </p>
-                        ) : (
-                          sessExs.map((se) => {
-                            const seSets = sets
-                              .filter((s) => s.sessionExerciseId === se.id)
-                              .sort((a, b) => a.setNumber - b.setNumber);
-                            return (
-                              <div key={se.id} className="text-xs">
-                                <p className="font-semibold text-zinc-800 dark:text-zinc-200">
-                                  {se.exerciseNameSnapshot}
-                                  {se.variationNameSnapshot ? ` (${se.variationNameSnapshot})` : ''}
-                                </p>
-                                <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                                  {seSets.map((st) => (
-                                    <span
-                                      key={st.id}
-                                      className={
-                                        st.completed
-                                          ? 'text-zinc-700 dark:text-zinc-300'
-                                          : 'text-zinc-400 dark:text-zinc-500'
-                                      }
-                                    >
-                                      Set {st.setNumber}: {st.weightKg}kg × {st.reps}{' '}
-                                      {st.completed ? '✓' : '(belum)'}
-                                    </span>
-                                  ))}
-                                </div>
+                        <AnimatePresence initial={false}>
+                          {isExpanded && (
+                            <motion.div
+                              key={`detail-${sess.id}`}
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: 'auto', opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/70 space-y-3">
+                                {sessExs.length === 0 ? (
+                                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                                    Tidak ada detail set pada sesi ini.
+                                  </p>
+                                ) : (
+                                  sessExs.map((se) => {
+                                    const seSets = sets
+                                      .filter((s) => s.sessionExerciseId === se.id)
+                                      .sort((a, b) => a.setNumber - b.setNumber);
+                                    return (
+                                      <div key={se.id} className="text-xs">
+                                        <p className="font-semibold text-zinc-800 dark:text-zinc-200">
+                                          {se.exerciseNameSnapshot}
+                                          {se.variationNameSnapshot ? ` (${se.variationNameSnapshot})` : ''}
+                                        </p>
+                                        <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                                          {seSets.map((st) => (
+                                            <span
+                                              key={st.id}
+                                              className={
+                                                st.completed
+                                                  ? 'text-zinc-700 dark:text-zinc-300'
+                                                  : 'text-zinc-400 dark:text-zinc-500'
+                                              }
+                                            >
+                                              Set {st.setNumber}: {st.weightKg}kg × {st.reps}{' '}
+                                              {st.completed ? '✓' : '(belum)'}
+                                            </span>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    );
+                                  })
+                                )}
                               </div>
-                            );
-                          })
-                        )}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
                       </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
+                    );
+                  })}
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </Panel>
 
       <ConfirmDialog

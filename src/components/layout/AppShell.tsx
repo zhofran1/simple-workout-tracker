@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   CalendarDays,
   Download,
@@ -92,7 +93,9 @@ export const AppShell: React.FC<AppShellProps> = ({
                   <Icon className="w-4 h-4 shrink-0" />
                   <span>{tab.label}</span>
                   {isActive && (
-                    <span
+                    <motion.span
+                      layoutId="desktop-nav-indicator"
+                      transition={{ type: 'spring', stiffness: 460, damping: 36 }}
                       aria-hidden="true"
                       className="absolute bottom-0 left-0 right-0 h-0.5 bg-emerald-600 dark:bg-emerald-400 rounded-full"
                     />
@@ -123,10 +126,10 @@ export const AppShell: React.FC<AppShellProps> = ({
               aria-current={activeSection === 'settings' ? 'page' : undefined}
               title="Pengaturan & Cadangan"
               className={cn(
-                'min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border transition-colors cursor-pointer shrink-0',
+                'min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border transition-all duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer shrink-0',
                 activeSection === 'settings'
                   ? 'border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                  : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                  : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700'
               )}
             >
               <Settings className="w-4 h-4" />
@@ -187,12 +190,20 @@ export const AppShell: React.FC<AppShellProps> = ({
               onClick={() => onNavigate(tab.id)}
               aria-current={isActive ? 'page' : undefined}
               className={cn(
-                'h-full flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors cursor-pointer',
+                'relative h-full flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-all duration-150 active:scale-95 cursor-pointer',
                 isActive
                   ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
-                  : 'text-zinc-500 dark:text-zinc-400'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
               )}
             >
+              {isActive && (
+                <motion.span
+                  layoutId="mobile-nav-indicator"
+                  transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                  aria-hidden="true"
+                  className="absolute top-0 left-5 right-5 h-0.5 bg-emerald-600 dark:bg-emerald-400 rounded-full"
+                />
+              )}
               <Icon className="w-5 h-5" />
               <span>{tab.label}</span>
             </button>
