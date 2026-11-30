@@ -166,6 +166,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   const [cancelConfirmOpen, setCancelConfirmOpen] = useState(false);
 
   // Session history & edit state
+  const [isHistoryCollapsed, setIsHistoryCollapsed] = useState(false);
   const [expandedHistoryId, setExpandedHistoryId] = useState<string | null>(null);
   const [sessionToDelete, setSessionToDelete] = useState<WorkoutSession | null>(null);
 
@@ -1088,7 +1089,15 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => setExpandedHistoryId(sess.id)}
+                        onClick={() => {
+                          setIsHistoryCollapsed(false);
+                          setExpandedHistoryId(sess.id);
+                          window.setTimeout(() => {
+                            document
+                              .getElementById(`history-sess-${sess.id}`)
+                              ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                          }, 50);
+                        }}
                       >
                         Lihat
                       </Button>
@@ -1103,132 +1112,148 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
       {/* Workout History with Set Details & Simple Rating */}
       <Panel className="overflow-hidden">
-        <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between">
-          <div>
+        <div
+          className={cn(
+            'px-5 py-4 flex items-center justify-between gap-3',
+            !isHistoryCollapsed && 'border-b border-zinc-200 dark:border-zinc-800/80'
+          )}
+        >
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
               Riwayat Sesi Latihan ({completedSessions.length})
             </h3>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Catatan sesi, rating latihan, set, repetisi, beban, dan status penyelesaian.
-            </p>
+            {!isHistoryCollapsed && (
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                Catatan sesi, rating latihan, set, repetisi, beban, dan status penyelesaian.
+              </p>
+            )}
           </div>
+
+          <button
+            type="button"
+            aria-expanded={!isHistoryCollapsed}
+            aria-label={
+              isHistoryCollapsed
+                ? 'Buka Riwayat Sesi Latihan'
+                : 'Minimize Riwayat Sesi Latihan'
+            }
+            onClick={() => setIsHistoryCollapsed((prev) => !prev)}
+            className="min-h-[36px] min-w-[36px] shrink-0 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          >
+            {isHistoryCollapsed ? (
+              <ChevronDown className="w-4 h-4" />
+            ) : (
+              <ChevronUp className="w-4 h-4" />
+            )}
+          </button>
         </div>
 
-        {completedSessions.length === 0 ? (
-          <EmptyState
-            title="Belum ada riwayat sesi latihan"
-            description="Pilih tanggal di kalender atau tekan Mulai Latihan untuk mencatat sesi latihan pertama Anda."
-          />
-        ) : (
-          <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
-            {completedSessions.map((sess) => {
-              const isExpanded = expandedHistoryId === sess.id;
-              const sessExs = sessionExercises
-                .filter((se) => se.sessionId === sess.id)
-                .sort((a, b) => a.sortOrder - b.sortOrder);
+        {!isHistoryCollapsed &&
+          (completedSessions.length === 0 ? (
+            <EmptyState
+              title="Belum ada riwayat sesi latihan"
+              description="Pilih tanggal di kalender atau tekan Mulai Latihan untuk mencatat sesi latihan pertama Anda."
+            />
+          ) : (
+            <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
+              {completedSessions.map((sess) => {
+                const isExpanded = expandedHistoryId === sess.id;
+                const sessExs = sessionExercises
+                  .filter((se) => se.sessionId === sess.id)
+                  .sort((a, b) => a.sortOrder - b.sortOrder);
 
-              return (
-                <div key={sess.id} className="p-5 space-y-3">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                        {sess.splitNameSnapshot}
-                      </p>
-                      <p className="text-xs text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
-                        <span>{formatDateKeyDisplay(sess.dateKey, 'EEE, d MMM yyyy')}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="inline-flex items-center gap-1 font-mono tabular-nums">
-                          <Clock className="w-3 h-3" />
-                          {formatDurationHuman(sess.durationSeconds)}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span className="font-mono tabular-nums text-emerald-600 dark:text-emerald-400 font-medium">
-                          {formatVolume(sess.totalVolumeKg)}
-                        </span>
-                      </p>
-                      {sess.notes && (
-                        <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-300">
-                          Catatan: {sess.notes}
+                return (
+                  <div key={sess.id} id={`history-sess-${sess.id}`} className="p-5 space-y-3">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                          {sess.splitNameSnapshot}
                         </p>
-                      )}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2 shrink-0">
-                      <RatingPicker
-                        value={sess.rating}
-                        onChange={(r) => workoutRepository.updateSessionRating(sess.id, r)}
-                      />
-
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setExpandedHistoryId(isExpanded ? null : sess.id)}
-                      >
-                        {isExpanded ? (
-                          <>
-                            <ChevronUp className="w-3.5 h-3.5" /> Tutup
-                          </>
-                        ) : (
-                          <>
-                            <ChevronDown className="w-3.5 h-3.5" /> Rincian
-                          </>
+                        <p className="text-xs text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                          <span>{formatDateKeyDisplay(sess.dateKey, 'EEE, d MMM yyyy')}</span>
+                          <span aria-hidden="true">·</span>
+                          <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                            <Clock className="w-3 h-3" />
+                            {formatDurationHuman(sess.durationSeconds)}
+                          </span>
+                          <span aria-hidden="true">·</span>
+                          <span className="font-mono tabular-nums text-emerald-600 dark:text-emerald-400 font-medium">
+                            {formatVolume(sess.totalVolumeKg)}
+                          </span>
+                        </p>
+                        {sess.notes && (
+                          <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-300">
+                            Catatan: {sess.notes}
+                          </p>
                         )}
-                      </Button>
+                      </div>
 
-                      <button
-                        type="button"
-                        aria-label={`Hapus sesi ${sess.splitNameSnapshot}`}
-                        onClick={() => setSessionToDelete(sess)}
-                        className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-rose-500 hover:bg-rose-500/10 cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <RatingPicker
+                          value={sess.rating}
+                          onChange={(r) => workoutRepository.updateSessionRating(sess.id, r)}
+                        />
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setExpandedHistoryId(isExpanded ? null : sess.id)}
+                        >
+                          {isExpanded ? 'Tutup' : 'Detail'}
+                        </Button>
+                        <button
+                          type="button"
+                          aria-label={`Hapus sesi ${sess.splitNameSnapshot}`}
+                          onClick={() => setSessionToDelete(sess)}
+                          className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
 
-                  {isExpanded && (
-                    <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/70 space-y-3">
-                      {sessExs.length === 0 ? (
-                        <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                          Tidak ada detail set pada sesi ini.
-                        </p>
-                      ) : (
-                        sessExs.map((se) => {
-                          const seSets = sets
-                            .filter((s) => s.sessionExerciseId === se.id)
-                            .sort((a, b) => a.setNumber - b.setNumber);
-                          return (
-                            <div key={se.id} className="text-xs">
-                              <p className="font-semibold text-zinc-800 dark:text-zinc-200">
-                                {se.exerciseNameSnapshot}
-                                {se.variationNameSnapshot ? ` (${se.variationNameSnapshot})` : ''}
-                              </p>
-                              <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
-                                {seSets.map((st) => (
-                                  <span
-                                    key={st.id}
-                                    className={
-                                      st.completed
-                                        ? 'text-zinc-700 dark:text-zinc-300'
-                                        : 'text-zinc-400 dark:text-zinc-500'
-                                    }
-                                  >
-                                    Set {st.setNumber}: {st.weightKg}kg × {st.reps}{' '}
-                                    {st.completed ? '✓' : '(belum)'}
-                                  </span>
-                                ))}
+                    {isExpanded && (
+                      <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/70 space-y-3">
+                        {sessExs.length === 0 ? (
+                          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                            Tidak ada detail set pada sesi ini.
+                          </p>
+                        ) : (
+                          sessExs.map((se) => {
+                            const seSets = sets
+                              .filter((s) => s.sessionExerciseId === se.id)
+                              .sort((a, b) => a.setNumber - b.setNumber);
+                            return (
+                              <div key={se.id} className="text-xs">
+                                <p className="font-semibold text-zinc-800 dark:text-zinc-200">
+                                  {se.exerciseNameSnapshot}
+                                  {se.variationNameSnapshot ? ` (${se.variationNameSnapshot})` : ''}
+                                </p>
+                                <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                                  {seSets.map((st) => (
+                                    <span
+                                      key={st.id}
+                                      className={
+                                        st.completed
+                                          ? 'text-zinc-700 dark:text-zinc-300'
+                                          : 'text-zinc-400 dark:text-zinc-500'
+                                      }
+                                    >
+                                      Set {st.setNumber}: {st.weightKg}kg × {st.reps}{' '}
+                                      {st.completed ? '✓' : '(belum)'}
+                                    </span>
+                                  ))}
+                                </div>
                               </div>
-                            </div>
-                          );
-                        })
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
+                            );
+                          })
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
       </Panel>
 
       <ConfirmDialog

@@ -205,3 +205,38 @@ test('streaks and discipline percentages handle rest days and pending today cons
   assert.equal(firstDaySummary.pendingDays, 1);
   assert.equal(firstDaySummary.totalEvaluatedDays, 0);
 });
+
+test('scheduled rest days are automatically valid without logs, preserve streak, and unscheduled days are not treated as rest days', () => {
+  // Mon 16: workout done, Tue 17: scheduled rest (0 logs), Wed 18: workout done, Thu 19: unscheduled (0 logs)
+  const logs: DailyExerciseLog[] = [
+    makeLog('2026-11-16', 'ex1'),
+    makeLog('2026-11-16', 'ex2'),
+    makeLog('2026-11-18', 'ex1'),
+    makeLog('2026-11-18', 'ex2'),
+  ];
+  const input: DisciplineCalculatorInput = {
+    splits: baseSplits,
+    exercises: baseExercises,
+    weeklyRules: baseRules,
+    dateOverrides: [],
+    dailyLogs: logs,
+    countRestDaysInDiscipline: true,
+  };
+
+  const tuesdayRest = evaluateDayDiscipline('2026-11-17', '2026-11-19', input);
+  assert.equal(tuesdayRest.isRestDay, true);
+  assert.equal(tuesdayRest.status, DisciplineStatus.DISCIPLINED_REST);
+  assert.equal(tuesdayRest.completedExerciseCount, 0);
+
+  const thursdayUnscheduled = evaluateDayDiscipline('2026-11-19', '2026-11-19', input);
+  assert.equal(thursdayUnscheduled.isRestDay, false);
+  assert.equal(thursdayUnscheduled.status, null);
+
+  const streaks = calculateStreaks('2026-11-16', '2026-11-19', input);
+  assert.equal(streaks.currentStreak, 3);
+
+  const summary = calculateDisciplineSummary('2026-11-16', '2026-11-19', '2026-11-19', input);
+  assert.equal(summary.disciplinedWorkouts, 2);
+  assert.equal(summary.disciplinedRestDays, 1);
+  assert.equal(summary.percentage, 100);
+});

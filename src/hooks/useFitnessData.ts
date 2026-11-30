@@ -118,7 +118,7 @@ export function useFitnessData() {
       dateOverrides: raw.dateOverrides,
       dailyLogs: raw.dailyLogs,
       workoutSessions: raw.workoutSessions,
-      countRestDaysInDiscipline: raw.settings?.countRestDaysInDiscipline ?? true,
+      countRestDaysInDiscipline: true,
     };
 
     const todayEval = evaluateDayDiscipline(todayKey, todayKey, calcInput);

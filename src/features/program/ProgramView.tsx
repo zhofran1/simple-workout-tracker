@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowDown, ArrowUp, CalendarPlus, Edit3, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, CalendarPlus, ChevronDown, ChevronUp, Edit3, Plus, Trash2 } from 'lucide-react';
 import { programRepository } from '../../data/repository/programRepository';
 import { formatDateKeyDisplay, todayDateKey } from '../../core/dateKey';
 import { exerciseFormSchema, splitFormSchema } from '../../core/validation';
@@ -51,6 +51,10 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
     ? selectedSplitId
     : splits[0]?.id ?? '';
   const activeSplit = splits.find((s) => s.id === activeSplitId) ?? null;
+  const [collapsedSplits, setCollapsedSplits] = useState<Record<string, boolean>>({});
+  const isSplitCollapsed = activeSplit ? Boolean(collapsedSplits[activeSplit.id]) : false;
+  const toggleSplitCollapsed = (splitId: string) =>
+    setCollapsedSplits((prev) => ({ ...prev, [splitId]: !prev[splitId] }));
 
   const [splitModalOpen, setSplitModalOpen] = useState(false);
   const [editingSplit, setEditingSplit] = useState<WorkoutSplit | null>(null);
@@ -257,20 +261,30 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
             />
           ) : (
             <>
-              <div className="px-5 py-4 border-b border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
+              <div
+                className={cn(
+                  'px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3',
+                  !isSplitCollapsed && 'border-b border-zinc-200 dark:border-zinc-800/80'
+                )}
+              >
+                <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <span
                       className={cn(
-                        'w-2.5 h-2.5 rounded-full',
+                        'w-2.5 h-2.5 rounded-full shrink-0',
                         SPLIT_COLOR_TOKENS[activeSplit.color]?.dot ?? 'bg-zinc-500'
                       )}
                     />
                     <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
                       {activeSplit.name}
                     </h2>
+                    {isSplitCollapsed && (
+                      <span className="text-xs font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
+                        · {splitExercises.length} gerakan
+                      </span>
+                    )}
                   </div>
-                  {activeSplit.description && (
+                  {!isSplitCollapsed && activeSplit.description && (
                     <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
                       {activeSplit.description}
                     </p>
@@ -278,27 +292,48 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <Button variant="outline" size="sm" onClick={() => openEditSplit(activeSplit)}>
-                    <Edit3 className="w-3.5 h-3.5" />
-                    Ubah Split
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    aria-label={`Hapus split ${activeSplit.name}`}
-                    onClick={() => setSplitToDelete(activeSplit)}
-                    className="text-rose-600 dark:text-rose-400"
+                  {!isSplitCollapsed && (
+                    <>
+                      <Button variant="outline" size="sm" onClick={() => openEditSplit(activeSplit)}>
+                        <Edit3 className="w-3.5 h-3.5" />
+                        Ubah Split
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        aria-label={`Hapus split ${activeSplit.name}`}
+                        onClick={() => setSplitToDelete(activeSplit)}
+                        className="text-rose-600 dark:text-rose-400"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </Button>
+                      <Button variant="primary" size="sm" onClick={openCreateExercise}>
+                        <Plus className="w-3.5 h-3.5" />
+                        Tambah Gerakan
+                      </Button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    aria-expanded={!isSplitCollapsed}
+                    aria-label={
+                      isSplitCollapsed
+                        ? `Buka konten split ${activeSplit.name}`
+                        : `Tutup konten split ${activeSplit.name}`
+                    }
+                    onClick={() => toggleSplitCollapsed(activeSplit.id)}
+                    className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
                   >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </Button>
-                  <Button variant="primary" size="sm" onClick={openCreateExercise}>
-                    <Plus className="w-3.5 h-3.5" />
-                    Tambah Gerakan
-                  </Button>
+                    {isSplitCollapsed ? (
+                      <ChevronDown className="w-4 h-4" />
+                    ) : (
+                      <ChevronUp className="w-4 h-4" />
+                    )}
+                  </button>
                 </div>
               </div>
 
-              {splitExercises.length === 0 ? (
+              {!isSplitCollapsed && (splitExercises.length === 0 ? (
                 <EmptyState
                   title="Belum ada gerakan di split ini"
                   description="Tambahkan gerakan latihan beserta target set, repetisi, beban, dan variasinya."
@@ -440,7 +475,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                     </div>
                   ))}
                 </div>
-              )}
+              ))}
             </>
           )}
         </Panel>

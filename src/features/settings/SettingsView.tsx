@@ -305,28 +305,6 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </Button>
             </div>
 
-            <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800/80 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">
-                  Hitung Hari Istirahat dalam Disiplin
-                </p>
-                <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Hari istirahat terjadwal ikut dihitung dalam streak.
-                </p>
-              </div>
-              <input
-                type="checkbox"
-                aria-label="Hitung hari istirahat dalam disiplin"
-                className="h-5 w-5 accent-emerald-600 cursor-pointer"
-                checked={settings?.countRestDaysInDiscipline ?? true}
-                onChange={(e) =>
-                  settingsRepository.updateAppSettings({
-                    countRestDaysInDiscipline: e.target.checked,
-                  })
-                }
-              />
-            </div>
-
             <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800/80">
               <FieldLabel htmlFor="set-rest">Timer Istirahat Default (detik)</FieldLabel>
               <Input
