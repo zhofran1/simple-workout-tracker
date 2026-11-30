@@ -88,8 +88,8 @@ export default function App() {
 
   if (initError) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
-        <Panel className="max-w-md w-full p-6 space-y-3">
+      <div className="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 pt-safe pb-safe bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
+        <Panel className="max-w-md w-full p-5 sm:p-6 space-y-3">
           <h1 className="text-base font-semibold text-rose-600 dark:text-rose-400">
             Gagal Memuat Database Lokal
           </h1>
@@ -101,7 +101,7 @@ export default function App() {
 
   if (!isReady || !data || !derived) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6 bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
+      <div className="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 pt-safe pb-safe bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
         <div className="space-y-2 text-center">
           <p className="text-sm font-semibold">LatihanKu</p>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">

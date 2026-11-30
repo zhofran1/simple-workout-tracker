@@ -30,9 +30,9 @@ export const Button: React.FC<ButtonProps> = ({
   };
 
   const sizes: Record<NonNullable<ButtonProps['size']>, string> = {
-    sm: 'h-9 px-3 text-xs rounded-lg',
-    md: 'h-11 px-4 text-sm rounded-lg',
-    lg: 'h-12 px-5 text-sm rounded-xl',
+    sm: 'min-h-[44px] sm:min-h-0 h-11 sm:h-9 px-3.5 sm:px-3 text-xs rounded-lg',
+    md: 'min-h-[44px] h-11 px-4 text-sm rounded-lg',
+    lg: 'min-h-[48px] h-12 px-5 text-sm rounded-xl',
   };
 
   return (
@@ -88,7 +88,7 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      'w-full h-11 rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-[#0D1014] px-3 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500',
+      'w-full min-h-[44px] h-11 rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-[#0D1014] px-3 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500',
       className
     )}
     {...props}
@@ -103,7 +103,7 @@ export const Select = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      'w-full h-11 rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-[#0D1014] px-3 text-sm text-zinc-900 dark:text-zinc-100 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500 cursor-pointer',
+      'w-full min-h-[44px] h-11 rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-[#0D1014] px-3 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500 cursor-pointer',
       className
     )}
     {...props}
@@ -120,7 +120,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      'w-full rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-[#0D1014] px-3 py-2.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500',
+      'w-full rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-[#0D1014] px-3 py-2.5 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500',
       className
     )}
     {...props}
@@ -181,12 +181,16 @@ export const ModalDialog: React.FC<{
             exit={{ opacity: 0, scale: 0.97, y: 6 }}
             transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
-              'relative z-10 w-full rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12161B] shadow-2xl max-h-[90vh] overflow-y-auto',
+              'relative z-10 w-full rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12161B] shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain',
               maxWidthClass
             )}
           >
-            <div className="flex items-start justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800/80 px-5 py-4">
-              <div>
+            <div
+              aria-hidden="true"
+              className="sm:hidden w-10 h-1 rounded-full bg-zinc-300 dark:bg-zinc-700 mx-auto mt-2.5"
+            />
+            <div className="flex items-start justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800/80 px-4 sm:px-5 py-3.5 sm:py-4">
+              <div className="min-w-0">
                 <h2 id="modal-title" className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
                   {title}
                 </h2>
@@ -198,12 +202,14 @@ export const ModalDialog: React.FC<{
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup dialog"
-                className="min-h-[40px] min-w-[40px] -mr-2 -mt-1 flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
+                className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] -mr-2 -mt-1 flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-5">{children}</div>
+            <div className="p-4 sm:p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] sm:pb-5">
+              {children}
+            </div>
           </motion.div>
         </motion.div>
       )}
@@ -234,11 +240,11 @@ export const ConfirmDialog: React.FC<{
 }) => (
   <ModalDialog open={open} onClose={onClose} title={title} maxWidthClass="max-w-md">
     <p className="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">{message}</p>
-    <div className="mt-5 flex items-center justify-end gap-3">
-      <Button variant="outline" onClick={onClose} disabled={busy}>
+    <div className="mt-5 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-2.5 sm:gap-3">
+      <Button variant="outline" onClick={onClose} disabled={busy} className="w-full sm:w-auto">
         {cancelLabel}
       </Button>
-      <Button variant={variant} onClick={onConfirm} disabled={busy}>
+      <Button variant={variant} onClick={onConfirm} disabled={busy} className="w-full sm:w-auto">
         {busy ? 'Memproses...' : confirmLabel}
       </Button>
     </div>

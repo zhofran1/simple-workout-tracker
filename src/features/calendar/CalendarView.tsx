@@ -95,7 +95,7 @@ const RatingPicker: React.FC<{
 }> = ({ value, onChange, size = 'sm' }) => {
   const current = value ?? 0;
   return (
-    <div className="inline-flex items-center gap-1" role="group" aria-label="Rating latihan">
+    <div className="inline-flex flex-wrap items-center gap-0.5 sm:gap-1" role="group" aria-label="Rating latihan">
       {[1, 2, 3, 4, 5].map((star) => {
         const active = star <= current;
         return (
@@ -107,7 +107,9 @@ const RatingPicker: React.FC<{
             aria-pressed={active}
             className={cn(
               'flex items-center justify-center rounded-md transition-all duration-150 hover:scale-110 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 cursor-pointer',
-              size === 'md' ? 'min-h-[40px] min-w-[40px]' : 'min-h-[32px] min-w-[32px]',
+              size === 'md'
+                ? 'min-h-[44px] min-w-[44px]'
+                : 'min-h-[44px] min-w-[40px] sm:min-h-[32px] sm:min-w-[32px]',
               active
                 ? 'text-amber-500 hover:text-amber-400'
                 : 'text-zinc-300 dark:text-zinc-600 hover:text-amber-400'
@@ -436,16 +438,16 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               </h2>
             </div>
 
-            <div className="grid grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-6">
               <div>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Durasi</p>
-                <p className="text-lg font-bold font-mono tabular-nums">
+                <p className="text-base sm:text-lg font-bold font-mono tabular-nums">
                   {formatDurationSeconds(elapsedSeconds)}
                 </p>
               </div>
               <div>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Volume</p>
-                <p className="text-lg font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+                <p className="text-base sm:text-lg font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
                   {formatVolume(liveVolumeKg)}
                 </p>
               </div>
@@ -453,7 +455,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400">Timer Istirahat</p>
                 <p
                   className={cn(
-                    'text-lg font-bold font-mono tabular-nums',
+                    'text-base sm:text-lg font-bold font-mono tabular-nums',
                     restRemaining > 0
                       ? 'text-amber-600 dark:text-amber-400'
                       : 'text-zinc-500 dark:text-zinc-400'
@@ -548,10 +550,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   </p>
                 </div>
 
-                <div className="p-4 sm:p-5 space-y-2.5">
-                  <div className="grid grid-cols-12 gap-2 text-[11px] font-medium text-zinc-500 dark:text-zinc-400 px-1">
-                    <div className="col-span-2">Set</div>
-                    <div className="col-span-4">Beban (kg)</div>
+                <div className="p-3 sm:p-5 space-y-2.5">
+                  <div className="grid grid-cols-12 gap-1.5 sm:gap-2 text-[11px] font-medium text-zinc-500 dark:text-zinc-400 px-1">
+                    <div className="col-span-3 sm:col-span-2">Set</div>
+                    <div className="col-span-3 sm:col-span-4">Beban (kg)</div>
                     <div className="col-span-3">Repetisi</div>
                     <div className="col-span-3 text-right">Status</div>
                   </div>
@@ -560,12 +562,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     <div
                       key={setRow.id}
                       className={cn(
-                        'grid grid-cols-12 gap-2 items-center rounded-lg p-1.5 transition-colors duration-150',
+                        'grid grid-cols-12 gap-1.5 sm:gap-2 items-center rounded-lg p-1.5 transition-colors duration-150',
                         setRow.completed ? 'bg-emerald-500/8' : 'bg-zinc-50 dark:bg-[#0D1014]'
                       )}
                     >
-                      <div className="col-span-2 flex items-center gap-1">
-                        <span className="font-mono text-sm font-semibold tabular-nums pl-1.5">
+                      <div className="col-span-3 sm:col-span-2 flex items-center gap-0.5 sm:gap-1 min-w-0">
+                        <span className="font-mono text-xs sm:text-sm font-semibold tabular-nums pl-1">
                           #{setRow.setNumber}
                         </span>
                         {exSets.length > 1 && (
@@ -575,20 +577,20 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             onClick={() =>
                               workoutRepository.deleteWorkoutSet(setRow.id, sessEx.id)
                             }
-                            className="p-1 text-zinc-400 hover:text-rose-500 cursor-pointer"
+                            className="min-h-[40px] min-w-[34px] sm:min-h-[32px] sm:min-w-[32px] flex items-center justify-center rounded-md text-zinc-400 hover:text-rose-500 hover:bg-rose-500/10 cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         )}
                       </div>
 
-                      <div className="col-span-4">
+                      <div className="col-span-3 sm:col-span-4">
                         <Input
                           type="number"
                           step="0.5"
                           min="0"
                           aria-label={`Beban set ${setRow.setNumber} ${sessEx.exerciseNameSnapshot}`}
-                          className="h-11 font-mono tabular-nums text-center"
+                          className="h-11 px-1.5 sm:px-3.5 font-mono tabular-nums text-center"
                           value={setRow.weightKg}
                           onChange={(e) => {
                             const val = Math.max(0, Number(e.target.value) || 0);
@@ -602,7 +604,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           type="number"
                           min="0"
                           aria-label={`Repetisi set ${setRow.setNumber} ${sessEx.exerciseNameSnapshot}`}
-                          className="h-11 font-mono tabular-nums text-center"
+                          className="h-11 px-1.5 sm:px-3.5 font-mono tabular-nums text-center"
                           value={setRow.reps}
                           onChange={(e) => {
                             const val = Math.max(0, parseInt(e.target.value, 10) || 0);
@@ -656,7 +658,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         </div>
 
         {/* Add exercise, Notes, Simple Rating & Complete */}
-        <Panel className="p-5 space-y-4">
+        <Panel className="p-4 sm:p-5 space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end gap-3">
             <div className="flex-1">
               <FieldLabel htmlFor="add-ex-session">Tambah Gerakan ke Sesi</FieldLabel>
@@ -676,6 +678,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             <Button
               variant="outline"
               disabled={!extraExerciseId}
+              className="w-full sm:w-auto"
               onClick={async () => {
                 const ex = availableExtraExercises.find((e) => e.id === extraExerciseId);
                 if (ex) {
@@ -708,7 +711,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               <RatingPicker value={sessionRating} onChange={setSessionRating} size="md" />
             </div>
 
-            <Button variant="primary" size="lg" onClick={handleFinishSession}>
+            <Button
+              variant="primary"
+              size="lg"
+              className="w-full sm:w-auto"
+              onClick={handleFinishSession}
+            >
               <Check className="w-4 h-4" />
               Selesaikan & Simpan Sesi
             </Button>
@@ -733,43 +741,47 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Compact Streak & Period Discipline Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <Panel className="p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+        <Panel className="p-3.5 sm:p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Streak Aktif</p>
-          <p className="mt-1 text-xl font-bold font-mono tabular-nums">
+          <p className="mt-1 text-lg sm:text-xl font-bold font-mono tabular-nums">
             {streaks.currentStreak} hari
           </p>
         </Panel>
-        <Panel className="p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
+        <Panel className="p-3.5 sm:p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Streak Terpanjang</p>
-          <p className="mt-1 text-xl font-bold font-mono tabular-nums">
+          <p className="mt-1 text-lg sm:text-xl font-bold font-mono tabular-nums">
             {streaks.longestStreak} hari
           </p>
         </Panel>
-        <Panel className="p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
+        <Panel className="p-3.5 sm:p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Disiplin Mingguan</p>
-          <p className="mt-1 text-xl font-bold font-mono tabular-nums">{weekSummary.percentage}%</p>
+          <p className="mt-1 text-lg sm:text-xl font-bold font-mono tabular-nums">
+            {weekSummary.percentage}%
+          </p>
         </Panel>
-        <Panel className="p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
+        <Panel className="p-3.5 sm:p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
           <p className="text-xs text-zinc-500 dark:text-zinc-400">Disiplin Bulanan</p>
-          <p className="mt-1 text-xl font-bold font-mono tabular-nums">{monthSummary.percentage}%</p>
+          <p className="mt-1 text-lg sm:text-xl font-bold font-mono tabular-nums">
+            {monthSummary.percentage}%
+          </p>
         </Panel>
       </div>
 
       {/* Activity Calendar + Selected Day Detail */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <Panel className="lg:col-span-7 p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-zinc-200 dark:border-zinc-800/80">
-            <div className="flex items-center gap-2">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+        <Panel className="lg:col-span-7 p-3.5 sm:p-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 border-b border-zinc-200 dark:border-zinc-800/80">
+            <div className="flex items-center justify-between sm:justify-start gap-2">
               <button
                 type="button"
                 onClick={() => navigatePeriod(-1)}
                 aria-label="Periode sebelumnya"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
+                className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <h2 className="text-sm sm:text-base font-semibold min-w-[150px] text-center">
+              <h2 className="text-sm sm:text-base font-semibold flex-1 sm:flex-initial sm:min-w-[150px] text-center truncate">
                 {format(cursorDate, viewMode === 'monthly' ? 'MMMM yyyy' : "'Minggu' w · MMM yyyy", {
                   locale: idLocale,
                 })}
@@ -778,16 +790,17 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 type="button"
                 onClick={() => navigatePeriod(1)}
                 aria-label="Periode berikutnya"
-                className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
+                className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between sm:justify-end gap-2">
               <Button
                 variant="outline"
                 size="sm"
+                className="flex-1 sm:flex-initial"
                 onClick={() => {
                   setCursorDate(parseDateKey(todayKey));
                   setSelectedKey(todayKey);
@@ -796,12 +809,12 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               >
                 Hari Ini
               </Button>
-              <div className="flex items-center p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+              <div className="flex flex-1 sm:flex-initial items-center p-1 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
                 <button
                   type="button"
                   onClick={() => setViewMode('monthly')}
                   className={cn(
-                    'relative px-2.5 py-1 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer',
+                    'relative flex-1 sm:flex-initial min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer',
                     viewMode === 'monthly'
                       ? 'text-zinc-900 dark:text-zinc-100'
                       : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
@@ -821,7 +834,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   type="button"
                   onClick={() => setViewMode('weekly')}
                   className={cn(
-                    'relative px-2.5 py-1 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer',
+                    'relative flex-1 sm:flex-initial min-h-[36px] sm:min-h-0 px-2.5 py-1.5 sm:py-1 text-xs font-medium rounded-md transition-colors duration-150 cursor-pointer',
                     viewMode === 'weekly'
                       ? 'text-zinc-900 dark:text-zinc-100'
                       : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200'
@@ -846,10 +859,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-4 grid grid-cols-7 gap-1.5 text-center"
+            className="mt-3.5 sm:mt-4 grid grid-cols-7 gap-1 sm:gap-1.5 text-center"
           >
             {WEEKDAY_HEADERS.map((h) => (
-              <div key={h} className="py-1.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+              <div key={h} className="py-1 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
                 {h}
               </div>
             ))}
@@ -887,7 +900,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   }}
                   aria-label={`Tanggal ${formatDateKeyDisplay(key, 'd MMMM yyyy')}`}
                   className={cn(
-                    'min-h-[54px] sm:min-h-[64px] p-1.5 rounded-lg border flex flex-col items-start justify-between text-left transition-all duration-150 hover:-translate-y-[1px] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
+                    'min-h-[54px] sm:min-h-[64px] p-1 sm:p-1.5 rounded-lg border flex flex-col items-start justify-between text-left transition-all duration-150 hover:-translate-y-[1px] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                     statusColor,
                     !inCurrentMonth && 'opacity-40',
                     isSelected &&
@@ -895,22 +908,24 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     isToday && !isSelected && 'ring-1 ring-zinc-400 dark:ring-zinc-500'
                   )}
                 >
-                  <div className="w-full flex items-center justify-between">
-                    <span className="text-xs font-mono tabular-nums font-semibold">{dayNum}</span>
+                  <div className="w-full flex items-center justify-between gap-0.5">
+                    <span className="text-[11px] sm:text-xs font-mono tabular-nums font-semibold">
+                      {dayNum}
+                    </span>
                     {ev.status === DisciplineStatus.DISCIPLINED_WORKOUT && (
-                      <Check className="w-3 h-3 text-emerald-500" />
+                      <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-emerald-500" />
                     )}
                     {ev.status === DisciplineStatus.MISSED && (
-                      <XCircle className="w-3 h-3 text-rose-500" />
+                      <XCircle className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-rose-500" />
                     )}
                     {ev.status === DisciplineStatus.DISCIPLINED_REST && (
-                      <Moon className="w-3 h-3 text-sky-500" />
+                      <Moon className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-sky-500" />
                     )}
                     {ev.status === DisciplineStatus.PENDING && (
-                      <Clock className="w-3 h-3 text-amber-500" />
+                      <Clock className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-amber-500" />
                     )}
                   </div>
-                  <span className="w-full truncate text-[10px] font-medium opacity-90">
+                  <span className="w-full truncate text-[9px] sm:text-[10px] leading-tight font-medium opacity-90">
                     {ev.isRestDay ? 'Istirahat' : sp?.name.split(' ')[0] ?? ev.splitName ?? '—'}
                   </span>
                 </button>
@@ -935,16 +950,16 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         </Panel>
 
         {/* Selected Date Detail */}
-        <Panel className="lg:col-span-5 p-5 space-y-5">
+        <Panel className="lg:col-span-5 p-4 sm:p-5 space-y-4 sm:space-y-5">
           <div className="flex items-start justify-between gap-3 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
-            <div>
+            <div className="min-w-0">
               <p className="text-xs text-zinc-500 dark:text-zinc-400">Detail Tanggal</p>
               <h3 className="mt-1 text-base font-semibold text-zinc-900 dark:text-zinc-100">
                 {formatDateKeyDisplay(selectedKey)}
               </h3>
               <div className="mt-2">{renderStatusLabel(selectedEval.status)}</div>
             </div>
-            <Button variant="outline" size="sm" onClick={openOverrideEditor}>
+            <Button variant="outline" size="sm" className="shrink-0" onClick={openOverrideEditor}>
               Ubah Jadwal
             </Button>
           </div>
@@ -994,16 +1009,22 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-2.5">
                 {selectedOverride ? (
-                  <Button type="button" variant="ghost" size="sm" onClick={handleResetOverride}>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="w-full sm:w-auto"
+                    onClick={handleResetOverride}
+                  >
                     <RotateCcw className="w-3.5 h-3.5" />
                     Ikut Jadwal Mingguan
                   </Button>
                 ) : (
-                  <span />
+                  <span className="hidden sm:inline" />
                 )}
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 [&>button]:flex-1 sm:[&>button]:flex-initial">
                   <Button variant="outline" size="sm" onClick={() => setEditingOverride(false)}>
                     Batal
                   </Button>
@@ -1015,9 +1036,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             </form>
           ) : (
             <div className="space-y-4">
-              <div className="flex items-center justify-between text-sm">
+              <div className="flex items-center justify-between gap-2 text-sm">
                 <span className="text-zinc-500 dark:text-zinc-400">Program Terjadwal</span>
-                <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+                <span className="font-semibold text-zinc-900 dark:text-zinc-100 text-right">
                   {selectedEval.isRestDay
                     ? 'Hari Istirahat'
                     : selectedEval.splitName ?? 'Tidak Dijadwalkan'}
@@ -1032,7 +1053,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
               {/* Quick Start Session button for any day <= today */}
               {selectedKey <= todayKey && (
-                <div className="flex items-center justify-between gap-2 pt-1">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
                   <p className="text-xs text-zinc-500 dark:text-zinc-400">
                     {!selectedEval.isRestDay && selectedEval.splitId
                       ? `Checklist: ${selectedEval.completedExerciseCount}/${selectedEval.expectedExerciseCount}`
@@ -1041,6 +1062,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   <Button
                     variant="primary"
                     size="sm"
+                    className="w-full sm:w-auto"
                     onClick={() =>
                       handleStartSession(
                         selectedKey,
@@ -1064,7 +1086,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     return (
                       <div
                         key={ex.id}
-                        className="px-3.5 py-3 flex items-center justify-between gap-3 bg-white dark:bg-[#0F1318]"
+                        className="px-3 sm:px-3.5 py-3 flex items-center justify-between gap-2.5 bg-white dark:bg-[#0F1318]"
                       >
                         <div className="min-w-0">
                           <p
@@ -1144,7 +1166,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       <Panel className="overflow-hidden">
         <div
           className={cn(
-            'px-5 py-4 flex items-center justify-between gap-3',
+            'px-4 sm:px-5 py-4 flex items-center justify-between gap-3',
             !isHistoryCollapsed && 'border-b border-zinc-200 dark:border-zinc-800/80'
           )}
         >
@@ -1168,7 +1190,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 : 'Minimize Riwayat Sesi Latihan'
             }
             onClick={() => setIsHistoryCollapsed((prev) => !prev)}
-            className="min-h-[36px] min-w-[36px] shrink-0 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
+            className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] shrink-0 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
           >
             {isHistoryCollapsed ? (
               <ChevronDown className="w-4 h-4" />
@@ -1205,7 +1227,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       <div
                         key={sess.id}
                         id={`history-sess-${sess.id}`}
-                        className="p-5 space-y-3 transition-colors duration-150 hover:bg-zinc-50/70 dark:hover:bg-white/[0.015]"
+                        className="p-4 sm:p-5 space-y-3 transition-colors duration-150 hover:bg-zinc-50/70 dark:hover:bg-white/[0.015]"
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="min-w-0">
@@ -1231,26 +1253,28 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             )}
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-2">
+                          <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2">
                             <RatingPicker
                               value={sess.rating}
                               onChange={(r) => workoutRepository.updateSessionRating(sess.id, r)}
                             />
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => setExpandedHistoryId(isExpanded ? null : sess.id)}
-                            >
-                              {isExpanded ? 'Tutup' : 'Detail'}
-                            </Button>
-                            <button
-                              type="button"
-                              aria-label={`Hapus sesi ${sess.splitNameSnapshot}`}
-                              onClick={() => setSessionToDelete(sess)}
-                              className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-rose-500 hover:bg-rose-500/10 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
+                            <div className="flex items-center gap-1.5">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setExpandedHistoryId(isExpanded ? null : sess.id)}
+                              >
+                                {isExpanded ? 'Tutup' : 'Detail'}
+                              </Button>
+                              <button
+                                type="button"
+                                aria-label={`Hapus sesi ${sess.splitNameSnapshot}`}
+                                onClick={() => setSessionToDelete(sess)}
+                                className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg text-rose-500 hover:bg-rose-500/10 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
                           </div>
                         </div>
 

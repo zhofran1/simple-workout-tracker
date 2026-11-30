@@ -213,7 +213,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </AnimatePresence>
 
       {/* Backup Export & Import */}
-      <Panel className="p-6 space-y-5">
+      <Panel className="p-4 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800/80 pb-4">
           <div>
             <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
@@ -223,7 +223,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               Ekspor dan pulihkan seluruh data LatihanKu dengan menjaga ID, relasi, histori, catatan, dan rating.
             </p>
           </div>
-          <Button variant="primary" size="sm" onClick={handleExportJson}>
+          <Button
+            variant="primary"
+            size="sm"
+            className="w-full sm:w-auto shrink-0"
+            onClick={handleExportJson}
+          >
             <Download className="w-4 h-4" />
             Ekspor Backup JSON
           </Button>
@@ -234,9 +239,9 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <FieldLabel htmlFor="backup-file-input">Impor dari File Cadangan (.json)</FieldLabel>
             <label
               htmlFor="backup-file-input"
-              className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0D1014] px-4 py-6 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 hover:bg-emerald-500/[0.03] active:scale-[0.995] transition-all duration-150 cursor-pointer"
+              className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0D1014] px-4 py-5 sm:py-6 text-center text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 hover:bg-emerald-500/[0.03] active:scale-[0.995] transition-all duration-150 cursor-pointer"
             >
-              <Upload className="w-4 h-4 text-emerald-500" />
+              <Upload className="w-4 h-4 shrink-0 text-emerald-500" />
               <span>Pilih file backup JSON LatihanKu untuk divalidasi & dipratinjau</span>
               <input
                 id="backup-file-input"
@@ -295,6 +300,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="flex items-end justify-end">
                   <Button
                     variant={restoreMode === 'replace' ? 'danger' : 'primary'}
+                    className="w-full sm:w-auto"
                     onClick={() => setRestoreConfirmOpen(true)}
                   >
                     Jalankan Pemulihan
@@ -307,8 +313,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </Panel>
 
       {/* Preferences & Local Storage Info */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Panel className="p-6 space-y-5">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
+        <Panel className="p-4 sm:p-6 space-y-5">
           <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
             Preferensi Aplikasi
           </h2>
@@ -321,7 +327,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   Beralih antara mode gelap dan terang.
                 </p>
               </div>
-              <Button variant="outline" size="sm" onClick={onToggleTheme}>
+              <Button variant="outline" size="sm" className="min-w-[88px] shrink-0" onClick={onToggleTheme}>
                 {theme === 'dark' ? 'Gelap' : 'Terang'}
               </Button>
             </div>
@@ -343,7 +349,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
         </Panel>
 
-        <Panel className="p-6 space-y-4">
+        <Panel className="p-4 sm:p-6 space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
               Penyimpanan Lokal
@@ -384,12 +390,22 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={handleRequestPersist}>
+          <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full sm:w-auto"
+              onClick={handleRequestPersist}
+            >
               <ShieldCheck className="w-4 h-4" />
               Minta Penyimpanan Persisten
             </Button>
-            <Button variant="ghost" size="sm" onClick={refreshStorageInfo}>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="w-full sm:w-auto"
+              onClick={refreshStorageInfo}
+            >
               <RefreshCw className="w-3.5 h-3.5" />
               Segarkan Status
             </Button>
@@ -398,7 +414,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* Reset Local Data */}
-      <Panel className="p-6 border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <Panel className="p-4 sm:p-6 border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-sm font-semibold text-rose-600 dark:text-rose-400 inline-flex items-center gap-1.5">
             <AlertTriangle className="w-4 h-4" />
@@ -408,7 +424,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             Menghapus seluruh data latihan di browser dan mengembalikan struktur awal.
           </p>
         </div>
-        <Button variant="danger" size="sm" onClick={() => setClearAllConfirmOpen(true)}>
+        <Button
+          variant="danger"
+          size="sm"
+          className="w-full sm:w-auto shrink-0"
+          onClick={() => setClearAllConfirmOpen(true)}
+        >
           <Trash2 className="w-4 h-4" />
           Reset Semua Data
         </Button>

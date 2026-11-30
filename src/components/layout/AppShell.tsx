@@ -8,6 +8,7 @@ import {
   Settings,
   TrendingUp,
   WifiOff,
+  X,
 } from 'lucide-react';
 import { formatDateKeyDisplay } from '../../core/dateKey';
 import { cn } from '../../core/utils';
@@ -51,12 +52,13 @@ export const AppShell: React.FC<AppShellProps> = ({
   const isOnline = useOnlineStatus();
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+  const [installBannerDismissed, setInstallBannerDismissed] = useState(false);
 
   return (
-    <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
+    <div className="min-h-[100dvh] flex flex-col overflow-x-clip bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
       {/* Three-Zone Top Header */}
-      <header className="sticky top-0 z-30 h-14 sm:h-16 border-b border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-[#0F1318]/95 backdrop-blur-sm">
-        <div className="max-w-7xl mx-auto h-full px-4 lg:px-8 flex items-center justify-between gap-4 sm:gap-8">
+      <header className="sticky top-0 z-30 pt-safe border-b border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-[#0F1318]/95 backdrop-blur-sm">
+        <div className="max-w-7xl mx-auto h-14 sm:h-16 px-3.5 sm:px-4 lg:px-8 flex items-center justify-between gap-3 sm:gap-8">
           {/* Zone 1: Wordmark */}
           <a
             href="#calendar"
@@ -64,7 +66,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               e.preventDefault();
               onNavigate('calendar');
             }}
-            className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0"
+            className="min-h-[44px] inline-flex items-center text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0"
           >
             LatihanKu
           </a>
@@ -111,7 +113,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               variant="primary"
               size="sm"
               onClick={onQuickStartWorkout}
-              className="h-9 sm:h-10 px-3 sm:px-4"
+              className="min-h-[44px] sm:min-h-[40px] h-11 sm:h-10 px-3 sm:px-4"
             >
               <Play className="w-3.5 h-3.5" />
               <span>{hasActiveSession ? 'Lanjut Sesi' : 'Mulai Latihan'}</span>
@@ -126,7 +128,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               aria-current={activeSection === 'settings' ? 'page' : undefined}
               title="Pengaturan & Cadangan"
               className={cn(
-                'min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg border transition-all duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer shrink-0',
+                'min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center rounded-lg border transition-all duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer shrink-0',
                 activeSection === 'settings'
                   ? 'border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
                   : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700'
@@ -139,36 +141,67 @@ export const AppShell: React.FC<AppShellProps> = ({
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-8 py-5 sm:py-6 pb-24 md:pb-10 space-y-5">
+      <main className="flex-1 w-full max-w-7xl mx-auto px-3.5 sm:px-4 lg:px-8 py-4 sm:py-6 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-10 space-y-5">
         {/* Contextual Status Strip (Offline / App Update / Install) */}
-        {(!isOnline || updateAvailable || (!isInstalled && (isInstallable || isIOS))) && (
-          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-500 dark:text-zinc-400">
-            <span>{formatDateKeyDisplay(todayKey)}</span>
-            <div className="flex flex-wrap items-center gap-2">
+        {(!isOnline ||
+          updateAvailable ||
+          (!installBannerDismissed && !isInstalled && (isInstallable || isIOS))) && (
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#12161B] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-zinc-500 dark:text-zinc-400">
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate">{formatDateKeyDisplay(todayKey)}</span>
               {!isOnline && (
-                <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-medium">
+                <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-medium shrink-0">
                   <WifiOff className="w-3.5 h-3.5" />
                   Mode Offline
                 </span>
               )}
-              {updateAvailable && onApplyUpdate && (
-                <Button variant="outline" size="sm" onClick={onApplyUpdate}>
-                  Perbarui Aplikasi
-                </Button>
-              )}
-              {!isInstalled && isInstallable && (
-                <Button variant="outline" size="sm" onClick={install}>
-                  <Download className="w-3.5 h-3.5" />
-                  Pasang Aplikasi
-                </Button>
-              )}
-              {!isInstalled && !isInstallable && isIOS && (
-                <Button variant="outline" size="sm" onClick={() => setShowIOSGuide(true)}>
-                  <Download className="w-3.5 h-3.5" />
-                  Pasang di iOS
-                </Button>
-              )}
             </div>
+            {(updateAvailable || (!installBannerDismissed && !isInstalled && (isInstallable || isIOS))) && (
+              <div className="flex items-center justify-between sm:justify-end gap-2">
+                {updateAvailable && onApplyUpdate && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={onApplyUpdate}
+                    className="flex-1 sm:flex-initial"
+                  >
+                    Perbarui Aplikasi
+                  </Button>
+                )}
+                {!installBannerDismissed && !isInstalled && isInstallable && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={install}
+                    className="flex-1 sm:flex-initial"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Pasang Aplikasi
+                  </Button>
+                )}
+                {!installBannerDismissed && !isInstalled && !isInstallable && isIOS && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowIOSGuide(true)}
+                    className="flex-1 sm:flex-initial"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Pasang di iOS
+                  </Button>
+                )}
+                {!installBannerDismissed && !isInstalled && (isInstallable || isIOS) && (
+                  <button
+                    type="button"
+                    aria-label="Tutup banner pasang aplikasi"
+                    onClick={() => setInstallBannerDismissed(true)}
+                    className="min-h-[44px] min-w-[44px] sm:min-h-[32px] sm:min-w-[32px] flex items-center justify-center rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shrink-0"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
+              </div>
+            )}
           </div>
         )}
 
@@ -178,37 +211,39 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Mobile Bottom 3-Tab Bar */}
       <nav
         aria-label="Navigasi seluler"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-30 h-16 border-t border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-[#0F1318]/95 backdrop-blur-md grid grid-cols-3 items-center"
+        className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-30 pb-safe border-t border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-[#0F1318]/95 backdrop-blur-md"
       >
-        {PRIMARY_TABS.map((tab) => {
-          const Icon = tab.icon;
-          const isActive = activeSection === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => onNavigate(tab.id)}
-              aria-current={isActive ? 'page' : undefined}
-              className={cn(
-                'relative h-full flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-all duration-150 active:scale-95 cursor-pointer',
-                isActive
-                  ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
-                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-              )}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="mobile-nav-indicator"
-                  transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-                  aria-hidden="true"
-                  className="absolute top-0 left-5 right-5 h-0.5 bg-emerald-600 dark:bg-emerald-400 rounded-full"
-                />
-              )}
-              <Icon className="w-5 h-5" />
-              <span>{tab.label}</span>
-            </button>
-          );
-        })}
+        <div className="h-16 grid grid-cols-3 items-center">
+          {PRIMARY_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeSection === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => onNavigate(tab.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={cn(
+                  'relative h-full min-h-[48px] flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-all duration-150 active:scale-95 cursor-pointer',
+                  isActive
+                    ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                )}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="mobile-nav-indicator"
+                    transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                    aria-hidden="true"
+                    className="absolute top-0 left-5 right-5 h-0.5 bg-emerald-600 dark:bg-emerald-400 rounded-full"
+                  />
+                )}
+                <Icon className="w-5 h-5" />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </div>
       </nav>
 
       {/* iOS PWA Installation Guide Modal */}

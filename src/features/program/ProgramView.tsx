@@ -216,7 +216,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Splits Selector & Create Split */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {splits.map((split) => {
             const isActive = split.id === activeSplitId;
@@ -226,7 +226,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                 type="button"
                 onClick={() => setSelectedSplitId(split.id)}
                 className={cn(
-                  'h-10 px-3.5 rounded-lg border text-sm font-medium inline-flex items-center gap-2 transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
+                  'min-h-[44px] sm:min-h-0 h-11 sm:h-10 px-3.5 rounded-lg border text-sm font-medium inline-flex items-center gap-2 transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                   isActive
                     ? 'border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold shadow-sm'
                     : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12161B] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 hover:border-zinc-300 dark:hover:bg-zinc-800/70 dark:hover:border-zinc-700'
@@ -244,14 +244,19 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
           })}
         </div>
 
-        <Button variant="primary" size="sm" onClick={openCreateSplit}>
+        <Button
+          variant="primary"
+          size="sm"
+          className="w-full sm:w-auto shrink-0"
+          onClick={openCreateSplit}
+        >
           <Plus className="w-4 h-4" />
           Tambah Split
         </Button>
       </div>
 
       {/* Main Split Detail (8 cols) + Weekly & Custom Schedule (4 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
         <Panel className="lg:col-span-8 overflow-hidden">
           {!activeSplit ? (
             <EmptyState
@@ -264,7 +269,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
             <>
               <div
                 className={cn(
-                  'px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3',
+                  'px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3',
                   !isSplitCollapsed && 'border-b border-zinc-200 dark:border-zinc-800/80'
                 )}
               >
@@ -304,7 +309,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                         size="sm"
                         aria-label={`Hapus split ${activeSplit.name}`}
                         onClick={() => setSplitToDelete(activeSplit)}
-                        className="text-rose-600 dark:text-rose-400"
+                        className="min-w-[44px] sm:min-w-0 text-rose-600 dark:text-rose-400"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
@@ -323,7 +328,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                         : `Tutup konten split ${activeSplit.name}`
                     }
                     onClick={() => toggleSplitCollapsed(activeSplit.id)}
-                    className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
                   >
                     {isSplitCollapsed ? (
                       <ChevronDown className="w-4 h-4" />
@@ -356,7 +361,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                         {splitExercises.map((ex, index) => (
                           <div
                             key={ex.id}
-                            className="p-5 space-y-3 transition-colors duration-150 hover:bg-zinc-50/70 dark:hover:bg-white/[0.015]"
+                            className="p-4 sm:p-5 space-y-3 transition-colors duration-150 hover:bg-zinc-50/70 dark:hover:bg-white/[0.015]"
                           >
                             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                               <div className="min-w-0">
@@ -378,7 +383,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                                 )}
                               </div>
 
-                              <div className="flex items-center gap-1 shrink-0">
+                              <div className="flex items-center gap-1.5 sm:gap-1 shrink-0">
                                 <button
                                   type="button"
                                   disabled={index === 0}
@@ -386,7 +391,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                                   onClick={() =>
                                     programRepository.reorderExercise(activeSplit.id, ex.id, 'up')
                                   }
-                                  className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-30 cursor-pointer"
+                                  className="min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-30 cursor-pointer"
                                 >
                                   <ArrowUp className="w-3.5 h-3.5" />
                                 </button>
@@ -397,7 +402,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                                   onClick={() =>
                                     programRepository.reorderExercise(activeSplit.id, ex.id, 'down')
                                   }
-                                  className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-30 cursor-pointer"
+                                  className="min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-30 cursor-pointer"
                                 >
                                   <ArrowDown className="w-3.5 h-3.5" />
                                 </button>
@@ -414,7 +419,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                                   type="button"
                                   aria-label={`Hapus ${ex.name}`}
                                   onClick={() => setExerciseToDelete(ex)}
-                                  className="min-h-[38px] min-w-[38px] flex items-center justify-center rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer"
+                                  className="min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-[38px] flex items-center justify-center rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 cursor-pointer"
                                 >
                                   <Trash2 className="w-3.5 h-3.5" />
                                 </button>
@@ -422,7 +427,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                             </div>
 
                       {/* Variations Management */}
-                      <div className="pt-2 border-t border-zinc-100 dark:border-zinc-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      <div className="pt-2.5 border-t border-zinc-100 dark:border-zinc-800/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div className="flex items-center gap-2 min-w-0">
                           <label
                             htmlFor={`var-${ex.id}`}
@@ -432,7 +437,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                           </label>
                           <Select
                             id={`var-${ex.id}`}
-                            className="h-9 text-xs max-w-[240px]"
+                            className="h-11 sm:h-9 text-base sm:text-xs flex-1 min-w-0 sm:flex-initial sm:max-w-[240px]"
                             value={ex.activeVariationId ?? ''}
                             onChange={(e) =>
                               programRepository.setActiveVariation(
@@ -455,16 +460,16 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                               onClick={() =>
                                 programRepository.deleteVariation(ex.id, ex.activeVariationId!)
                               }
-                              className="text-xs text-rose-500 hover:underline cursor-pointer shrink-0"
+                              className="min-h-[44px] px-2 sm:min-h-0 sm:px-0 text-xs text-rose-500 hover:underline cursor-pointer shrink-0"
                             >
                               Hapus
                             </button>
                           )}
                         </div>
 
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex items-center gap-2 sm:gap-1.5">
                           <Input
-                            className="h-9 text-xs w-44"
+                            className="h-11 sm:h-9 text-base sm:text-xs flex-1 sm:flex-initial sm:w-44"
                             placeholder="Tambah variasi baru..."
                             value={variationDrafts[ex.id] ?? ''}
                             onChange={(e) =>
@@ -480,6 +485,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                           <Button
                             variant="outline"
                             size="sm"
+                            className="shrink-0"
                             onClick={() => handleAddVariation(ex.id)}
                           >
                             Tambah
@@ -498,8 +504,8 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
         </Panel>
 
         {/* Right Column: Weekly Schedule & Custom Date Overrides */}
-        <div className="lg:col-span-4 space-y-6">
-          <Panel className="p-5 space-y-4">
+        <div className="lg:col-span-4 space-y-5 sm:space-y-6">
+          <Panel className="p-4 sm:p-5 space-y-4">
             <div>
               <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                 Jadwal Mingguan & Hari Istirahat
@@ -528,7 +534,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                     </label>
                     <Select
                       id={`week-day-${dayNum}`}
-                      className="h-10 text-xs"
+                      className="h-11 sm:h-10 text-base sm:text-xs"
                       value={val}
                       onChange={(e) => handleWeeklyRuleChange(dayNum, e.target.value)}
                     >
@@ -547,7 +553,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
           </Panel>
 
           {/* Custom Schedule for Specific Dates */}
-          <Panel className="p-5 space-y-4">
+          <Panel className="p-4 sm:p-5 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
                 <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -557,7 +563,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                   Override jadwal untuk tanggal tertentu.
                 </p>
               </div>
-              <Button variant="outline" size="sm" onClick={() => openOverrideModal()}>
+              <Button variant="outline" size="sm" className="shrink-0" onClick={() => openOverrideModal()}>
                 <CalendarPlus className="w-3.5 h-3.5" />
                 Atur
               </Button>
@@ -595,7 +601,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                           type="button"
                           aria-label={`Ubah jadwal ${ov.dateKey}`}
                           onClick={() => openOverrideModal(ov)}
-                          className="p-1.5 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 cursor-pointer"
+                          className="min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-[34px] flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -603,7 +609,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                           type="button"
                           aria-label={`Hapus jadwal khusus ${ov.dateKey}`}
                           onClick={() => programRepository.deleteDateOverride(ov.dateKey)}
-                          className="p-1.5 text-rose-500 hover:text-rose-600 cursor-pointer"
+                          className="min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-[34px] flex items-center justify-center rounded-lg text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -658,7 +664,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
             <FieldError message={splitForm.formState.errors.description?.message} />
           </div>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2 [&>button]:w-full sm:[&>button]:w-auto">
             <Button variant="outline" onClick={() => setSplitModalOpen(false)}>
               Batal
             </Button>
@@ -685,7 +691,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
             <FieldError message={exerciseForm.formState.errors.name?.message} />
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             <div>
               <FieldLabel htmlFor="ex-sets">Target Set</FieldLabel>
               <Input id="ex-sets" type="number" {...exerciseForm.register('targetSets')} />
@@ -696,7 +702,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
               <Input id="ex-reps" placeholder="8-12" {...exerciseForm.register('targetReps')} />
               <FieldError message={exerciseForm.formState.errors.targetReps?.message} />
             </div>
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <FieldLabel htmlFor="ex-weight">Beban (kg)</FieldLabel>
               <Input
                 id="ex-weight"
@@ -721,7 +727,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
             <FieldError message={exerciseForm.formState.errors.notes?.message} />
           </div>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2 [&>button]:w-full sm:[&>button]:w-auto">
             <Button variant="outline" onClick={() => setExerciseModalOpen(false)}>
               Batal
             </Button>
@@ -793,7 +799,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
             />
           </div>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2 [&>button]:w-full sm:[&>button]:w-auto">
             <Button variant="outline" onClick={() => setOverrideModalOpen(false)}>
               Batal
             </Button>
