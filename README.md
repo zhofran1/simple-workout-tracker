@@ -36,6 +36,18 @@ npm run build
 npx --yes tsx --test src/core/*.test.ts src/data/backup/backupLogic.test.ts
 ```
 
+## APK Android Lokal
+
+Proyek Android dibungkus dengan Capacitor dan memuat aset web di dalam APK, jadi tidak memerlukan hosting atau server saat digunakan. Data latihan tetap tersimpan lokal di perangkat.
+
+Dengan Android SDK Platform 37, Android Build Tools, dan Java 21 atau lebih baru yang tersedia, buat APK debug di Windows:
+
+```bash
+npm run android:apk
+```
+
+APK berada di `android/app/build/outputs/apk/debug/app-debug.apk`. APK debug dapat dipasang manual di Android; Android mungkin meminta izin memasang aplikasi dari sumber ini.
+
 ## Keamanan & Kompatibilitas Backup JSON
 
 Seluruh data tersimpan secara lokal di IndexedDB browser perangkat ini. Fitur backup mempertahankan kompatibilitas penuh dengan format **`latihanku-backup`** (`backupVersion: 2`, `schemaVersion: 2`) beserta seluruh ID asli, relasi foreign key, timestamp, snapshot nama, variasi, status `isArchived`, status set selesai/belum selesai, catatan, dan nilai `null`.

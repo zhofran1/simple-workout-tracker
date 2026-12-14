@@ -24,15 +24,25 @@ test('calculateBMI computes adult categories accurately', () => {
 });
 
 test('calculateBMI withholds adult classification for users under 18', () => {
-  const teen = calculateBMI(53.3, 170, 15);
+  const teen = calculateBMI(53.3, 170, 15, 'female');
   assert.equal(teen.bmi, 18.4);
   assert.equal(teen.isAdultClassificationApplied, false);
   assert.equal(teen.category, 'Usia di bawah 18 tahun');
+  assert.match(teen.note, /kurva pertumbuhan/);
+});
+
+test('calculateBMI classifies using the unrounded value and does not vary by gender', () => {
+  const justOverBoundary = calculateBMI(76.6, 175, 30, 'female');
+  const sameInputs = calculateBMI(76.6, 175, 30, 'male');
+  assert.equal(justOverBoundary.bmi, 25);
+  assert.equal(justOverBoundary.category, 'Berat Badan Berlebih');
+  assert.deepEqual(sameInputs, justOverBoundary);
 });
 
 test('calculateBMI rejects non-positive inputs', () => {
   assert.throws(() => calculateBMI(0, 170, 25));
   assert.throws(() => calculateBMI(70, -10, 25));
+  assert.throws(() => calculateBMI(70, 170, Number.NaN));
 });
 
 test('training volume and duration formatting are accurate', () => {

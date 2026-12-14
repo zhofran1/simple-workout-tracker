@@ -1,4 +1,4 @@
-import type { BmiResult } from './types';
+import type { BmiResult, Gender } from './types';
 
 /**
  * Calculates Body Mass Index: BMI = Weight (kg) / Height (m)^2.
@@ -7,7 +7,8 @@ import type { BmiResult } from './types';
 export function calculateBMI(
   weightKg: number,
   heightCm: number,
-  age?: number | null
+  age?: number | null,
+  gender?: Gender | null
 ): BmiResult {
   if (!Number.isFinite(weightKg) || weightKg <= 0) {
     throw new Error('Berat badan harus lebih dari 0 kg.');
@@ -15,26 +16,33 @@ export function calculateBMI(
   if (!Number.isFinite(heightCm) || heightCm <= 0) {
     throw new Error('Tinggi badan harus lebih dari 0 cm.');
   }
+  if (age !== undefined && age !== null && (!Number.isFinite(age) || age < 0 || age > 120)) {
+    throw new Error('Usia harus berada di antara 0 dan 120 tahun.');
+  }
 
   const heightMeters = heightCm / 100;
   const rawBmi = weightKg / (heightMeters * heightMeters);
   const bmi = Math.round(rawBmi * 10) / 10;
+  const genderNote =
+    gender === undefined || gender === null
+      ? 'Gender tidak mengubah rumus BMI dewasa.'
+      : 'Pilihan gender tersimpan sebagai data profil dan tidak mengubah rumus BMI dewasa.';
 
   if (age !== undefined && age !== null && age < 18) {
     return {
       bmi,
       category: 'Usia di bawah 18 tahun',
       isAdultClassificationApplied: false,
-      note: 'Kategori BMI dewasa tidak diterapkan untuk usia di bawah 18 tahun karena standar pertumbuhan remaja menggunakan persentil usia dan jenis kelamin.',
+      note: 'Kategori dewasa tidak diterapkan. Penilaian usia di bawah 18 tahun memerlukan persentil berdasarkan usia dan jenis kelamin; kurva pertumbuhan belum tersedia di aplikasi.',
     };
   }
 
   let category = 'Normal';
-  if (bmi < 18.5) {
+  if (rawBmi < 18.5) {
     category = 'Berat Badan Kurang';
-  } else if (bmi < 25) {
+  } else if (rawBmi < 25) {
     category = 'Berat Badan Normal';
-  } else if (bmi < 30) {
+  } else if (rawBmi < 30) {
     category = 'Berat Badan Berlebih';
   } else {
     category = 'Obesitas';
@@ -44,7 +52,7 @@ export function calculateBMI(
     bmi,
     category,
     isAdultClassificationApplied: true,
-    note: 'Estimasi indeks massa tubuh bersifat informatif dan tidak menggantikan evaluasi komposisi tubuh atau saran medis profesional.',
+    note: `${genderNote} Nilai ini tidak menggantikan evaluasi komposisi tubuh atau saran medis profesional.`,
   };
 }
 

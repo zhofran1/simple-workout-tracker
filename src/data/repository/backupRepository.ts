@@ -117,7 +117,10 @@ export const backupRepository = {
 
           const profileToPut =
             payload.data.userProfileGoal.length > 0
-              ? payload.data.userProfileGoal
+              ? payload.data.userProfileGoal.map((profile) => ({
+                  ...profile,
+                  gender: profile.gender ?? null,
+                }))
               : [buildDefaultProfileGoal(todayKey, nowIso)];
           const settingsToPut =
             payload.data.appSettings.length > 0
@@ -197,7 +200,11 @@ export const backupRepository = {
             (x) => x.id
           );
           const mSets = mergeRecordsByKey(sets, payload.data.workoutSets, (x) => x.id);
-          const mProfiles = mergeRecordsByKey(profiles, payload.data.userProfileGoal, (x) => x.id);
+          const importedProfiles = payload.data.userProfileGoal.map((profile) => ({
+            ...profile,
+            gender: profile.gender ?? null,
+          }));
+          const mProfiles = mergeRecordsByKey(profiles, importedProfiles, (x) => x.id);
           const mMetrics = mergeRecordsByKey(metrics, payload.data.bodyMetricEntries, (x) => x.id);
           const mSettings = mergeRecordsByKey(settings, payload.data.appSettings, (x) => x.id);
 
@@ -266,39 +273,8 @@ export const backupRepository = {
   },
 
   async clearAllApplicationData(): Promise<void> {
-    await db.transaction(
-      'rw',
-      [
-        db.workoutSplits,
-        db.exerciseItems,
-        db.weeklyDayRules,
-        db.dateScheduleOverrides,
-        db.dailyExerciseLogs,
-        db.workoutSessions,
-        db.workoutSessionExercises,
-        db.workoutSets,
-        db.userProfileGoal,
-        db.bodyMetricEntries,
-        db.appSettings,
-        db.databaseMetadata,
-      ],
-      async () => {
-        await Promise.all([
-          db.workoutSplits.clear(),
-          db.exerciseItems.clear(),
-          db.weeklyDayRules.clear(),
-          db.dateScheduleOverrides.clear(),
-          db.dailyExerciseLogs.clear(),
-          db.workoutSessions.clear(),
-          db.workoutSessionExercises.clear(),
-          db.workoutSets.clear(),
-          db.userProfileGoal.clear(),
-          db.bodyMetricEntries.clear(),
-          db.appSettings.clear(),
-          db.databaseMetadata.clear(),
-        ]);
-      }
-    );
-    await ensureDatabaseInitialized(db);
+    await db.delete();
+    await db.open();
+    await ensureDatabaseInitialized(db, true);
   },
 };

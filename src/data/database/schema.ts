@@ -1,6 +1,6 @@
-export const CURRENT_DB_VERSION = 3;
+export const CURRENT_DB_VERSION = 4;
 export const BACKUP_FORMAT_VERSION = 2;
-export const BACKUP_SCHEMA_VERSION = 2;
+export const BACKUP_SCHEMA_VERSION = 3;
 export const APP_VERSION = '2.1.0';
 
 export const DEXIE_STORES_V1 = {
@@ -24,4 +24,8 @@ export const DEXIE_STORES_V2 = {
 
 export const DEXIE_STORES_V3 = {
   ...DEXIE_STORES_V2,
+};
+
+export const DEXIE_STORES_V4 = {
+  ...DEXIE_STORES_V3,
 };

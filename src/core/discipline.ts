@@ -28,6 +28,51 @@ export interface DisciplineCalculatorInput {
   countRestDaysInDiscipline?: boolean;
 }
 
+export interface WeeklyDisciplineTrendPoint {
+  weekStart: string;
+  disciplinePercent: number | null;
+  completedSessions: number;
+  streak: number | null;
+  volumeKg: number;
+}
+
+export function calculateWeeklyDisciplineTrend(
+  todayKey: string,
+  trackingStartDate: string,
+  input: DisciplineCalculatorInput,
+  sessions: WorkoutSession[]
+): WeeklyDisciplineTrendPoint[] {
+  const weekCount = 12;
+  const mondayOffset = getIsoDayOfWeek(todayKey) - 1;
+  const firstWeekStart = addDaysToKey(todayKey, -mondayOffset);
+  const inputWithSessions = { ...input, workoutSessions: sessions };
+
+  return Array.from({ length: weekCount }, (_, index) => {
+    const start = addDaysToKey(firstWeekStart, (index - weekCount + 1) * 7);
+    const end = addDaysToKey(start, 6);
+    const asOf = end > todayKey ? todayKey : end;
+    const hasTrackingData = asOf >= trackingStartDate;
+    const discipline = hasTrackingData
+      ? calculateDisciplineSummary(start, asOf, asOf, inputWithSessions, trackingStartDate)
+      : null;
+    const completedSessions = sessions.filter(
+      (session) =>
+        session.status === 'completed' && session.dateKey >= start && session.dateKey <= asOf
+    );
+
+    return {
+      weekStart: start,
+      disciplinePercent:
+        discipline && discipline.totalEvaluatedDays > 0 ? discipline.percentage : null,
+      completedSessions: completedSessions.length,
+      streak: hasTrackingData
+        ? calculateStreaks(trackingStartDate, asOf, inputWithSessions).currentStreak
+        : null,
+      volumeKg: completedSessions.reduce((total, session) => total + session.totalVolumeKg, 0),
+    };
+  });
+}
+
 export function getUniqueCompletedExerciseIds(
   logsForDate: DailyExerciseLog[]
 ): string[] {

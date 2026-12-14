@@ -1,34 +1,59 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { registerSW } from 'virtual:pwa-register';
 import { AppShell } from './components/layout/AppShell';
 import { BrandLogo, Panel } from './components/ui/Primitives';
-import type { NavSection } from './core/types';
+import type { NavSection, ThemeMode } from './core/types';
 import { settingsRepository } from './data/repository/settingsRepository';
 import { workoutRepository } from './data/repository/workoutRepository';
-import { CalendarView } from './features/calendar/CalendarView';
-import { ProgramView } from './features/program/ProgramView';
-import { ProgressView } from './features/progress/ProgressView';
-import { SettingsView } from './features/settings/SettingsView';
 import { useFitnessData } from './hooks/useFitnessData';
+import { playUiSound } from './core/sounds';
 
 const THEME_STORAGE_KEY = 'latihanku-theme';
+const CalendarView = lazy(() =>
+  import('./features/calendar/CalendarView').then((module) => ({ default: module.CalendarView }))
+);
+const ProgramView = lazy(() =>
+  import('./features/program/ProgramView').then((module) => ({ default: module.ProgramView }))
+);
+const ProgressView = lazy(() =>
+  import('./features/progress/ProgressView').then((module) => ({ default: module.ProgressView }))
+);
+const SettingsView = lazy(() =>
+  import('./features/settings/SettingsView').then((module) => ({ default: module.SettingsView }))
+);
 
 export default function App() {
-  const { isReady, initError, todayKey, data, derived } = useFitnessData();
+  const { isReady, initError, todayKey, data, derived, refreshData } = useFitnessData();
   const [activeSection, setActiveSection] = useState<NavSection>('calendar');
 
-  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+  const [themeMode, setThemeMode] = useState<ThemeMode>(() => {
     try {
       const saved = localStorage.getItem(THEME_STORAGE_KEY);
-      return saved === 'light' ? 'light' : 'dark';
+      return saved === 'light' || saved === 'dark' || saved === 'system' ? saved : 'system';
     } catch {
-      return 'dark';
+      return 'system';
     }
   });
-
+  const [systemPrefersDark, setSystemPrefersDark] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches
+  );
+  const theme = themeMode === 'system' ? (systemPrefersDark ? 'dark' : 'light') : themeMode;
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [updateFn, setUpdateFn] = useState<(() => Promise<void>) | null>(null);
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-color-scheme: dark)');
+    const updateSystemTheme = (event: MediaQueryListEvent) => setSystemPrefersDark(event.matches);
+
+    if (typeof preference.addEventListener === 'function') {
+      preference.addEventListener('change', updateSystemTheme);
+      return () => preference.removeEventListener('change', updateSystemTheme);
+    }
+
+    preference.addListener(updateSystemTheme);
+    return () => preference.removeListener(updateSystemTheme);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -37,12 +62,24 @@ export default function App() {
     } else {
       root.classList.remove('dark');
     }
+    root.style.colorScheme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute(
+      'content',
+      theme === 'dark' ? '#0F1419' : '#FAFAFA'
+    );
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      localStorage.setItem(THEME_STORAGE_KEY, themeMode);
     } catch {
       // Ignore storage write restriction
     }
-  }, [theme]);
+  }, [theme, themeMode]);
+
+  useEffect(() => {
+    if (!isReady) return;
+    settingsRepository.updateAppSettings({ theme }).catch((error) => {
+      console.error('Gagal menyimpan preferensi tema:', error);
+    });
+  }, [isReady, theme]);
 
   useEffect(() => {
     try {
@@ -56,12 +93,6 @@ export default function App() {
       // SW registration may be unsupported in restricted contexts
     }
   }, []);
-
-  const handleToggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    settingsRepository.updateAppSettings({ theme: next }).catch(() => {});
-  };
 
   const handleQuickStartWorkout = async () => {
     if (!data || !derived) return;
@@ -83,6 +114,7 @@ export default function App() {
       split,
       exercises: exs,
     });
+    playUiSound('session-start');
     setActiveSection('calendar');
   };
 
@@ -130,47 +162,60 @@ export default function App() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
         >
-          {activeSection === 'program' && (
-            <ProgramView
-              splits={data.splits}
-              exercises={data.exercises}
-              weeklyRules={data.weeklyRules}
-              dateOverrides={data.dateOverrides}
-            />
-          )}
+          <Suspense
+            fallback={
+              <div
+                className="min-h-[40vh] flex flex-col items-center justify-center gap-2 text-sm text-zinc-500 dark:text-zinc-400"
+                role="status"
+              >
+                <BrandLogo className="h-8 w-8" />
+                <span>Memuat tampilan...</span>
+              </div>
+            }
+          >
+            {activeSection === 'program' && (
+              <ProgramView
+                splits={data.splits}
+                exercises={data.exercises}
+                weeklyRules={data.weeklyRules}
+                dateOverrides={data.dateOverrides}
+              />
+            )}
 
-          {activeSection === 'calendar' && (
-            <CalendarView
-              todayKey={todayKey}
-              trackingStartDate={data.profile?.trackingStartDate ?? todayKey}
-              calcInput={derived.calcInput}
-              streaks={derived.streaks}
-              splits={data.splits}
-              exercises={data.exercises}
-              dateOverrides={data.dateOverrides}
-              sessions={data.workoutSessions}
-              sessionExercises={data.workoutSessionExercises}
-              sets={data.workoutSets}
-              settings={data.settings}
-            />
-          )}
+            {activeSection === 'calendar' && (
+              <CalendarView
+                todayKey={todayKey}
+                trackingStartDate={data.profile?.trackingStartDate ?? todayKey}
+                calcInput={derived.calcInput}
+                streaks={derived.streaks}
+                splits={data.splits}
+                exercises={data.exercises}
+                dateOverrides={data.dateOverrides}
+                sessions={data.workoutSessions}
+                sessionExercises={data.workoutSessionExercises}
+                sets={data.workoutSets}
+                settings={data.settings}
+              />
+            )}
 
-          {activeSection === 'progress' && (
-            <ProgressView
-              todayKey={todayKey}
-              profile={data.profile}
-              bodyMetrics={data.bodyMetrics}
-            />
-          )}
+            {activeSection === 'progress' && (
+              <ProgressView
+                todayKey={todayKey}
+                profile={data.profile}
+                bodyMetrics={data.bodyMetrics}
+              />
+            )}
 
-          {activeSection === 'settings' && (
-            <SettingsView
-              settings={data.settings}
-              metadata={data.metadata}
-              theme={theme}
-              onToggleTheme={handleToggleTheme}
-            />
-          )}
+            {activeSection === 'settings' && (
+              <SettingsView
+                settings={data.settings}
+                metadata={data.metadata}
+                themeMode={themeMode}
+                onChangeThemeMode={setThemeMode}
+                onDataReset={refreshData}
+              />
+            )}
+          </Suspense>
         </motion.div>
       </AppShell>
     </MotionConfig>

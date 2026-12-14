@@ -45,6 +45,13 @@ export const profileGoalSchema = z.object({
     .trim()
     .min(1, 'Nama panggilan wajib diisi.')
     .max(60, 'Nama maksimal 60 karakter.'),
+  gender: z
+    .union([
+      z.literal(''),
+      z.enum(['female', 'male', 'non_binary', 'prefer_not_to_say']),
+      z.null(),
+    ])
+    .transform((value) => (value === '' ? null : value)),
   age: z
     .union([
       z.literal(''),
@@ -265,6 +272,10 @@ const userProfileRecordSchema = z
   .object({
     id: z.string().min(1),
     displayName: z.string(),
+    gender: z
+      .enum(['female', 'male', 'non_binary', 'prefer_not_to_say'])
+      .nullable()
+      .optional(),
     trackingStartDate: dateKeySchema,
     updatedAt: z.string().min(1),
   })

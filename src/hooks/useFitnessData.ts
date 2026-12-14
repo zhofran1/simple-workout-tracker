@@ -44,6 +44,7 @@ export interface FitnessSnapshot {
 export function useFitnessData() {
   const [initialized, setInitialized] = useState(false);
   const [initError, setInitError] = useState<string | null>(null);
+  const [dataRevision, setDataRevision] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -105,7 +106,7 @@ export function useFitnessData() {
       settings: settings ?? null,
       metadata: metadata ?? null,
     };
-  }, [initialized]);
+  }, [initialized, dataRevision]);
 
   const todayKey = todayDateKey();
 
@@ -162,6 +163,7 @@ export function useFitnessData() {
     isReady: initialized && raw !== null && raw !== undefined,
     initError,
     todayKey,
+    refreshData: () => setDataRevision((revision) => revision + 1),
     data: raw
       ? {
           isReady: true,

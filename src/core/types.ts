@@ -8,6 +8,9 @@ export enum DisciplineStatus {
 
 export type DayOfWeek = 1 | 2 | 3 | 4 | 5 | 6 | 7; // 1 = Senin, 7 = Minggu
 
+export type ThemeMode = 'system' | 'light' | 'dark';
+export type Gender = 'female' | 'male' | 'non_binary' | 'prefer_not_to_say';
+
 export type SplitColor =
   | 'emerald'
   | 'sky'
@@ -119,6 +122,7 @@ export interface WorkoutSet {
 export interface UserProfileGoal {
   id: string; // singleton 'default'
   displayName: string;
+  gender: Gender | null;
   age: number | null;
   currentWeightKg: number | null;
   currentHeightCm: number | null;

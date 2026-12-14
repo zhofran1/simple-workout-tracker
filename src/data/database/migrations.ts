@@ -43,6 +43,7 @@ export function buildDefaultProfileGoal(todayKey: string, nowIso: string): UserP
   return {
     id: 'default',
     displayName: 'Atlet Pribadi',
+    gender: null,
     age: null,
     currentWeightKg: null,
     currentHeightCm: null,
@@ -118,4 +119,23 @@ export async function migrateV2ToV3(tx: Transaction): Promise<void> {
   await tx
     .table('databaseMetadata')
     .put(buildDatabaseMetadata(nowIso, existingMeta?.seededAt ?? nowIso));
+}
+
+export async function migrateV3ToV4(tx: Transaction): Promise<void> {
+  const nowIso = new Date().toISOString();
+  const existingMeta = (await tx.table('databaseMetadata').get('meta')) as
+    | DatabaseMetadata
+    | undefined;
+  await tx.table('userProfileGoal').toCollection().modify((profile: Partial<UserProfileGoal>) => {
+    Object.assign(profile, normalizeProfileV3ToV4(profile));
+  });
+  await tx
+    .table('databaseMetadata')
+    .put(buildDatabaseMetadata(nowIso, existingMeta?.seededAt ?? nowIso));
+}
+
+export function normalizeProfileV3ToV4(
+  profile: Partial<UserProfileGoal>
+): Partial<UserProfileGoal> {
+  return { ...profile, gender: profile.gender ?? null };
 }

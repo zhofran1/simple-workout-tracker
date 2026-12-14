@@ -5,6 +5,11 @@ export interface StorageHealthInfo {
   persisted: boolean | null;
   usageBytes: number | null;
   quotaBytes: number | null;
+  usageScope: 'indexedDB' | 'site' | null;
+}
+
+interface StorageEstimateWithDetails extends StorageEstimate {
+  usageDetails?: { indexedDB?: number };
 }
 
 export const settingsRepository = {
@@ -39,23 +44,27 @@ export const settingsRepository = {
 
   async getStorageHealthInfo(): Promise<StorageHealthInfo> {
     if (typeof navigator === 'undefined' || !navigator.storage) {
-      return { persisted: null, usageBytes: null, quotaBytes: null };
+      return { persisted: null, usageBytes: null, quotaBytes: null, usageScope: null };
     }
     let persisted: boolean | null = null;
     let usageBytes: number | null = null;
     let quotaBytes: number | null = null;
+    let usageScope: StorageHealthInfo['usageScope'] = null;
     try {
       if (navigator.storage.persisted) {
         persisted = await navigator.storage.persisted();
       }
       if (navigator.storage.estimate) {
-        const est = await navigator.storage.estimate();
-        usageBytes = est.usage ?? null;
+        const est = (await navigator.storage.estimate()) as StorageEstimateWithDetails;
+        const indexedDbUsage = est.usageDetails?.indexedDB;
+        const hasIndexedDbUsage = typeof indexedDbUsage === 'number';
+        usageBytes = hasIndexedDbUsage ? indexedDbUsage : est.usage ?? null;
         quotaBytes = est.quota ?? null;
+        usageScope = hasIndexedDbUsage ? 'indexedDB' : 'site';
       }
     } catch {
       // Browser denied storage inspection
     }
-    return { persisted, usageBytes, quotaBytes };
+    return { persisted, usageBytes, quotaBytes, usageScope };
   },
 };

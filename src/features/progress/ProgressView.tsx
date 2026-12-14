@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Edit3, Plus, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronUp, Edit3, Plus, Trash2 } from 'lucide-react';
 import {
   CartesianGrid,
   Line,
@@ -18,7 +18,7 @@ import { calculateBMI } from '../../core/calculators';
 import { formatDateKeyDisplay } from '../../core/dateKey';
 import { bodyMetricEntrySchema, profileGoalSchema } from '../../core/validation';
 import { formatHeight, formatWeight } from '../../core/utils';
-import type { BodyMetricEntry, UserProfileGoal } from '../../core/types';
+import type { BodyMetricEntry, Gender, UserProfileGoal } from '../../core/types';
 import {
   Button,
   ConfirmDialog,
@@ -28,6 +28,7 @@ import {
   Input,
   ModalDialog,
   Panel,
+  Select,
 } from '../../components/ui/Primitives';
 
 interface ProgressViewProps {
@@ -41,12 +42,16 @@ type ProfileFormOutput = z.output<typeof profileGoalSchema>;
 type MetricFormInput = z.input<typeof bodyMetricEntrySchema>;
 type MetricFormOutput = z.output<typeof bodyMetricEntrySchema>;
 
+const getFormGender = (gender: Gender | null | undefined): '' | 'female' | 'male' =>
+  gender === 'female' || gender === 'male' ? gender : '';
+
 export const ProgressView: React.FC<ProgressViewProps> = ({
   todayKey,
   profile,
   bodyMetrics,
 }) => {
   const [profileSavedMsg, setProfileSavedMsg] = useState<string | null>(null);
+  const [isProfileCollapsed, setIsProfileCollapsed] = useState(true);
   const [metricModalOpen, setMetricModalOpen] = useState(false);
   const [editingMetric, setEditingMetric] = useState<BodyMetricEntry | null>(null);
   const [metricToDelete, setMetricToDelete] = useState<BodyMetricEntry | null>(null);
@@ -55,6 +60,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
     resolver: zodResolver(profileGoalSchema),
     defaultValues: {
       displayName: profile?.displayName ?? 'Atlet Pribadi',
+      gender: getFormGender(profile?.gender),
       age: profile?.age ?? '',
       currentWeightKg: profile?.currentWeightKg ?? '',
       currentHeightCm: profile?.currentHeightCm ?? '',
@@ -69,6 +75,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
     if (profile) {
       profileForm.reset({
         displayName: profile.displayName,
+        gender: getFormGender(profile.gender),
         age: profile.age ?? '',
         currentWeightKg: profile.currentWeightKg ?? '',
         currentHeightCm: profile.currentHeightCm ?? '',
@@ -81,7 +88,14 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   }, [profile, profileForm]);
 
   const onSaveProfile = async (values: ProfileFormOutput) => {
-    await progressRepository.saveProfileGoal(values);
+    const legacyGender =
+      profile?.gender === 'non_binary' || profile?.gender === 'prefer_not_to_say'
+        ? profile.gender
+        : null;
+    await progressRepository.saveProfileGoal({
+      ...values,
+      gender: values.gender ?? legacyGender,
+    });
     setProfileSavedMsg('Profil dan target tubuh berhasil diperbarui.');
   };
 
@@ -144,7 +158,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
 
   const bmiResult =
     latestWeight && latestHeight && latestWeight > 0 && latestHeight > 0
-      ? calculateBMI(latestWeight, latestHeight, profile?.age)
+      ? calculateBMI(latestWeight, latestHeight, profile?.age, profile?.gender)
       : null;
 
   const chartData = [...bodyMetrics]
@@ -167,120 +181,166 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
         {/* Profile & Optional Body Targets */}
         <Panel className="lg:col-span-7 p-4 sm:p-6 space-y-5">
-          <div>
-            <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
-              Profil Dasar & Target Tubuh
-            </h2>
-            <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-              Data fisik saat ini, tanggal mulai pelacakan, dan target opsional Anda.
-            </p>
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="text-base font-semibold text-zinc-900 dark:text-zinc-100">
+                Profil Dasar & Target Tubuh
+              </h2>
+              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                Data fisik saat ini, tanggal mulai pelacakan, dan target opsional Anda.
+              </p>
+            </div>
+            <button
+              type="button"
+              aria-expanded={!isProfileCollapsed}
+              aria-controls="profile-form-content"
+              aria-label={
+                isProfileCollapsed
+                  ? 'Buka Profil Dasar & Target Tubuh'
+                  : 'Minimize Profil Dasar & Target Tubuh'
+              }
+              onClick={() => setIsProfileCollapsed((collapsed) => !collapsed)}
+              className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] shrink-0 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
+            >
+              {isProfileCollapsed ? (
+                <ChevronDown className="w-4 h-4" />
+              ) : (
+                <ChevronUp className="w-4 h-4" />
+              )}
+            </button>
           </div>
 
-          <AnimatePresence>
-            {profileSavedMsg && (
-              <motion.div
-                initial={{ opacity: 0, y: -4 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -4 }}
-                transition={{ duration: 0.16, ease: 'easeOut' }}
-                className="rounded-lg border border-emerald-500/40 bg-emerald-500/8 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-400"
-              >
-                {profileSavedMsg}
+          <div id="profile-form-content">
+            <AnimatePresence initial={false}>
+              {!isProfileCollapsed && (
+                <motion.div
+                  key="profile-form-content"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
+                >
+                  <AnimatePresence>
+                    {profileSavedMsg && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                        className="mb-5 rounded-lg border border-emerald-500/40 bg-emerald-500/8 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-400"
+                      >
+                        {profileSavedMsg}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <form onSubmit={profileForm.handleSubmit(onSaveProfile)} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="sm:col-span-2">
+                      <FieldLabel htmlFor="prof-name">Nama Panggilan</FieldLabel>
+                      <Input id="prof-name" {...profileForm.register('displayName')} />
+                      <FieldError message={profileForm.formState.errors.displayName?.message} />
+                    </div>
+                    <div>
+                      <FieldLabel htmlFor="prof-age" hint="Opsional">
+                        Usia (tahun)
+                      </FieldLabel>
+                      <Input id="prof-age" type="number" {...profileForm.register('age')} />
+                      <FieldError message={profileForm.formState.errors.age?.message} />
+                    </div>
+                    <div>
+                      <FieldLabel htmlFor="prof-gender" hint="Opsional">
+                        Gender
+                      </FieldLabel>
+                      <Select id="prof-gender" {...profileForm.register('gender')}>
+                        <option value="" hidden></option>
+                        <option value="female">Perempuan</option>
+                        <option value="male">Laki-laki</option>
+                      </Select>
+                      <FieldError message={profileForm.formState.errors.gender?.message} />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <FieldLabel htmlFor="prof-w">Berat Saat Ini (kg)</FieldLabel>
+                      <Input
+                        id="prof-w"
+                        type="number"
+                        step="0.1"
+                        {...profileForm.register('currentWeightKg')}
+                      />
+                      <FieldError message={profileForm.formState.errors.currentWeightKg?.message} />
+                    </div>
+                    <div>
+                      <FieldLabel htmlFor="prof-h">Tinggi Saat Ini (cm)</FieldLabel>
+                      <Input
+                        id="prof-h"
+                        type="number"
+                        step="0.5"
+                        {...profileForm.register('currentHeightCm')}
+                      />
+                      <FieldError message={profileForm.formState.errors.currentHeightCm?.message} />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <FieldLabel htmlFor="prof-tw" hint="Opsional">
+                        Target Berat (kg)
+                      </FieldLabel>
+                      <Input
+                        id="prof-tw"
+                        type="number"
+                        step="0.1"
+                        {...profileForm.register('targetWeightKg')}
+                      />
+                      <FieldError message={profileForm.formState.errors.targetWeightKg?.message} />
+                    </div>
+                    <div>
+                      <FieldLabel htmlFor="prof-th" hint="Opsional">
+                        Target Tinggi (cm)
+                      </FieldLabel>
+                      <Input
+                        id="prof-th"
+                        type="number"
+                        step="0.5"
+                        {...profileForm.register('targetHeightCm')}
+                      />
+                      <FieldError message={profileForm.formState.errors.targetHeightCm?.message} />
+                    </div>
+                    <div>
+                      <FieldLabel htmlFor="prof-dur" hint="Minggu · Opsional">
+                        Durasi Target
+                      </FieldLabel>
+                      <Input
+                        id="prof-dur"
+                        type="number"
+                        {...profileForm.register('targetDurationWeeks')}
+                      />
+                      <FieldError message={profileForm.formState.errors.targetDurationWeeks?.message} />
+                    </div>
+                  </div>
+
+                  <div>
+                    <FieldLabel htmlFor="prof-start" hint="Awal perhitungan streak">
+                      Tanggal Mulai Pelacakan
+                    </FieldLabel>
+                    <Input id="prof-start" type="date" {...profileForm.register('trackingStartDate')} />
+                    <FieldError message={profileForm.formState.errors.trackingStartDate?.message} />
+                  </div>
+
+                  <div className="flex justify-end pt-2">
+                    <Button type="submit" className="w-full sm:w-auto">
+                      Simpan Profil
+                    </Button>
+                  </div>
+                </form>
               </motion.div>
             )}
           </AnimatePresence>
-
-          <form onSubmit={profileForm.handleSubmit(onSaveProfile)} className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <FieldLabel htmlFor="prof-name">Nama Panggilan</FieldLabel>
-                <Input id="prof-name" {...profileForm.register('displayName')} />
-                <FieldError message={profileForm.formState.errors.displayName?.message} />
-              </div>
-              <div>
-                <FieldLabel htmlFor="prof-age" hint="Opsional">
-                  Usia (tahun)
-                </FieldLabel>
-                <Input id="prof-age" type="number" {...profileForm.register('age')} />
-                <FieldError message={profileForm.formState.errors.age?.message} />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <FieldLabel htmlFor="prof-w">Berat Saat Ini (kg)</FieldLabel>
-                <Input
-                  id="prof-w"
-                  type="number"
-                  step="0.1"
-                  {...profileForm.register('currentWeightKg')}
-                />
-                <FieldError message={profileForm.formState.errors.currentWeightKg?.message} />
-              </div>
-              <div>
-                <FieldLabel htmlFor="prof-h">Tinggi Saat Ini (cm)</FieldLabel>
-                <Input
-                  id="prof-h"
-                  type="number"
-                  step="0.5"
-                  {...profileForm.register('currentHeightCm')}
-                />
-                <FieldError message={profileForm.formState.errors.currentHeightCm?.message} />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div>
-                <FieldLabel htmlFor="prof-tw" hint="Opsional">
-                  Target Berat (kg)
-                </FieldLabel>
-                <Input
-                  id="prof-tw"
-                  type="number"
-                  step="0.1"
-                  {...profileForm.register('targetWeightKg')}
-                />
-                <FieldError message={profileForm.formState.errors.targetWeightKg?.message} />
-              </div>
-              <div>
-                <FieldLabel htmlFor="prof-th" hint="Opsional">
-                  Target Tinggi (cm)
-                </FieldLabel>
-                <Input
-                  id="prof-th"
-                  type="number"
-                  step="0.5"
-                  {...profileForm.register('targetHeightCm')}
-                />
-                <FieldError message={profileForm.formState.errors.targetHeightCm?.message} />
-              </div>
-              <div>
-                <FieldLabel htmlFor="prof-dur" hint="Minggu · Opsional">
-                  Durasi Target
-                </FieldLabel>
-                <Input
-                  id="prof-dur"
-                  type="number"
-                  {...profileForm.register('targetDurationWeeks')}
-                />
-                <FieldError message={profileForm.formState.errors.targetDurationWeeks?.message} />
-              </div>
-            </div>
-
-            <div>
-              <FieldLabel htmlFor="prof-start" hint="Awal perhitungan streak">
-                Tanggal Mulai Pelacakan
-              </FieldLabel>
-              <Input id="prof-start" type="date" {...profileForm.register('trackingStartDate')} />
-              <FieldError message={profileForm.formState.errors.trackingStartDate?.message} />
-            </div>
-
-            <div className="flex justify-end pt-2">
-              <Button type="submit" className="w-full sm:w-auto">
-                Simpan Profil
-              </Button>
-            </div>
-          </form>
+          </div>
         </Panel>
 
         {/* Body Summary & Target Comparison */}
@@ -488,7 +548,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                       <td className="py-3 px-4 text-right font-mono tabular-nums whitespace-nowrap">
                         {formatCircumferences(m)}
                       </td>
-                      <td className="py-3 px-4 text-zinc-500 dark:text-zinc-400 max-w-[200px] truncate">
+                      <td className="py-3 px-4 max-w-[200px] whitespace-normal break-words text-zinc-500 dark:text-zinc-400">
                         {m.notes || '—'}
                       </td>
                       <td className="py-3 px-4 text-right whitespace-nowrap">

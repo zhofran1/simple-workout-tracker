@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   calculateDisciplineSummary,
   calculateStreaks,
+  calculateWeeklyDisciplineTrend,
   evaluateDayDiscipline,
   getUniqueCompletedExerciseIds,
   resolveDaySchedule,
@@ -13,6 +14,7 @@ import {
   type DailyExerciseLog,
   type ExerciseItem,
   type WeeklyDayRule,
+  type WorkoutSession,
   type WorkoutSplit,
 } from './types';
 
@@ -239,4 +241,40 @@ test('scheduled rest days are automatically valid without logs, preserve streak,
   assert.equal(summary.disciplinedWorkouts, 2);
   assert.equal(summary.disciplinedRestDays, 1);
   assert.equal(summary.percentage, 100);
+});
+
+test('weekly discipline trend uses completed sessions, excludes future sessions, and keeps weeks before tracking empty', () => {
+  const input: DisciplineCalculatorInput = {
+    splits: [],
+    exercises: [],
+    weeklyRules: [],
+    dateOverrides: [],
+    dailyLogs: [],
+  };
+  const session = (id: string, dateKey: string, totalVolumeKg: number): WorkoutSession => ({
+    id,
+    dateKey,
+    splitId: null,
+    splitNameSnapshot: 'Latihan',
+    startedAt: `${dateKey}T08:00:00.000Z`,
+    completedAt: `${dateKey}T08:30:00.000Z`,
+    durationSeconds: 1800,
+    totalVolumeKg,
+    notes: '',
+    status: 'completed',
+  });
+
+  const trend = calculateWeeklyDisciplineTrend(
+    '2026-12-14',
+    '2026-12-14',
+    input,
+    [session('today', '2026-12-14', 600), session('future', '2026-12-15', 200)]
+  );
+  assert.equal(trend.length, 12);
+  assert.equal(trend[0]?.disciplinePercent, null);
+  assert.equal(trend[11]?.weekStart, '2026-12-14');
+  assert.equal(trend[11]?.disciplinePercent, 100);
+  assert.equal(trend[11]?.completedSessions, 1);
+  assert.equal(trend[11]?.streak, 1);
+  assert.equal(trend[11]?.volumeKg, 600);
 });

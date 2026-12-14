@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   addDays,
@@ -36,13 +36,19 @@ import {
   parseDateKey,
   toDateKey,
 } from '../../core/dateKey';
-import { calculateSessionVolume, formatDurationHuman, formatDurationSeconds } from '../../core/calculators';
+import {
+  calculateSessionVolume,
+  formatDurationHuman,
+  formatDurationSeconds,
+} from '../../core/calculators';
 import {
   calculateDisciplineSummary,
+  calculateWeeklyDisciplineTrend,
   evaluateDayDiscipline,
   type DisciplineCalculatorInput,
 } from '../../core/discipline';
 import { cn, formatVolume } from '../../core/utils';
+import { playUiSound } from '../../core/sounds';
 import {
   DisciplineStatus,
   type AppSettings,
@@ -64,6 +70,15 @@ import {
   Select,
   Textarea,
 } from '../../components/ui/Primitives';
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 
 interface CalendarViewProps {
   todayKey: string;
@@ -87,6 +102,13 @@ const RATING_LABELS: Record<number, string> = {
   4: 'Sangat Baik',
   5: 'Maksimal',
 };
+const DISCIPLINE_TREND_METRICS = [
+  { key: 'disciplinePercent', label: 'Disiplin', unit: '%', color: '#10b981' },
+  { key: 'completedSessions', label: 'Sesi selesai', unit: 'sesi', color: '#38bdf8' },
+  { key: 'streak', label: 'Streak', unit: 'hari', color: '#f59e0b' },
+  { key: 'volumeKg', label: 'Volume', unit: 'kg', color: '#a78bfa' },
+] as const;
+type DisciplineTrendMetric = (typeof DISCIPLINE_TREND_METRICS)[number]['key'];
 
 const RatingPicker: React.FC<{
   value: number | null | undefined;
@@ -165,13 +187,16 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   const defaultRest = settings?.defaultRestTimerSeconds ?? 90;
   const [restRemaining, setRestRemaining] = useState(0);
   const [restRunning, setRestRunning] = useState(false);
+  const restFinishedSoundPlayed = useRef(false);
   const [extraExerciseId, setExtraExerciseId] = useState('');
   const [cancelConfirmOpen, setCancelConfirmOpen] = useState(false);
 
   // Session history & edit state
-  const [isHistoryCollapsed, setIsHistoryCollapsed] = useState(false);
+  const [isHistoryCollapsed, setIsHistoryCollapsed] = useState(true);
   const [expandedHistoryId, setExpandedHistoryId] = useState<string | null>(null);
   const [sessionToDelete, setSessionToDelete] = useState<WorkoutSession | null>(null);
+  const [disciplineDetailsOpen, setDisciplineDetailsOpen] = useState(false);
+  const [trendMetric, setTrendMetric] = useState<DisciplineTrendMetric>('disciplinePercent');
 
   useEffect(() => {
     if (!activeSession) {
@@ -191,20 +216,20 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   }, [activeSession]);
 
   useEffect(() => {
-    if (!restRunning || restRemaining <= 0) {
-      if (restRemaining <= 0 && restRunning) setRestRunning(false);
+    if (!restRunning) return;
+    if (restRemaining <= 0) {
+      setRestRunning(false);
+      if (!restFinishedSoundPlayed.current) {
+        restFinishedSoundPlayed.current = true;
+        playUiSound('timer-end');
+      }
       return;
     }
-    const timer = window.setInterval(() => {
-      setRestRemaining((prev) => {
-        if (prev <= 1) {
-          setRestRunning(false);
-          return 0;
-        }
-        return prev - 1;
-      });
+
+    const timer = window.setTimeout(() => {
+      setRestRemaining((previous) => Math.max(0, previous - 1));
     }, 1000);
-    return () => window.clearInterval(timer);
+    return () => window.clearTimeout(timer);
   }, [restRunning, restRemaining]);
 
   const splitMap = useMemo(() => new Map(splits.map((s) => [s.id, s])), [splits]);
@@ -243,6 +268,28 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     const r = getMonthRangeKeys(cursorDate.getFullYear(), cursorDate.getMonth() + 1);
     return calculateDisciplineSummary(r.start, r.end, todayKey, calcInput, trackingStartDate);
   }, [cursorDate, todayKey, calcInput, trackingStartDate]);
+
+  const weeklyTrendData = useMemo(() => {
+    return calculateWeeklyDisciplineTrend(
+      todayKey,
+      trackingStartDate,
+      calcInput,
+      completedSessions
+    ).map((point) => ({
+      ...point,
+      week: formatDateKeyDisplay(point.weekStart, 'd MMM'),
+    }));
+  }, [todayKey, trackingStartDate, calcInput, completedSessions]);
+
+  const selectedTrend = DISCIPLINE_TREND_METRICS.find((metric) => metric.key === trendMetric)!;
+  const hasTrendData = weeklyTrendData.some((point) => {
+    if (trendMetric === 'disciplinePercent') return point.disciplinePercent !== null;
+    if (trendMetric === 'completedSessions') return point.completedSessions > 0;
+    if (trendMetric === 'streak') {
+      return point.streak !== null && (point.disciplinePercent !== null || point.completedSessions > 0);
+    }
+    return point.completedSessions > 0;
+  });
 
   const selectedEval = useMemo(
     () => evaluateDayDiscipline(selectedKey, todayKey, calcInput, trackingStartDate),
@@ -347,6 +394,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       split,
       exercises: splitExs,
     });
+    playUiSound('session-start');
   };
 
   const handleToggleSetCompleted = async (s: WorkoutSet) => {
@@ -356,6 +404,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       restSeconds: nextDone ? defaultRest : 0,
     });
     if (nextDone) {
+      restFinishedSoundPlayed.current = false;
       setRestRemaining(defaultRest);
       setRestRunning(true);
     }
@@ -369,6 +418,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       notes: sessionNotes,
       rating: sessionRating,
     });
+    playUiSound('session-end');
     setRestRunning(false);
     setRestRemaining(0);
     setSessionRating(null);
@@ -478,6 +528,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   variant="outline"
                   size="sm"
                   onClick={() => {
+                    restFinishedSoundPlayed.current = false;
                     setRestRemaining(sec);
                     setRestRunning(true);
                   }}
@@ -715,6 +766,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               variant="primary"
               size="lg"
               className="w-full sm:w-auto"
+              data-sound="none"
               onClick={handleFinishSession}
             >
               <Check className="w-4 h-4" />
@@ -739,37 +791,157 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   }
 
   return (
-    <div className="space-y-6">
-      {/* Compact Streak & Period Discipline Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-        <Panel className="p-3.5 sm:p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Streak Aktif</p>
-          <p className="mt-1 text-lg sm:text-xl font-bold font-mono tabular-nums">
-            {streaks.currentStreak} hari
-          </p>
-        </Panel>
-        <Panel className="p-3.5 sm:p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Streak Terpanjang</p>
-          <p className="mt-1 text-lg sm:text-xl font-bold font-mono tabular-nums">
-            {streaks.longestStreak} hari
-          </p>
-        </Panel>
-        <Panel className="p-3.5 sm:p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Disiplin Mingguan</p>
-          <p className="mt-1 text-lg sm:text-xl font-bold font-mono tabular-nums">
-            {weekSummary.percentage}%
-          </p>
-        </Panel>
-        <Panel className="p-3.5 sm:p-4 hover:-translate-y-0.5 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all duration-150">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">Disiplin Bulanan</p>
-          <p className="mt-1 text-lg sm:text-xl font-bold font-mono tabular-nums">
-            {monthSummary.percentage}%
-          </p>
-        </Panel>
-      </div>
+    <div className="flex flex-col gap-6">
+      <Panel className="order-2 p-3.5 sm:p-4">
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              Aktivitas
+            </h2>
+            <p className="mt-0.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+              Ringkasan dari jadwal dan sesi yang tersimpan
+            </p>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            aria-expanded={disciplineDetailsOpen}
+            aria-controls="discipline-trend-details"
+            onClick={() => setDisciplineDetailsOpen((open) => !open)}
+            className="shrink-0"
+          >
+            {disciplineDetailsOpen ? 'Ringkas' : 'Rincian'}
+            {disciplineDetailsOpen ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
+          </Button>
+        </div>
+
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <div className="rounded-lg bg-zinc-50 dark:bg-zinc-900/70 px-2.5 py-2">
+            <p className="text-[10px] leading-tight text-zinc-500 dark:text-zinc-400">Minggu ini</p>
+            <p className="mt-1 text-sm font-semibold font-mono tabular-nums">
+              {weekSummary.totalEvaluatedDays > 0 ? `${weekSummary.percentage}%` : '—'}
+            </p>
+          </div>
+          <div className="rounded-lg bg-zinc-50 dark:bg-zinc-900/70 px-2.5 py-2">
+            <p className="text-[10px] leading-tight text-zinc-500 dark:text-zinc-400">Streak aktif</p>
+            <p className="mt-1 text-sm font-semibold font-mono tabular-nums">
+              {streaks.currentStreak} hari
+            </p>
+          </div>
+          <div className="rounded-lg bg-zinc-50 dark:bg-zinc-900/70 px-2.5 py-2">
+            <p className="text-[10px] leading-tight text-zinc-500 dark:text-zinc-400">Sesi total</p>
+            <p className="mt-1 text-sm font-semibold font-mono tabular-nums">
+              {completedSessions.length}
+            </p>
+          </div>
+        </div>
+
+        <AnimatePresence initial={false}>
+          {disciplineDetailsOpen && (
+            <motion.div
+              id="discipline-trend-details"
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+              className="overflow-hidden"
+            >
+              <div className="mt-3 border-t border-zinc-200 dark:border-zinc-800/80 pt-3">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                  {DISCIPLINE_TREND_METRICS.map((metric) => (
+                    <button
+                      key={metric.key}
+                      type="button"
+                      aria-pressed={trendMetric === metric.key}
+                      onClick={() => setTrendMetric(metric.key)}
+                      className={cn(
+                        'min-h-9 rounded-lg border px-2 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500',
+                        trendMetric === metric.key
+                          ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                          : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#12161B] dark:text-zinc-400 dark:hover:bg-zinc-900'
+                      )}
+                    >
+                      {metric.label}
+                    </button>
+                  ))}
+                </div>
+
+                <p className="mt-2 text-[11px] text-zinc-500 dark:text-zinc-400">
+                  Tren {selectedTrend.label.toLowerCase()} per minggu · 12 minggu terakhir
+                </p>
+                {hasTrendData ? (
+                  <div className="mt-2 h-44 sm:h-52" role="img" aria-label={`Grafik ${selectedTrend.label} selama 12 minggu`}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <LineChart
+                        data={weeklyTrendData}
+                        margin={{ top: 8, right: 8, left: -18, bottom: 0 }}
+                      >
+                        <CartesianGrid strokeDasharray="3 3" stroke="#71717a" opacity={0.2} />
+                        <XAxis
+                          dataKey="week"
+                          tick={{ fontSize: 10, fill: '#71717a' }}
+                          minTickGap={18}
+                        />
+                        <YAxis
+                          domain={[0, 'auto']}
+                          tick={{ fontSize: 10, fill: '#71717a' }}
+                          width={42}
+                        />
+                        <Tooltip
+                          contentStyle={{
+                            backgroundColor: '#12161B',
+                            border: '1px solid #27272a',
+                            borderRadius: '8px',
+                            color: '#f4f4f5',
+                            fontSize: '11px',
+                          }}
+                          formatter={(value) => [`${value ?? 0} ${selectedTrend.unit}`, selectedTrend.label]}
+                        />
+                        <Line
+                          type="monotone"
+                          dataKey={trendMetric}
+                          name={selectedTrend.label}
+                          stroke={selectedTrend.color}
+                          strokeWidth={2.5}
+                          dot={{ r: 2.5 }}
+                          activeDot={{ r: 4 }}
+                          connectNulls={false}
+                        />
+                      </LineChart>
+                    </ResponsiveContainer>
+                  </div>
+                ) : (
+                  <p className="mt-3 rounded-lg bg-zinc-50 px-3 py-3 text-xs text-zinc-500 dark:bg-zinc-900/70 dark:text-zinc-400">
+                    Belum ada data {selectedTrend.label.toLowerCase()} untuk ditampilkan.
+                  </p>
+                )}
+
+                <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                  <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+                    <p className="text-zinc-500 dark:text-zinc-400">Disiplin bulan ini</p>
+                    <p className="mt-0.5 font-semibold font-mono tabular-nums">
+                      {monthSummary.totalEvaluatedDays > 0 ? `${monthSummary.percentage}%` : '—'}
+                    </p>
+                  </div>
+                  <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 py-2">
+                    <p className="text-zinc-500 dark:text-zinc-400">Streak terpanjang</p>
+                    <p className="mt-0.5 font-semibold font-mono tabular-nums">
+                      {streaks.longestStreak} hari
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </Panel>
 
       {/* Activity Calendar + Selected Day Detail */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+      <div className="order-1 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
         <Panel className="lg:col-span-7 p-3.5 sm:p-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 border-b border-zinc-200 dark:border-zinc-800/80">
             <div className="flex items-center justify-between sm:justify-start gap-2">
@@ -781,7 +953,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
-              <h2 className="text-sm sm:text-base font-semibold flex-1 sm:flex-initial sm:min-w-[150px] text-center truncate">
+              <h2 className="min-w-0 px-1 text-sm sm:text-base font-semibold flex-1 sm:flex-initial sm:min-w-[150px] text-center break-words leading-tight">
                 {format(cursorDate, viewMode === 'monthly' ? 'MMMM yyyy' : "'Minggu' w · MMM yyyy", {
                   locale: idLocale,
                 })}
@@ -898,7 +1070,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     setSelectedKey(key);
                     setEditingOverride(false);
                   }}
-                  aria-label={`Tanggal ${formatDateKeyDisplay(key, 'd MMMM yyyy')}`}
+                  aria-label={`Tanggal ${formatDateKeyDisplay(key, 'd MMMM yyyy')}${sp?.name ? `, ${sp.name}` : ''}`}
+                  title={sp?.name}
                   className={cn(
                     'min-h-[54px] sm:min-h-[64px] p-1 sm:p-1.5 rounded-lg border flex flex-col items-start justify-between text-left transition-all duration-150 hover:-translate-y-[1px] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                     statusColor,
@@ -925,9 +1098,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       <Clock className="w-2.5 h-2.5 sm:w-3 sm:h-3 shrink-0 text-amber-500" />
                     )}
                   </div>
-                  <span className="w-full truncate text-[9px] sm:text-[10px] leading-tight font-medium opacity-90">
-                    {ev.isRestDay ? 'Istirahat' : sp?.name.split(' ')[0] ?? ev.splitName ?? '—'}
-                  </span>
                 </button>
               );
             })}
@@ -935,10 +1105,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
           <div className="mt-4 pt-3 border-t border-zinc-200 dark:border-zinc-800/80 flex flex-wrap gap-x-4 gap-y-2 text-[11px] text-zinc-500 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5 text-emerald-500" /> Latihan Selesai
+              <Check className="w-3.5 h-3.5 text-emerald-500" /> Selesai
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Moon className="w-3.5 h-3.5 text-sky-500" /> Hari Istirahat
+              <Moon className="w-3.5 h-3.5 text-sky-500" /> Istirahat
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-amber-500" /> Menunggu
@@ -1063,6 +1233,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     variant="primary"
                     size="sm"
                     className="w-full sm:w-auto"
+                    data-sound="none"
                     onClick={() =>
                       handleStartSession(
                         selectedKey,
@@ -1091,7 +1262,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         <div className="min-w-0">
                           <p
                             className={cn(
-                              'text-sm font-medium truncate',
+                              'break-words text-sm font-medium',
                               isDone
                                 ? 'line-through text-zinc-400 dark:text-zinc-500'
                                 : 'text-zinc-900 dark:text-zinc-100'
@@ -1099,7 +1270,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           >
                             {ex.name}
                           </p>
-                          <p className="text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums truncate">
+                          <p className="break-words text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
                             {ex.targetSets} × {ex.targetReps} · {ex.weightKg} kg
                             {activeVar ? ` · ${activeVar.name}` : ''}
                           </p>
@@ -1130,7 +1301,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       className="rounded-lg border border-zinc-200 dark:border-zinc-800 px-3.5 py-2.5 text-xs flex items-center justify-between gap-2"
                     >
                       <div className="min-w-0">
-                        <p className="font-semibold text-zinc-900 dark:text-zinc-100 truncate">
+                        <p className="break-words font-semibold text-zinc-900 dark:text-zinc-100">
                           {sess.splitNameSnapshot}
                         </p>
                         <p className="text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
@@ -1163,7 +1334,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       </div>
 
       {/* Workout History with Set Details & Simple Rating */}
-      <Panel className="overflow-hidden">
+      <Panel className="order-3 overflow-hidden">
         <div
           className={cn(
             'px-4 sm:px-5 py-4 flex items-center justify-between gap-3',

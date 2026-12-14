@@ -15,7 +15,7 @@ import {
   type StorageHealthInfo,
 } from '../../data/repository/settingsRepository';
 import { parseAndValidateBackupJson, type BackupPreview } from '../../data/backup/backupLogic';
-import type { AppSettings, BackupPayload, DatabaseMetadata } from '../../core/types';
+import type { AppSettings, BackupPayload, DatabaseMetadata, ThemeMode } from '../../core/types';
 import {
   Button,
   ConfirmDialog,
@@ -28,8 +28,9 @@ import {
 interface SettingsViewProps {
   settings: AppSettings | null;
   metadata: DatabaseMetadata | null;
-  theme: 'dark' | 'light';
-  onToggleTheme: () => void;
+  themeMode: ThemeMode;
+  onChangeThemeMode: (mode: ThemeMode) => void;
+  onDataReset: () => void;
 }
 
 function formatBytes(bytes: number | null): string {
@@ -42,13 +43,15 @@ function formatBytes(bytes: number | null): string {
 export const SettingsView: React.FC<SettingsViewProps> = ({
   settings,
   metadata,
-  theme,
-  onToggleTheme,
+  themeMode,
+  onChangeThemeMode,
+  onDataReset,
 }) => {
   const [storageInfo, setStorageInfo] = useState<StorageHealthInfo>({
     persisted: null,
     usageBytes: null,
     quotaBytes: null,
+    usageScope: null,
   });
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(
     null
@@ -63,6 +66,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [restoreMode, setRestoreMode] = useState<'merge' | 'replace'>('replace');
   const [restoreConfirmOpen, setRestoreConfirmOpen] = useState(false);
   const [clearAllConfirmOpen, setClearAllConfirmOpen] = useState(false);
+  const [clearAllBusy, setClearAllBusy] = useState(false);
 
   const refreshStorageInfo = async () => {
     const info = await settingsRepository.getStorageHealthInfo();
@@ -154,6 +158,33 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             ? `Import dibatalkan dan data lama dipertahankan: ${err.message}`
             : 'Gagal memulihkan data; seluruh perubahan telah dibatalkan.',
       });
+    }
+  };
+
+  const handleClearAllData = async () => {
+    if (clearAllBusy) return;
+    setClearAllBusy(true);
+    try {
+      await backupRepository.clearAllApplicationData();
+      setClearAllConfirmOpen(false);
+      setLastRestoreSummary(null);
+      onDataReset();
+      await refreshStorageInfo();
+      setFeedback({
+        type: 'success',
+        message: 'Semua data lokal telah dihapus dan database dibuat ulang dengan data awal.',
+      });
+    } catch (error) {
+      setClearAllConfirmOpen(false);
+      setFeedback({
+        type: 'error',
+        message:
+          error instanceof Error
+            ? `Reset data gagal: ${error.message}`
+            : 'Reset data gagal. Data lama mungkin masih tersimpan.',
+      });
+    } finally {
+      setClearAllBusy(false);
     }
   };
 
@@ -299,8 +330,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 </div>
                 <div className="flex items-end justify-end">
                   <Button
-                    variant={restoreMode === 'replace' ? 'danger' : 'primary'}
-                    className="w-full sm:w-auto"
+                    variant="primary"
+                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 active:bg-blue-700 dark:bg-blue-500 dark:text-white dark:hover:bg-blue-400 dark:active:bg-blue-500 hover:shadow-blue-500/15 focus-visible:ring-blue-500"
                     onClick={() => setRestoreConfirmOpen(true)}
                   >
                     Jalankan Pemulihan
@@ -320,16 +351,23 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </h2>
 
           <div className="space-y-4">
-            <div className="flex items-center justify-between gap-4">
-              <div>
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <div className="min-w-0">
                 <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100">Tema Tampilan</p>
                 <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                  Beralih antara mode gelap dan terang.
+                  Ikuti perangkat atau pilih tema secara manual.
                 </p>
               </div>
-              <Button variant="outline" size="sm" className="min-w-[88px] shrink-0" onClick={onToggleTheme}>
-                {theme === 'dark' ? 'Gelap' : 'Terang'}
-              </Button>
+              <Select
+                aria-label="Tema tampilan"
+                value={themeMode}
+                onChange={(event) => onChangeThemeMode(event.target.value as ThemeMode)}
+                className="w-full sm:w-40"
+              >
+                <option value="system">Otomatis</option>
+                <option value="light">Terang</option>
+                <option value="dark">Gelap</option>
+              </Select>
             </div>
 
             <div className="pt-3 border-t border-zinc-200 dark:border-zinc-800/80">
@@ -369,7 +407,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               </p>
             </div>
             <div>
-              <p className="text-zinc-500 dark:text-zinc-400">Penggunaan IndexedDB</p>
+              <p className="text-zinc-500 dark:text-zinc-400">
+                {storageInfo.usageScope === 'indexedDB'
+                  ? 'Penggunaan IndexedDB'
+                  : storageInfo.usageScope === 'site'
+                    ? 'Penggunaan Situs'
+                    : 'Penggunaan Penyimpanan'}
+              </p>
               <p className="mt-1 font-mono tabular-nums font-semibold text-zinc-900 dark:text-zinc-100">
                 {formatBytes(storageInfo.usageBytes)} / {formatBytes(storageInfo.quotaBytes)}
               </p>
@@ -377,7 +421,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <div>
               <p className="text-zinc-500 dark:text-zinc-400">Versi DB Lokal</p>
               <p className="mt-1 font-mono tabular-nums font-semibold">
-                v{metadata?.schemaVersion ?? 3}
+                v{metadata?.schemaVersion ?? 4}
               </p>
             </div>
             <div>
@@ -388,6 +432,14 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   : 'Belum pernah'}
               </p>
             </div>
+            {storageInfo.usageScope && (
+              <p className="col-span-2 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  {storageInfo.usageScope === 'site'
+                    ? 'Estimasi mencakup cache offline situs.'
+                    : 'Browser dapat mempertahankan ruang database yang pernah dipakai.'}{' '}
+                  Angka bisa berubah atau terlambat turun setelah reset.
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2.5 sm:gap-2">
@@ -456,16 +508,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       <ConfirmDialog
         open={clearAllConfirmOpen}
         onClose={() => setClearAllConfirmOpen(false)}
-        onConfirm={async () => {
-          await backupRepository.clearAllApplicationData();
-          setClearAllConfirmOpen(false);
-          setLastRestoreSummary(null);
-          await refreshStorageInfo();
-          setFeedback({
-            type: 'success',
-            message: 'Semua data lokal telah dihapus dan database diinisialisasi ulang.',
-          });
-        }}
+        onConfirm={handleClearAllData}
+        busy={clearAllBusy}
         title="Hapus Seluruh Data Aplikasi?"
         message="Tindakan ini tidak dapat dibatalkan kecuali Anda telah mengekspor cadangan JSON. Yakin ingin melanjutkan?"
         confirmLabel="Hapus Permanen"

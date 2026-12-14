@@ -20,8 +20,9 @@ import {
   buildDefaultSettings,
   migrateV1ToV2,
   migrateV2ToV3,
+  migrateV3ToV4,
 } from './migrations';
-import { DEXIE_STORES_V1, DEXIE_STORES_V2, DEXIE_STORES_V3 } from './schema';
+import { DEXIE_STORES_V1, DEXIE_STORES_V2, DEXIE_STORES_V3, DEXIE_STORES_V4 } from './schema';
 
 export class LatihanKuDatabase extends Dexie {
   workoutSplits!: Table<WorkoutSplit, string>;
@@ -46,6 +47,9 @@ export class LatihanKuDatabase extends Dexie {
     this.version(3)
       .stores(DEXIE_STORES_V3)
       .upgrade((tx) => migrateV2ToV3(tx));
+    this.version(4)
+      .stores(DEXIE_STORES_V4)
+      .upgrade((tx) => migrateV3ToV4(tx));
   }
 }
 
@@ -55,10 +59,13 @@ let initPromise: Promise<void> | null = null;
 
 /**
  * Initializes empty database defaults on first run.
- * Seeds starter program structure only when database is genuinely empty.
+ * Workout programs are created by the user, so this never seeds starter splits.
  */
-export async function ensureDatabaseInitialized(database: LatihanKuDatabase = db): Promise<void> {
-  if (initPromise && database === db) {
+export async function ensureDatabaseInitialized(
+  database: LatihanKuDatabase = db,
+  force = false
+): Promise<void> {
+  if (initPromise && database === db && !force) {
     return initPromise;
   }
 
@@ -72,116 +79,61 @@ export async function ensureDatabaseInitialized(database: LatihanKuDatabase = db
         database.workoutSplits,
         database.exerciseItems,
         database.weeklyDayRules,
+        database.dateScheduleOverrides,
+        database.dailyExerciseLogs,
+        database.workoutSessionExercises,
         database.userProfileGoal,
         database.appSettings,
         database.databaseMetadata,
       ],
       async () => {
         const meta = await database.databaseMetadata.get('meta');
-        const splitCount = await database.workoutSplits.count();
+        const starterSplitIds = new Set(['split_push', 'split_pull', 'split_legs']);
+        const starterExerciseIds = ['ex_bench_press', 'ex_lat_pulldown', 'ex_squat'];
 
-        if (!meta && splitCount === 0) {
-          const splits: WorkoutSplit[] = [
-            {
-              id: 'split_push',
-              name: 'Push (Dada, Bahu, Trisep)',
-              color: 'emerald',
-              description: 'Fokus otot dorong tubuh bagian atas.',
-              sortOrder: 0,
-              createdAt: nowIso,
+        const weeklyRules = await database.weeklyDayRules.toArray();
+        for (const rule of weeklyRules) {
+          if (rule.splitId && starterSplitIds.has(rule.splitId)) {
+            await database.weeklyDayRules.update(rule.dayOfWeek, {
+              splitId: null,
+              isRestDay: false,
               updatedAt: nowIso,
-            },
-            {
-              id: 'split_pull',
-              name: 'Pull (Punggung, Bisep)',
-              color: 'sky',
-              description: 'Fokus tarikan punggung dan lengan depan.',
-              sortOrder: 1,
-              createdAt: nowIso,
-              updatedAt: nowIso,
-            },
-            {
-              id: 'split_legs',
-              name: 'Legs (Kaki & Core)',
-              color: 'amber',
-              description: 'Fondasi tubuh bagian bawah dan inti.',
-              sortOrder: 2,
-              createdAt: nowIso,
-              updatedAt: nowIso,
-            },
-          ];
-
-          const exercises: ExerciseItem[] = [
-            {
-              id: 'ex_bench_press',
-              splitId: 'split_push',
-              name: 'Bench Press',
-              targetSets: 4,
-              targetReps: '8-10',
-              weightKg: 40,
-              variations: [
-                { id: 'var_bp_barbell', name: 'Barbell Flat Bench Press' },
-                { id: 'var_bp_dumbbell', name: 'Dumbbell Flat Press' },
-              ],
-              activeVariationId: 'var_bp_barbell',
-              notes: '',
-              sortOrder: 0,
-              isArchived: false,
-              createdAt: nowIso,
-              updatedAt: nowIso,
-            },
-            {
-              id: 'ex_lat_pulldown',
-              splitId: 'split_pull',
-              name: 'Pull Up / Lat Pulldown',
-              targetSets: 4,
-              targetReps: '8-12',
-              weightKg: 0,
-              variations: [
-                { id: 'var_lat_bw', name: 'Bodyweight Pull-Up' },
-                { id: 'var_lat_wide', name: 'Wide-Grip Lat Pulldown' },
-              ],
-              activeVariationId: 'var_lat_bw',
-              notes: '',
-              sortOrder: 0,
-              isArchived: false,
-              createdAt: nowIso,
-              updatedAt: nowIso,
-            },
-            {
-              id: 'ex_squat',
-              splitId: 'split_legs',
-              name: 'Squat',
-              targetSets: 4,
-              targetReps: '8-12',
-              weightKg: 40,
-              variations: [
-                { id: 'var_sq_goblet', name: 'Goblet Squat' },
-                { id: 'var_sq_back', name: 'Barbell Back Squat' },
-              ],
-              activeVariationId: 'var_sq_goblet',
-              notes: '',
-              sortOrder: 0,
-              isArchived: false,
-              createdAt: nowIso,
-              updatedAt: nowIso,
-            },
-          ];
-
-          const weeklyRules: WeeklyDayRule[] = [
-            { dayOfWeek: 1, splitId: 'split_push', isRestDay: false, updatedAt: nowIso },
-            { dayOfWeek: 2, splitId: 'split_pull', isRestDay: false, updatedAt: nowIso },
-            { dayOfWeek: 3, splitId: null, isRestDay: true, updatedAt: nowIso },
-            { dayOfWeek: 4, splitId: 'split_legs', isRestDay: false, updatedAt: nowIso },
-            { dayOfWeek: 5, splitId: 'split_push', isRestDay: false, updatedAt: nowIso },
-            { dayOfWeek: 6, splitId: 'split_pull', isRestDay: false, updatedAt: nowIso },
-            { dayOfWeek: 7, splitId: null, isRestDay: true, updatedAt: nowIso },
-          ];
-
-          await database.workoutSplits.bulkPut(splits);
-          await database.exerciseItems.bulkPut(exercises);
-          await database.weeklyDayRules.bulkPut(weeklyRules);
+            });
+          }
         }
+
+        const dateOverrides = await database.dateScheduleOverrides.toArray();
+        for (const override of dateOverrides) {
+          if (override.splitId && starterSplitIds.has(override.splitId)) {
+            await database.dateScheduleOverrides.put({
+              ...override,
+              splitId: null,
+              isRestDay: false,
+              splitNameSnapshot: undefined,
+              expectedExerciseIdsSnapshot: undefined,
+              updatedAt: nowIso,
+            });
+          }
+        }
+
+        for (const exerciseId of starterExerciseIds) {
+          const exercise = await database.exerciseItems.get(exerciseId);
+          if (!exercise) continue;
+          const logCount = await database.dailyExerciseLogs.where('exerciseId').equals(exerciseId).count();
+          const sessionRefCount = await database.workoutSessionExercises
+            .where('exerciseId')
+            .equals(exerciseId)
+            .count();
+          if (logCount > 0 || sessionRefCount > 0) {
+            await database.exerciseItems.update(exerciseId, {
+              isArchived: true,
+              updatedAt: nowIso,
+            });
+          } else {
+            await database.exerciseItems.delete(exerciseId);
+          }
+        }
+        await database.workoutSplits.bulkDelete(Array.from(starterSplitIds));
 
         const existingProfile = await database.userProfileGoal.get('default');
         if (!existingProfile) {

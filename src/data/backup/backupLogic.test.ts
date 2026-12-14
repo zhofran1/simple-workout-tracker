@@ -7,7 +7,11 @@ import {
   mergeRecordsByKey,
   parseAndValidateBackupJson,
 } from './backupLogic';
-import { normalizeExerciseV1ToV2, normalizeSessionV2ToV3 } from '../database/migrations';
+import {
+  normalizeExerciseV1ToV2,
+  normalizeProfileV3ToV4,
+  normalizeSessionV2ToV3,
+} from '../database/migrations';
 
 const REAL_BACKUP_PATH = path.resolve(
   process.cwd(),
@@ -21,6 +25,8 @@ test('real personal v2 backup JSON parses, preserves all IDs/snapshots/nulls/arc
   assert.equal(payload.format, 'latihanku-backup');
   assert.equal(payload.backupVersion, 2);
   assert.equal(payload.schemaVersion, 2);
+  assert.equal(payload.data.userProfileGoal[0]?.gender, undefined);
+  assert.equal(normalizeProfileV3ToV4(payload.data.userProfileGoal[0] ?? {}).gender, null);
   assert.deepEqual(preview.counts, {
     splits: 3,
     exercises: 15,
@@ -115,13 +121,28 @@ test('backup round-trip preserves recorded workout session rating (1..5)', () =>
     ],
     workoutSessionExercises: [],
     workoutSets: [],
-    userProfileGoal: [],
+    userProfileGoal: [
+      {
+        id: 'default',
+        displayName: 'Atlet',
+        gender: 'non_binary',
+        age: 30,
+        currentWeightKg: 70,
+        currentHeightCm: 175,
+        targetWeightKg: null,
+        targetHeightCm: null,
+        targetDurationWeeks: null,
+        trackingStartDate: '2026-11-30',
+        updatedAt: '2026-11-30T00:00:00.000Z',
+      },
+    ],
     bodyMetricEntries: [],
     appSettings: [],
   });
 
   const { payload: reparsed } = parseAndValidateBackupJson(JSON.stringify(payload));
   assert.equal(reparsed.data.workoutSessions[0]?.rating, 4);
+  assert.equal(reparsed.data.userProfileGoal[0]?.gender, 'non_binary');
 });
 
 test('parseAndValidateBackupJson rejects corrupted JSON, broken FKs, and out-of-range ratings', () => {

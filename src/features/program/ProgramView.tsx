@@ -56,6 +56,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
   const isSplitCollapsed = activeSplit ? Boolean(collapsedSplits[activeSplit.id]) : false;
   const toggleSplitCollapsed = (splitId: string) =>
     setCollapsedSplits((prev) => ({ ...prev, [splitId]: !prev[splitId] }));
+  const [isWeeklyScheduleCollapsed, setIsWeeklyScheduleCollapsed] = useState(true);
 
   const [splitModalOpen, setSplitModalOpen] = useState(false);
   const [editingSplit, setEditingSplit] = useState<WorkoutSplit | null>(null);
@@ -217,7 +218,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
     <div className="space-y-6">
       {/* Splits Selector & Create Split */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="min-w-0 flex flex-wrap items-center gap-2">
           {splits.map((split) => {
             const isActive = split.id === activeSplitId;
             return (
@@ -226,7 +227,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                 type="button"
                 onClick={() => setSelectedSplitId(split.id)}
                 className={cn(
-                  'min-h-[44px] sm:min-h-0 h-11 sm:h-10 px-3.5 rounded-lg border text-sm font-medium inline-flex items-center gap-2 transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
+                  'min-h-[44px] sm:min-h-0 sm:h-10 min-w-0 max-w-full px-3.5 py-2 sm:py-0 rounded-lg border text-sm font-medium inline-flex items-center gap-2 transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                   isActive
                     ? 'border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold shadow-sm'
                     : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12161B] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 hover:border-zinc-300 dark:hover:bg-zinc-800/70 dark:hover:border-zinc-700'
@@ -238,7 +239,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                     SPLIT_COLOR_TOKENS[split.color]?.dot ?? 'bg-zinc-500'
                   )}
                 />
-                <span className="whitespace-nowrap">{split.name}</span>
+                <span className="min-w-0 whitespace-normal break-words leading-tight">{split.name}</span>
               </button>
             );
           })}
@@ -506,50 +507,84 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
         {/* Right Column: Weekly Schedule & Custom Date Overrides */}
         <div className="lg:col-span-4 space-y-5 sm:space-y-6">
           <Panel className="p-4 sm:p-5 space-y-4">
-            <div>
-              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                Jadwal Mingguan & Hari Istirahat
-              </h3>
-              <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-                Perubahan berlaku mulai hari ini ke depan tanpa mengubah riwayat tanggal lampau.
-              </p>
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  Jadwal Mingguan & Hari Istirahat
+                </h3>
+                <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                  Perubahan berlaku mulai hari ini ke depan tanpa mengubah riwayat tanggal lampau.
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-expanded={!isWeeklyScheduleCollapsed}
+                aria-controls="weekly-schedule-content"
+                aria-label={
+                  isWeeklyScheduleCollapsed
+                    ? 'Buka Jadwal Mingguan & Hari Istirahat'
+                    : 'Minimize Jadwal Mingguan & Hari Istirahat'
+                }
+                onClick={() => setIsWeeklyScheduleCollapsed((collapsed) => !collapsed)}
+                className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] shrink-0 flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
+              >
+                {isWeeklyScheduleCollapsed ? (
+                  <ChevronDown className="w-4 h-4" />
+                ) : (
+                  <ChevronUp className="w-4 h-4" />
+                )}
+              </button>
             </div>
 
-            <div className="space-y-3">
-              {([1, 2, 3, 4, 5, 6, 7] as DayOfWeek[]).map((dayNum) => {
-                const rule = weeklyRules.find((r) => r.dayOfWeek === dayNum);
-                const val = rule?.isRestDay
-                  ? '__rest__'
-                  : rule?.splitId
-                    ? rule.splitId
-                    : '__none__';
+            <AnimatePresence initial={false}>
+              {!isWeeklyScheduleCollapsed && (
+                <motion.div
+                  id="weekly-schedule-content"
+                  key="weekly-schedule-content"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: 'auto', opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="space-y-3">
+                    {([1, 2, 3, 4, 5, 6, 7] as DayOfWeek[]).map((dayNum) => {
+                      const rule = weeklyRules.find((r) => r.dayOfWeek === dayNum);
+                      const val = rule?.isRestDay
+                        ? '__rest__'
+                        : rule?.splitId
+                          ? rule.splitId
+                          : '__none__';
 
-                return (
-                  <div key={dayNum} className="flex items-center justify-between gap-3">
-                    <label
-                      htmlFor={`week-day-${dayNum}`}
-                      className="text-xs font-medium text-zinc-700 dark:text-zinc-300 w-20 shrink-0"
-                    >
-                      {DAY_NAMES_ID[dayNum].full}
-                    </label>
-                    <Select
-                      id={`week-day-${dayNum}`}
-                      className="h-11 sm:h-10 text-base sm:text-xs"
-                      value={val}
-                      onChange={(e) => handleWeeklyRuleChange(dayNum, e.target.value)}
-                    >
-                      <option value="__rest__">Hari Istirahat</option>
-                      <option value="__none__">Tidak Dijadwalkan</option>
-                      {splits.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.name}
-                        </option>
-                      ))}
-                    </Select>
+                      return (
+                        <div key={dayNum} className="flex items-center justify-between gap-3">
+                          <label
+                            htmlFor={`week-day-${dayNum}`}
+                            className="text-xs font-medium text-zinc-700 dark:text-zinc-300 w-20 shrink-0"
+                          >
+                            {DAY_NAMES_ID[dayNum].full}
+                          </label>
+                          <Select
+                            id={`week-day-${dayNum}`}
+                            className="h-11 sm:h-10 text-base sm:text-xs"
+                            value={val}
+                            onChange={(e) => handleWeeklyRuleChange(dayNum, e.target.value)}
+                          >
+                            <option value="__rest__">Hari Istirahat</option>
+                            <option value="__none__">Tidak Dijadwalkan</option>
+                            {splits.map((s) => (
+                              <option key={s.id} value={s.id}>
+                                {s.name}
+                              </option>
+                            ))}
+                          </Select>
+                        </div>
+                      );
+                    })}
                   </div>
-                );
-              })}
-            </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </Panel>
 
           {/* Custom Schedule for Specific Dates */}
@@ -591,7 +626,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                           {formatDateKeyDisplay(ov.dateKey, 'd MMM yyyy')} · {splitName}
                         </p>
                         {ov.note && (
-                          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+                          <p className="break-words text-[11px] text-zinc-500 dark:text-zinc-400">
                             {ov.note}
                           </p>
                         )}
