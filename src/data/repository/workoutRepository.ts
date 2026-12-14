@@ -1,4 +1,4 @@
-import { calculateSessionVolume } from '../../core/calculators';
+import { calculateEffectiveExerciseLoad, calculateSessionVolume } from '../../core/calculators';
 import { createId } from '../../core/utils';
 import type {
   DailyExerciseLog,
@@ -57,9 +57,16 @@ export const workoutRepository = {
     dateKey: string;
     split: WorkoutSplit | null;
     exercises: ExerciseItem[];
+    bodyWeightKg: number | null;
   }): Promise<WorkoutSession> {
     const nowIso = new Date().toISOString();
     const sessionId = createId('sess');
+    const bodyWeightKgSnapshot =
+      typeof params.bodyWeightKg === 'number' &&
+      Number.isFinite(params.bodyWeightKg) &&
+      params.bodyWeightKg > 0
+        ? params.bodyWeightKg
+        : null;
     const session: WorkoutSession = {
       id: sessionId,
       dateKey: params.dateKey,
@@ -69,6 +76,7 @@ export const workoutRepository = {
       completedAt: null,
       durationSeconds: 0,
       totalVolumeKg: 0,
+      bodyWeightKgSnapshot,
       notes: '',
       rating: null,
       status: 'in_progress',
@@ -87,6 +95,8 @@ export const workoutRepository = {
         sessionId,
         exerciseId: ex.id,
         exerciseNameSnapshot: ex.name,
+        loadTypeSnapshot: ex.loadType,
+        additionalWeightKgSnapshot: ex.weightKg,
         variationNameSnapshot: activeVar?.name ?? null,
         targetSets: ex.targetSets,
         targetReps: ex.targetReps,
@@ -104,7 +114,7 @@ export const workoutRepository = {
           sessionId,
           setNumber: sNum,
           reps: defaultReps,
-          weightKg: ex.weightKg,
+          weightKg: calculateEffectiveExerciseLoad(ex.loadType, ex.weightKg, bodyWeightKgSnapshot),
           completed: false,
           restSeconds: 0,
           completedAt: null,
@@ -179,6 +189,12 @@ export const workoutRepository = {
   },
 
   async addExerciseToSession(sessionId: string, exercise: ExerciseItem): Promise<void> {
+    const session = await db.workoutSessions.get(sessionId);
+    if (!session) throw new Error('Sesi latihan tidak ditemukan.');
+    const bodyWeightKgSnapshot =
+      session.bodyWeightKgSnapshot !== undefined
+        ? session.bodyWeightKgSnapshot
+        : (await db.userProfileGoal.get('default'))?.currentWeightKg ?? null;
     const existingCount = await db.workoutSessionExercises
       .where('sessionId')
       .equals(sessionId)
@@ -190,6 +206,8 @@ export const workoutRepository = {
       sessionId,
       exerciseId: exercise.id,
       exerciseNameSnapshot: exercise.name,
+      loadTypeSnapshot: exercise.loadType,
+      additionalWeightKgSnapshot: exercise.weightKg,
       variationNameSnapshot: activeVar?.name ?? null,
       targetSets: exercise.targetSets,
       targetReps: exercise.targetReps,
@@ -205,7 +223,11 @@ export const workoutRepository = {
       sessionId,
       setNumber: idx + 1,
       reps: defaultReps,
-      weightKg: exercise.weightKg,
+      weightKg: calculateEffectiveExerciseLoad(
+        exercise.loadType,
+        exercise.weightKg,
+        bodyWeightKgSnapshot
+      ),
       completed: false,
       restSeconds: 0,
       completedAt: null,

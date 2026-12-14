@@ -8,19 +8,12 @@ export interface BrandLogoProps {
 }
 
 export const BrandLogo: React.FC<BrandLogoProps> = ({ className }) => (
-  <svg
-    viewBox="0 0 512 512"
-    fill="none"
+  <img
+    src="/pwa-192x192.png"
+    alt=""
     aria-hidden="true"
     className={cn('w-7 h-7 shrink-0 rounded-lg shadow-xs', className)}
-  >
-    <rect width="512" height="512" rx="112" fill="#0F1419" />
-    <rect x="6" y="6" width="500" height="500" rx="106" stroke="#1E293B" strokeWidth="14" />
-    <rect x="88" y="88" width="154" height="194" rx="30" fill="#10B981" />
-    <rect x="88" y="310" width="154" height="114" rx="28" fill="#1E293B" />
-    <rect x="270" y="88" width="154" height="114" rx="28" fill="#F8FAFC" />
-    <rect x="270" y="230" width="154" height="194" rx="30" fill="#34D399" />
-  </svg>
+  />
 );
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -38,11 +31,11 @@ export const Button: React.FC<ButtonProps> = ({
 }) => {
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
     primary:
-      'bg-emerald-600 text-white hover:bg-emerald-500 active:bg-emerald-700 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 dark:active:bg-emerald-500 font-semibold shadow-sm hover:shadow-emerald-500/15',
+      'bg-emerald-500 text-zinc-950 hover:bg-emerald-600 active:bg-emerald-700 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 dark:active:bg-emerald-500 font-semibold shadow-sm hover:shadow-emerald-500/15',
     secondary:
       'bg-zinc-900 text-white hover:bg-zinc-800 active:bg-zinc-950 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-white font-medium shadow-sm',
     outline:
-      'border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#14181E] text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 hover:border-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:border-zinc-600 font-medium',
+      'border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-50 hover:border-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:border-zinc-600 font-medium',
     ghost:
       'text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100 font-medium',
     danger:
@@ -59,7 +52,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       className={cn(
-        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-all duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[#0B0E11] disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-100 ease-out active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950 disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none',
         variants[variant],
         sizes[size],
         className
@@ -77,7 +70,7 @@ export const Panel: React.FC<{
 }> = ({ children, className }) => (
   <section
     className={cn(
-      'rounded-xl border border-zinc-200/90 dark:border-zinc-800/80 bg-white dark:bg-[#12161B] shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-none transition-colors duration-150',
+      'rounded-xl border border-zinc-200/90 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-[0_2px_8px_rgba(24,34,26,0.06)] dark:shadow-none transition-colors duration-150',
       className
     )}
   >
@@ -108,7 +101,7 @@ export const Input = React.forwardRef<
   <input
     ref={ref}
     className={cn(
-      'w-full min-h-[44px] h-11 rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-[#0D1014] px-3 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500',
+      'w-full min-h-[44px] h-11 rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-zinc-950 px-3 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500',
       className
     )}
     {...props}
@@ -123,7 +116,7 @@ export const Select = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      'w-full min-h-[44px] h-11 rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-[#0D1014] px-3 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500 cursor-pointer',
+      'w-full min-h-[44px] h-11 rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-zinc-950 px-3 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500 cursor-pointer',
       className
     )}
     {...props}
@@ -140,7 +133,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      'w-full rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-[#0D1014] px-3 py-2.5 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500',
+      'w-full rounded-lg border border-zinc-300 dark:border-zinc-700/80 bg-white dark:bg-zinc-950 px-3 py-2.5 text-base sm:text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 transition-[border-color,box-shadow,background-color] duration-150 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/60 focus:border-emerald-500',
       className
     )}
     {...props}
@@ -154,7 +147,7 @@ export const FieldError: React.FC<{ message?: string }> = ({ message }) => {
     <motion.p
       initial={{ opacity: 0, y: -3 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.15 }}
+      transition={{ duration: 0.12 }}
       className="mt-1 text-xs text-rose-600 dark:text-rose-400"
     >
       {message}
@@ -187,8 +180,8 @@ export const ModalDialog: React.FC<{
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.16, ease: 'easeOut' }}
-          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 backdrop-blur-[2px] p-0 sm:p-4"
+          transition={{ duration: 0.12, ease: 'easeOut' }}
+          className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
@@ -196,12 +189,12 @@ export const ModalDialog: React.FC<{
           <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
           <motion.div
             key="modal-surface"
-            initial={{ opacity: 0, scale: 0.97, y: 8 }}
+            initial={{ opacity: 0, scale: 0.99, y: 3 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: 6 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, scale: 0.99, y: 2 }}
+            transition={{ duration: 0.14, ease: 'easeOut' }}
             className={cn(
-              'relative z-10 w-full rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12161B] shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain',
+              'relative z-10 w-full rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg max-h-[90dvh] overflow-y-auto overscroll-contain',
               maxWidthClass
             )}
           >
@@ -222,7 +215,7 @@ export const ModalDialog: React.FC<{
                 type="button"
                 onClick={onClose}
                 aria-label="Tutup dialog"
-                className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] -mr-2 -mt-1 flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-95 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer shrink-0"
+                className="min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] -mr-2 -mt-1 flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-[0.99] transition-[color,background-color,transform] duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>

@@ -194,10 +194,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {feedback && (
           <motion.div
             key="settings-feedback"
-            initial={{ opacity: 0, y: -4 }}
+            initial={{ opacity: 0, y: -2 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -4 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
+            exit={{ opacity: 0, y: -2 }}
+            transition={{ duration: 0.12, ease: 'easeOut' }}
           >
             <Panel
               className={`px-4 py-3 text-xs font-medium ${
@@ -216,10 +216,10 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         {lastRestoreSummary && (
           <motion.div
             key="restore-summary"
-            initial={{ opacity: 0, y: 4 }}
+            initial={{ opacity: 0, y: 2 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+            exit={{ opacity: 0, y: 2 }}
+            transition={{ duration: 0.14, ease: 'easeOut' }}
           >
             <Panel className="p-4 text-xs space-y-2">
               <p className="font-semibold text-zinc-900 dark:text-zinc-100">
@@ -270,7 +270,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
             <FieldLabel htmlFor="backup-file-input">Impor dari File Cadangan (.json)</FieldLabel>
             <label
               htmlFor="backup-file-input"
-              className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-[#0D1014] px-4 py-5 sm:py-6 text-center text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 hover:bg-emerald-500/[0.03] active:scale-[0.995] transition-all duration-150 cursor-pointer"
+              className="mt-1 flex items-center justify-center gap-2 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 px-4 py-5 sm:py-6 text-center text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:border-emerald-500 hover:bg-emerald-500/[0.03] active:scale-[0.995] transition-all duration-150 cursor-pointer"
             >
               <Upload className="w-4 h-4 shrink-0 text-emerald-500" />
               <span>Pilih file backup JSON Dashboard untuk divalidasi & dipratinjau</span>
@@ -285,7 +285,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </div>
 
           {pendingBackup && (
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-4 bg-zinc-50 dark:bg-[#0D1014]">
+            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 space-y-4 bg-zinc-50 dark:bg-zinc-950">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -331,7 +331,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 <div className="flex items-end justify-end">
                   <Button
                     variant="primary"
-                    className="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 active:bg-blue-700 dark:bg-blue-500 dark:text-white dark:hover:bg-blue-400 dark:active:bg-blue-500 hover:shadow-blue-500/15 focus-visible:ring-blue-500"
+                    className="w-full sm:w-auto"
                     onClick={() => setRestoreConfirmOpen(true)}
                   >
                     Jalankan Pemulihan

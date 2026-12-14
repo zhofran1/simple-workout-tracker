@@ -4,6 +4,7 @@ import type {
   DateScheduleOverride,
   DayOfWeek,
   ExerciseItem,
+  ExerciseLoadType,
   ExerciseVariation,
   SplitColor,
   WeeklyDayRule,
@@ -90,6 +91,7 @@ export const programRepository = {
     targetSets: number;
     targetReps: string;
     weightKg: number;
+    loadType: ExerciseLoadType;
     notes: string;
     initialVariationName?: string;
   }): Promise<ExerciseItem> {
@@ -115,6 +117,7 @@ export const programRepository = {
       targetSets: input.targetSets,
       targetReps: input.targetReps.trim(),
       weightKg: input.weightKg,
+      loadType: input.loadType,
       variations,
       activeVariationId,
       notes: input.notes.trim(),
@@ -132,7 +135,7 @@ export const programRepository = {
     patch: Partial<
       Pick<
         ExerciseItem,
-        'name' | 'targetSets' | 'targetReps' | 'weightKg' | 'notes' | 'variations' | 'activeVariationId' | 'sortOrder'
+        'name' | 'targetSets' | 'targetReps' | 'weightKg' | 'loadType' | 'notes' | 'variations' | 'activeVariationId' | 'sortOrder'
       >
     >
   ): Promise<void> {

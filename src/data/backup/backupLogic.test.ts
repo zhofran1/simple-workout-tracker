@@ -9,6 +9,7 @@ import {
 } from './backupLogic';
 import {
   normalizeExerciseV1ToV2,
+  normalizeExerciseV4ToV5,
   normalizeProfileV3ToV4,
   normalizeSessionV2ToV3,
 } from '../database/migrations';
@@ -26,6 +27,7 @@ test('synthetic v2 backup JSON parses, preserves IDs/snapshots/nulls/archived, a
   assert.equal(payload.backupVersion, 2);
   assert.equal(payload.schemaVersion, 2);
   assert.equal(payload.data.userProfileGoal[0]?.gender, undefined);
+  assert.equal(payload.data.exerciseItems[0]?.loadType, 'external');
   assert.equal(normalizeProfileV3ToV4(payload.data.userProfileGoal[0] ?? {}).gender, null);
   assert.deepEqual(preview.counts, {
     splits: 3,
@@ -83,7 +85,7 @@ test('synthetic v2 backup JSON parses, preserves IDs/snapshots/nulls/archived, a
   assert.deepEqual(reparsed.data, payload.data);
 });
 
-test('backup round-trip preserves recorded workout session rating (1..5)', () => {
+test('backup round-trip preserves session ratings and bodyweight load snapshots', () => {
   const payload = buildBackupPayload({
     workoutSplits: [
       {
@@ -96,7 +98,23 @@ test('backup round-trip preserves recorded workout session rating (1..5)', () =>
         updatedAt: '2026-11-30T00:00:00.000Z',
       },
     ],
-    exerciseItems: [],
+    exerciseItems: [
+      {
+        id: 'ex_bw',
+        splitId: 's1',
+        name: 'Push Up',
+        targetSets: 3,
+        targetReps: '12',
+        weightKg: 5,
+        loadType: 'bodyweight',
+        variations: [],
+        activeVariationId: null,
+        notes: '',
+        sortOrder: 0,
+        createdAt: '2026-11-30T00:00:00.000Z',
+        updatedAt: '2026-11-30T00:00:00.000Z',
+      },
+    ],
     weeklyDayRules: [],
     dateScheduleOverrides: [],
     dailyExerciseLogs: [],
@@ -110,12 +128,27 @@ test('backup round-trip preserves recorded workout session rating (1..5)', () =>
         completedAt: '2026-11-30T06:45:00.000Z',
         durationSeconds: 2700,
         totalVolumeKg: 1200,
+        bodyWeightKgSnapshot: 70,
         notes: 'Solid form',
         rating: 4,
         status: 'completed',
       },
     ],
-    workoutSessionExercises: [],
+    workoutSessionExercises: [
+      {
+        id: 'sex_bw',
+        sessionId: 'sess_rated',
+        exerciseId: 'ex_bw',
+        exerciseNameSnapshot: 'Push Up',
+        loadTypeSnapshot: 'bodyweight',
+        additionalWeightKgSnapshot: 5,
+        variationNameSnapshot: null,
+        targetSets: 3,
+        targetReps: '12',
+        sortOrder: 0,
+        notes: '',
+      },
+    ],
     workoutSets: [],
     userProfileGoal: [
       {
@@ -138,6 +171,9 @@ test('backup round-trip preserves recorded workout session rating (1..5)', () =>
 
   const { payload: reparsed } = parseAndValidateBackupJson(JSON.stringify(payload));
   assert.equal(reparsed.data.workoutSessions[0]?.rating, 4);
+  assert.equal(reparsed.data.workoutSessions[0]?.bodyWeightKgSnapshot, 70);
+  assert.equal(reparsed.data.exerciseItems[0]?.loadType, 'bodyweight');
+  assert.equal(reparsed.data.workoutSessionExercises[0]?.additionalWeightKgSnapshot, 5);
   assert.equal(reparsed.data.userProfileGoal[0]?.gender, 'non_binary');
 });
 
@@ -263,5 +299,11 @@ test('normalizeExerciseV1ToV2 fills missing v2 fields safely', () => {
   assert.equal(migrated.targetSets, 3);
   assert.equal(migrated.targetReps, '8-12');
   assert.equal(migrated.isArchived, false);
+  assert.equal(migrated.loadType, 'external');
   assert.deepEqual(migrated.variations, []);
+});
+
+test('normalizeExerciseV4ToV5 preserves bodyweight and defaults old exercises to external load', () => {
+  assert.equal(normalizeExerciseV4ToV5({ loadType: 'bodyweight' }).loadType, 'bodyweight');
+  assert.equal(normalizeExerciseV4ToV5({}).loadType, 'external');
 });

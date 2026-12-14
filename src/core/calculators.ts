@@ -1,4 +1,19 @@
-import type { BmiResult, Gender } from './types';
+import type { BmiResult, ExerciseLoadType, Gender } from './types';
+
+export function calculateEffectiveExerciseLoad(
+  loadType: ExerciseLoadType,
+  additionalWeightKg: number,
+  bodyWeightKg?: number | null
+): number {
+  const additional = Number.isFinite(additionalWeightKg) ? Math.max(0, additionalWeightKg) : 0;
+  const bodyWeight =
+    loadType === 'bodyweight' &&
+    Number.isFinite(bodyWeightKg) &&
+    (bodyWeightKg ?? 0) > 0
+      ? bodyWeightKg ?? 0
+      : 0;
+  return Math.round((bodyWeight + additional) * 100) / 100;
+}
 
 /**
  * Calculates Body Mass Index: BMI = Weight (kg) / Height (m)^2.

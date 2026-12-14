@@ -21,8 +21,15 @@ import {
   migrateV1ToV2,
   migrateV2ToV3,
   migrateV3ToV4,
+  migrateV4ToV5,
 } from './migrations';
-import { DEXIE_STORES_V1, DEXIE_STORES_V2, DEXIE_STORES_V3, DEXIE_STORES_V4 } from './schema';
+import {
+  DEXIE_STORES_V1,
+  DEXIE_STORES_V2,
+  DEXIE_STORES_V3,
+  DEXIE_STORES_V4,
+  DEXIE_STORES_V5,
+} from './schema';
 
 export class LatihanKuDatabase extends Dexie {
   workoutSplits!: Table<WorkoutSplit, string>;
@@ -50,6 +57,9 @@ export class LatihanKuDatabase extends Dexie {
     this.version(4)
       .stores(DEXIE_STORES_V4)
       .upgrade((tx) => migrateV3ToV4(tx));
+    this.version(5)
+      .stores(DEXIE_STORES_V5)
+      .upgrade((tx) => migrateV4ToV5(tx));
   }
 }
 

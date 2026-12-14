@@ -19,7 +19,6 @@ import {
   ChevronUp,
   Clock,
   Moon,
-  Play,
   Plus,
   RotateCcw,
   Star,
@@ -103,10 +102,10 @@ const RATING_LABELS: Record<number, string> = {
   5: 'Maksimal',
 };
 const DISCIPLINE_TREND_METRICS = [
-  { key: 'disciplinePercent', label: 'Disiplin', unit: '%', color: '#10b981' },
-  { key: 'completedSessions', label: 'Sesi selesai', unit: 'sesi', color: '#38bdf8' },
-  { key: 'streak', label: 'Streak', unit: 'hari', color: '#f59e0b' },
-  { key: 'volumeKg', label: 'Volume', unit: 'kg', color: '#a78bfa' },
+  { key: 'disciplinePercent', label: 'Disiplin', unit: '%', color: 'var(--app-primary)' },
+  { key: 'completedSessions', label: 'Sesi selesai', unit: 'sesi', color: 'var(--app-trend-sessions)' },
+  { key: 'streak', label: 'Streak', unit: 'hari', color: 'var(--app-trend-streak)' },
+  { key: 'volumeKg', label: 'Volume', unit: 'kg', color: 'var(--app-trend-volume)' },
 ] as const;
 type DisciplineTrendMetric = (typeof DISCIPLINE_TREND_METRICS)[number]['key'];
 
@@ -128,7 +127,7 @@ const RatingPicker: React.FC<{
             aria-label={`Beri rating ${star} dari 5`}
             aria-pressed={active}
             className={cn(
-              'flex items-center justify-center rounded-md transition-all duration-150 hover:scale-110 active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 cursor-pointer',
+              'flex items-center justify-center rounded-md transition-transform duration-100 hover:scale-[1.02] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/70 cursor-pointer',
               size === 'md'
                 ? 'min-h-[44px] min-w-[44px]'
                 : 'min-h-[44px] min-w-[40px] sm:min-h-[32px] sm:min-w-[32px]',
@@ -382,21 +381,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     });
   };
 
-  const handleStartSession = async (dateKey: string, splitIdToStart: string | null) => {
-    const split = splitIdToStart ? splits.find((s) => s.id === splitIdToStart) ?? null : null;
-    const splitExs = split
-      ? exercises
-          .filter((e) => e.splitId === split.id && !e.isArchived)
-          .sort((a, b) => a.sortOrder - b.sortOrder)
-      : [];
-    await workoutRepository.startWorkoutSession({
-      dateKey,
-      split,
-      exercises: splitExs,
-    });
-    playUiSound('session-start');
-  };
-
   const handleToggleSetCompleted = async (s: WorkoutSet) => {
     const nextDone = !s.completed;
     await workoutRepository.updateWorkoutSet(s.id, {
@@ -583,7 +567,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 key={sessEx.id}
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.12, ease: 'easeOut' }}
               >
                 <Panel className="overflow-hidden">
                 <div className="px-4 sm:px-5 py-4 border-b border-zinc-200 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -595,6 +579,17 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       {sessEx.variationNameSnapshot ? `${sessEx.variationNameSnapshot} · ` : ''}
                       Target: {sessEx.targetSets} × {sessEx.targetReps}
                     </p>
+                    {sessEx.loadTypeSnapshot === 'bodyweight' && (
+                      <p className="text-xs text-zinc-500 dark:text-zinc-400">
+                        Bodyweight{' '}
+                        {activeSession?.bodyWeightKgSnapshot
+                          ? `${activeSession.bodyWeightKgSnapshot} kg`
+                          : '(berat badan belum diatur di Profil)'}
+                        {sessEx.additionalWeightKgSnapshot
+                          ? ` + ${sessEx.additionalWeightKgSnapshot} kg`
+                          : ''}
+                      </p>
+                    )}
                   </div>
                   <p className="text-xs font-mono tabular-nums font-semibold text-emerald-600 dark:text-emerald-400">
                     Volume: {formatVolume(exVolume)}
@@ -614,7 +609,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       key={setRow.id}
                       className={cn(
                         'grid grid-cols-12 gap-1.5 sm:gap-2 items-center rounded-lg p-1.5 transition-colors duration-150',
-                        setRow.completed ? 'bg-emerald-500/8' : 'bg-zinc-50 dark:bg-[#0D1014]'
+                        setRow.completed ? 'bg-emerald-500/8' : 'bg-zinc-50 dark:bg-zinc-950'
                       )}
                     >
                       <div className="col-span-3 sm:col-span-2 flex items-center gap-0.5 sm:gap-1 min-w-0">
@@ -674,10 +669,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                               : `Selesaikan set ${setRow.setNumber}`
                           }
                           className={cn(
-                            'h-11 w-full max-w-[96px] rounded-lg flex items-center justify-center gap-1 text-xs font-semibold transition-all duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
+                            'h-11 w-full max-w-[96px] rounded-lg flex items-center justify-center gap-1 text-xs font-semibold transition-[color,background-color,transform] duration-100 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                             setRow.completed
                               ? 'bg-emerald-600 text-white dark:bg-emerald-500 dark:text-zinc-950'
-                              : 'border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-[#12161B] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+                              : 'border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
                           )}
                         >
                           <Check className="w-4 h-4" />
@@ -805,12 +800,13 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           <Button
             variant="outline"
             size="sm"
+            aria-label={disciplineDetailsOpen ? 'Ringkas aktivitas' : 'Tampilkan detail aktivitas'}
+            title={disciplineDetailsOpen ? 'Ringkas aktivitas' : 'Tampilkan detail aktivitas'}
             aria-expanded={disciplineDetailsOpen}
             aria-controls="discipline-trend-details"
             onClick={() => setDisciplineDetailsOpen((open) => !open)}
-            className="shrink-0"
+            className="shrink-0 px-3"
           >
-            {disciplineDetailsOpen ? 'Ringkas' : 'Rincian'}
             {disciplineDetailsOpen ? (
               <ChevronUp className="w-3.5 h-3.5" />
             ) : (
@@ -847,7 +843,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.18, ease: 'easeOut' }}
+              transition={{ duration: 0.14, ease: 'easeOut' }}
               className="overflow-hidden"
             >
               <div className="mt-3 border-t border-zinc-200 dark:border-zinc-800/80 pt-3">
@@ -862,7 +858,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         'min-h-9 rounded-lg border px-2 text-[11px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500',
                         trendMetric === metric.key
                           ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
-                          : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-[#12161B] dark:text-zinc-400 dark:hover:bg-zinc-900'
+                          : 'border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900'
                       )}
                     >
                       {metric.label}
@@ -880,23 +876,23 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         data={weeklyTrendData}
                         margin={{ top: 8, right: 8, left: -18, bottom: 0 }}
                       >
-                        <CartesianGrid strokeDasharray="3 3" stroke="#71717a" opacity={0.2} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="var(--app-border)" opacity={0.8} />
                         <XAxis
                           dataKey="week"
-                          tick={{ fontSize: 10, fill: '#71717a' }}
+                          tick={{ fontSize: 10, fill: 'var(--app-text-secondary)' }}
                           minTickGap={18}
                         />
                         <YAxis
                           domain={[0, 'auto']}
-                          tick={{ fontSize: 10, fill: '#71717a' }}
+                          tick={{ fontSize: 10, fill: 'var(--app-text-secondary)' }}
                           width={42}
                         />
                         <Tooltip
                           contentStyle={{
-                            backgroundColor: '#12161B',
-                            border: '1px solid #27272a',
+                            backgroundColor: 'var(--app-surface)',
+                            border: '1px solid var(--app-border)',
                             borderRadius: '8px',
-                            color: '#f4f4f5',
+                            color: 'var(--app-text)',
                             fontSize: '11px',
                           }}
                           formatter={(value) => [`${value ?? 0} ${selectedTrend.unit}`, selectedTrend.label]}
@@ -1030,7 +1026,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             key={`${viewMode}-${format(cursorDate, 'yyyy-MM-dd')}`}
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.12, ease: 'easeOut' }}
             className="mt-3.5 sm:mt-4 grid grid-cols-7 gap-1 sm:gap-1.5 text-center"
           >
             {WEEKDAY_HEADERS.map((h) => (
@@ -1073,11 +1069,11 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   aria-label={`Tanggal ${formatDateKeyDisplay(key, 'd MMMM yyyy')}${sp?.name ? `, ${sp.name}` : ''}`}
                   title={sp?.name}
                   className={cn(
-                    'min-h-[54px] sm:min-h-[64px] p-1 sm:p-1.5 rounded-lg border flex flex-col items-start justify-between text-left transition-all duration-150 hover:-translate-y-[1px] active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
+                    'min-h-[54px] sm:min-h-[64px] p-1 sm:p-1.5 rounded-lg border flex flex-col items-start justify-between text-left transition-[background-color,border-color,box-shadow,transform] duration-100 hover:-translate-y-px active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                     statusColor,
                     !inCurrentMonth && 'opacity-40',
                     isSelected &&
-                      'ring-2 ring-emerald-500 ring-offset-1 ring-offset-white dark:ring-offset-[#12161B]',
+                      'ring-2 ring-emerald-500 ring-offset-1 ring-offset-white dark:ring-offset-zinc-900',
                     isToday && !isSelected && 'ring-1 ring-zinc-400 dark:ring-zinc-500'
                   )}
                 >
@@ -1221,32 +1217,6 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                 </div>
               )}
 
-              {/* Quick Start Session button for any day <= today */}
-              {selectedKey <= todayKey && (
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
-                  <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                    {!selectedEval.isRestDay && selectedEval.splitId
-                      ? `Checklist: ${selectedEval.completedExerciseCount}/${selectedEval.expectedExerciseCount}`
-                      : 'Catat sesi latihan untuk tanggal ini'}
-                  </p>
-                  <Button
-                    variant="primary"
-                    size="sm"
-                    className="w-full sm:w-auto"
-                    data-sound="none"
-                    onClick={() =>
-                      handleStartSession(
-                        selectedKey,
-                        selectedEval.splitId ?? splits[0]?.id ?? null
-                      )
-                    }
-                  >
-                    <Play className="w-3.5 h-3.5" />
-                    Mulai Sesi
-                  </Button>
-                </div>
-              )}
-
               {!selectedEval.isRestDay && selectedEval.splitId && dayExercises.length > 0 && (
                 <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden">
                   {dayExercises.map((ex) => {
@@ -1257,7 +1227,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                     return (
                       <div
                         key={ex.id}
-                        className="px-3 sm:px-3.5 py-3 flex items-center justify-between gap-2.5 bg-white dark:bg-[#0F1318]"
+                        className="px-3 sm:px-3.5 py-3 flex items-center justify-between gap-2.5 bg-white dark:bg-zinc-900"
                       >
                         <div className="min-w-0">
                           <p
@@ -1271,7 +1241,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             {ex.name}
                           </p>
                           <p className="break-words text-xs text-zinc-500 dark:text-zinc-400 font-mono tabular-nums">
-                            {ex.targetSets} × {ex.targetReps} · {ex.weightKg} kg
+                            {ex.targetSets} × {ex.targetReps} ·{' '}
+                            {ex.loadType === 'bodyweight'
+                              ? `Bodyweight${ex.weightKg > 0 ? ` + ${ex.weightKg} kg` : ''}`
+                              : `${ex.weightKg} kg`}
                             {activeVar ? ` · ${activeVar.name}` : ''}
                           </p>
                         </div>
@@ -1378,7 +1351,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.14, ease: 'easeOut' }}
               className="overflow-hidden"
             >
               {completedSessions.length === 0 ? (
@@ -1456,7 +1429,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                               initial={{ height: 0, opacity: 0 }}
                               animate={{ height: 'auto', opacity: 1 }}
                               exit={{ height: 0, opacity: 0 }}
-                              transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                              transition={{ duration: 0.14, ease: 'easeOut' }}
                               className="overflow-hidden"
                             >
                               <div className="pt-3 border-t border-zinc-100 dark:border-zinc-800/70 space-y-3">
@@ -1475,6 +1448,17 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                                           {se.exerciseNameSnapshot}
                                           {se.variationNameSnapshot ? ` (${se.variationNameSnapshot})` : ''}
                                         </p>
+                                        {se.loadTypeSnapshot === 'bodyweight' && (
+                                          <p className="mt-0.5 text-zinc-500 dark:text-zinc-400">
+                                            Bodyweight{' '}
+                                            {sess.bodyWeightKgSnapshot
+                                              ? `${sess.bodyWeightKgSnapshot} kg`
+                                              : '(berat badan belum diatur di Profil)'}
+                                            {se.additionalWeightKgSnapshot
+                                              ? ` + ${se.additionalWeightKgSnapshot} kg`
+                                              : ''}
+                                          </p>
+                                        )}
                                         <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 font-mono tabular-nums text-zinc-500 dark:text-zinc-400">
                                           {seSets.map((st) => (
                                             <span

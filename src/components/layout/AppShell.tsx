@@ -15,7 +15,7 @@ import { cn } from '../../core/utils';
 import type { NavSection } from '../../core/types';
 import { playUiSound } from '../../core/sounds';
 import { useOnlineStatus, usePWAInstall } from '../../hooks/usePWAInstall';
-import { BrandLogo, Button, ModalDialog } from '../ui/Primitives';
+import { Button, ModalDialog } from '../ui/Primitives';
 
 interface PrimaryTab {
   id: Exclude<NavSection, 'settings'>;
@@ -25,7 +25,7 @@ interface PrimaryTab {
 
 const PRIMARY_TABS: PrimaryTab[] = [
   { id: 'program', label: 'Program', icon: Dumbbell },
-  { id: 'calendar', label: 'Kalender', icon: CalendarDays },
+  { id: 'calendar', label: 'Sesi', icon: CalendarDays },
   { id: 'progress', label: 'Progres', icon: TrendingUp },
 ];
 
@@ -57,7 +57,7 @@ export const AppShell: React.FC<AppShellProps> = ({
 
   return (
     <div
-      className="min-h-[100dvh] min-w-0 flex flex-col overflow-x-clip bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100"
+      className="min-h-[100dvh] min-w-0 flex flex-col overflow-x-clip bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100"
       onClickCapture={(event) => {
         const target = event.target;
         if (!(target instanceof Element)) return;
@@ -74,9 +74,9 @@ export const AppShell: React.FC<AppShellProps> = ({
       }}
     >
       {/* Three-Zone Top Header */}
-      <header className="sticky top-0 z-30 pt-safe border-b border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-[#0F1318]/95 backdrop-blur-sm">
+      <header className="sticky top-0 z-30 pt-safe border-b border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-900/95">
         <div className="max-w-7xl mx-auto h-14 sm:h-16 px-3.5 sm:px-4 lg:px-8 flex items-center justify-between gap-2 sm:gap-8">
-          {/* Zone 1: Brand Logo & Wordmark */}
+          {/* Zone 1: Wordmark */}
           <a
             href="#calendar"
             onClick={(e) => {
@@ -85,8 +85,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             }}
             className="min-h-[44px] inline-flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0"
           >
-            <BrandLogo className="w-7 h-7 sm:w-8 sm:h-8" />
-            <span>Dashboard</span>
+            <span>DASHBOARD</span>
           </a>
 
           {/* Zone 2: 3 Primary Navigation Tabs (Desktop) */}
@@ -136,9 +135,9 @@ export const AppShell: React.FC<AppShellProps> = ({
             >
               <Play className="w-3.5 h-3.5" />
               <span className="hidden min-[360px]:inline">
-                {hasActiveSession ? 'Lanjut Sesi' : 'Mulai Latihan'}
+                {hasActiveSession ? 'LANJUT SESI' : 'MULAI SESI'}
               </span>
-              <span className="min-[360px]:hidden">{hasActiveSession ? 'Lanjut' : 'Mulai'}</span>
+              <span className="min-[360px]:hidden">{hasActiveSession ? 'LANJUT' : 'MULAI'}</span>
             </Button>
 
             <button
@@ -150,7 +149,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               aria-current={activeSection === 'settings' ? 'page' : undefined}
               title="Pengaturan & Cadangan"
               className={cn(
-                'min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center rounded-lg border transition-all duration-150 active:scale-[0.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer shrink-0',
+                'min-h-[44px] min-w-[44px] sm:min-h-[40px] sm:min-w-[40px] flex items-center justify-center rounded-lg border transition-[color,background-color,border-color,transform] duration-100 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer shrink-0',
                 activeSection === 'settings'
                   ? 'border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
                   : 'border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700'
@@ -168,7 +167,7 @@ export const AppShell: React.FC<AppShellProps> = ({
         {(!isOnline ||
           updateAvailable ||
           (!installBannerDismissed && !isInstalled && (isInstallable || isIOS))) && (
-          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-[#12161B] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="rounded-xl border border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs text-zinc-500 dark:text-zinc-400">
             <div className="flex items-center justify-between gap-2">
               <span className="min-w-0 break-words">{formatDateKeyDisplay(todayKey)}</span>
               {!isOnline && (
@@ -233,7 +232,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Mobile Bottom 3-Tab Bar */}
       <nav
         aria-label="Navigasi seluler"
-        className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-30 pb-safe border-t border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-[#0F1318]/95 backdrop-blur-md"
+        className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-30 pb-safe border-t border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-900/95"
       >
         <div className="h-16 grid grid-cols-3 items-center">
           {PRIMARY_TABS.map((tab) => {
@@ -246,7 +245,7 @@ export const AppShell: React.FC<AppShellProps> = ({
                 onClick={() => onNavigate(tab.id)}
                 aria-current={isActive ? 'page' : undefined}
                 className={cn(
-                  'relative h-full min-h-[48px] flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-all duration-150 active:scale-95 cursor-pointer',
+                  'relative h-full min-h-[48px] flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-[color,transform] duration-100 active:scale-[0.99] cursor-pointer',
                   isActive
                     ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
                     : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'

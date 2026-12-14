@@ -218,16 +218,16 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.14, ease: 'easeOut' }}
                   className="overflow-hidden"
                 >
                   <AnimatePresence>
                     {profileSavedMsg && (
                       <motion.div
-                        initial={{ opacity: 0, y: -4 }}
+                        initial={{ opacity: 0, y: -2 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
-                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                        transition={{ duration: 0.12, ease: 'easeOut' }}
                         className="mb-5 rounded-lg border border-emerald-500/40 bg-emerald-500/8 px-3.5 py-2.5 text-xs text-emerald-700 dark:text-emerald-400"
                       >
                         {profileSavedMsg}
@@ -418,26 +418,26 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
 
         {chartData.length >= 2 && (
           <motion.div
-            initial={{ opacity: 0, y: 6 }}
+            initial={{ opacity: 0, y: 3 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.14, ease: 'easeOut' }}
             className="p-3 sm:p-5 border-b border-zinc-200 dark:border-zinc-800/80 h-56 sm:h-60"
           >
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 6, right: 8, left: -12, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#27272a" opacity={0.25} />
-                <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#71717a' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="var(--app-border)" opacity={0.8} />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: 'var(--app-text-secondary)' }} />
                 <YAxis
                   domain={['auto', 'auto']}
-                  tick={{ fontSize: 11, fill: '#71717a' }}
+                  tick={{ fontSize: 11, fill: 'var(--app-text-secondary)' }}
                   width={42}
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#12161B',
-                    border: '1px solid #27272a',
+                    backgroundColor: 'var(--app-surface)',
+                    border: '1px solid var(--app-border)',
                     borderRadius: '8px',
-                    color: '#f4f4f5',
+                    color: 'var(--app-text)',
                     fontSize: '12px',
                   }}
                 />
@@ -445,7 +445,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
                   type="monotone"
                   dataKey="weight"
                   name="Berat (kg)"
-                  stroke="#10b981"
+                  stroke="var(--app-primary)"
                   strokeWidth={2.5}
                   dot={{ r: 4 }}
                 />

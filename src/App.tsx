@@ -65,7 +65,7 @@ export default function App() {
     root.style.colorScheme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       'content',
-      theme === 'dark' ? '#0F1419' : '#FAFAFA'
+      theme === 'dark' ? '#101310' : '#F5F7F3'
     );
     try {
       localStorage.setItem(THEME_STORAGE_KEY, themeMode);
@@ -113,6 +113,7 @@ export default function App() {
       dateKey: todayKey,
       split,
       exercises: exs,
+      bodyWeightKg: data.profile?.currentWeightKg ?? null,
     });
     playUiSound('session-start');
     setActiveSection('calendar');
@@ -120,7 +121,7 @@ export default function App() {
 
   if (initError) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 pt-safe pb-safe bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
+      <div className="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 pt-safe pb-safe bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
         <Panel className="max-w-md w-full p-5 sm:p-6 space-y-3">
           <h1 className="text-base font-semibold text-rose-600 dark:text-rose-400">
             Gagal Memuat Database Lokal
@@ -133,7 +134,7 @@ export default function App() {
 
   if (!isReady || !data || !derived) {
     return (
-      <div className="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 pt-safe pb-safe bg-zinc-50 dark:bg-[#0B0E11] text-zinc-900 dark:text-zinc-100">
+      <div className="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 pt-safe pb-safe bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100">
         <div className="space-y-2.5 text-center">
           <BrandLogo className="w-10 h-10 mx-auto" />
           <p className="text-sm font-semibold">Dashboard</p>
@@ -158,9 +159,9 @@ export default function App() {
       >
         <motion.div
           key={activeSection}
-          initial={{ opacity: 0, y: 7 }}
+          initial={{ opacity: 0, y: 3 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.12, ease: 'easeOut' }}
         >
           <Suspense
             fallback={
@@ -178,7 +179,7 @@ export default function App() {
                 splits={data.splits}
                 exercises={data.exercises}
                 weeklyRules={data.weeklyRules}
-                dateOverrides={data.dateOverrides}
+                bodyWeightKg={data.profile?.currentWeightKg ?? null}
               />
             )}
 

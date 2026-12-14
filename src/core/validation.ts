@@ -36,6 +36,7 @@ export const exerciseFormSchema = z.object({
     .number({ error: 'Beban harus berupa angka.' })
     .min(0, 'Beban tidak boleh negatif.')
     .max(1000, 'Beban maksimal 1000 kg.'),
+  loadType: z.enum(['external', 'bodyweight']).default('external'),
   notes: z.string().trim().max(300, 'Catatan maksimal 300 karakter.').default(''),
 });
 
@@ -210,6 +211,7 @@ const exerciseItemRecordSchema = z
     targetSets: z.number(),
     targetReps: z.string(),
     weightKg: z.number(),
+    loadType: z.enum(['external', 'bodyweight']).default('external'),
     sortOrder: z.number(),
     createdAt: z.string().min(1),
     updatedAt: z.string().min(1),

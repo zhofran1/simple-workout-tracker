@@ -17,6 +17,7 @@ export function normalizeExerciseV1ToV2(item: Partial<ExerciseItem>): ExerciseIt
     targetSets: typeof item.targetSets === 'number' && item.targetSets > 0 ? item.targetSets : 3,
     targetReps: item.targetReps ?? '8-12',
     weightKg: typeof item.weightKg === 'number' && item.weightKg >= 0 ? item.weightKg : 0,
+    loadType: item.loadType === 'bodyweight' ? 'bodyweight' : 'external',
     variations: Array.isArray(item.variations) ? item.variations : [],
     activeVariationId: item.activeVariationId ?? null,
     notes: item.notes ?? '',
@@ -24,6 +25,13 @@ export function normalizeExerciseV1ToV2(item: Partial<ExerciseItem>): ExerciseIt
     isArchived: Boolean(item.isArchived),
     createdAt: item.createdAt ?? now,
     updatedAt: item.updatedAt ?? now,
+  };
+}
+
+export function normalizeExerciseV4ToV5(record: Partial<ExerciseItem>): Partial<ExerciseItem> {
+  return {
+    ...record,
+    loadType: record.loadType === 'bodyweight' ? 'bodyweight' : 'external',
   };
 }
 
@@ -128,6 +136,19 @@ export async function migrateV3ToV4(tx: Transaction): Promise<void> {
     | undefined;
   await tx.table('userProfileGoal').toCollection().modify((profile: Partial<UserProfileGoal>) => {
     Object.assign(profile, normalizeProfileV3ToV4(profile));
+  });
+  await tx
+    .table('databaseMetadata')
+    .put(buildDatabaseMetadata(nowIso, existingMeta?.seededAt ?? nowIso));
+}
+
+export async function migrateV4ToV5(tx: Transaction): Promise<void> {
+  const nowIso = new Date().toISOString();
+  const existingMeta = (await tx.table('databaseMetadata').get('meta')) as
+    | DatabaseMetadata
+    | undefined;
+  await tx.table('exerciseItems').toCollection().modify((item: Partial<ExerciseItem>) => {
+    Object.assign(item, normalizeExerciseV4ToV5(item));
   });
   await tx
     .table('databaseMetadata')

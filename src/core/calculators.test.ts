@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   calculateBMI,
+  calculateEffectiveExerciseLoad,
   calculateSessionVolume,
   calculateSetVolume,
   formatDurationHuman,
@@ -43,6 +44,13 @@ test('calculateBMI rejects non-positive inputs', () => {
   assert.throws(() => calculateBMI(0, 170, 25));
   assert.throws(() => calculateBMI(70, -10, 25));
   assert.throws(() => calculateBMI(70, 170, Number.NaN));
+});
+
+test('effective bodyweight load adds profile weight and external load, while external mode stays unchanged', () => {
+  assert.equal(calculateEffectiveExerciseLoad('bodyweight', 5, 70), 75);
+  assert.equal(calculateEffectiveExerciseLoad('bodyweight', 0, 70), 70);
+  assert.equal(calculateEffectiveExerciseLoad('bodyweight', 5, null), 5);
+  assert.equal(calculateEffectiveExerciseLoad('external', 25, 70), 25);
 });
 
 test('training volume and duration formatting are accurate', () => {

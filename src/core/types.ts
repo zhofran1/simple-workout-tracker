@@ -10,6 +10,7 @@ export type DayOfWeek = 1 | 2 | 3 | 4 | 5 | 6 | 7; // 1 = Senin, 7 = Minggu
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 export type Gender = 'female' | 'male' | 'non_binary' | 'prefer_not_to_say';
+export type ExerciseLoadType = 'external' | 'bodyweight';
 
 export type SplitColor =
   | 'emerald'
@@ -44,6 +45,7 @@ export interface ExerciseItem {
   targetSets: number;
   targetReps: string;
   weightKg: number;
+  loadType: ExerciseLoadType;
   variations: ExerciseVariation[];
   activeVariationId: string | null;
   notes: string;
@@ -90,6 +92,7 @@ export interface WorkoutSession {
   completedAt: string | null;
   durationSeconds: number;
   totalVolumeKg: number;
+  bodyWeightKgSnapshot?: number | null;
   notes: string;
   rating?: number | null;
   status: 'in_progress' | 'completed';
@@ -100,6 +103,8 @@ export interface WorkoutSessionExercise {
   sessionId: string;
   exerciseId: string;
   exerciseNameSnapshot: string;
+  loadTypeSnapshot?: ExerciseLoadType;
+  additionalWeightKgSnapshot?: number;
   variationNameSnapshot: string | null;
   targetSets: number;
   targetReps: string;

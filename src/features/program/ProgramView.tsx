@@ -3,13 +3,11 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowDown, ArrowUp, CalendarPlus, ChevronDown, ChevronUp, Edit3, Plus, Trash2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, ChevronDown, ChevronUp, Edit3, Plus, Trash2 } from 'lucide-react';
 import { programRepository } from '../../data/repository/programRepository';
-import { formatDateKeyDisplay, todayDateKey } from '../../core/dateKey';
 import { exerciseFormSchema, splitFormSchema } from '../../core/validation';
 import { cn, DAY_NAMES_ID, SPLIT_COLOR_TOKENS } from '../../core/utils';
 import type {
-  DateScheduleOverride,
   DayOfWeek,
   ExerciseItem,
   SplitColor,
@@ -33,7 +31,7 @@ interface ProgramViewProps {
   splits: WorkoutSplit[];
   exercises: ExerciseItem[];
   weeklyRules: WeeklyDayRule[];
-  dateOverrides: DateScheduleOverride[];
+  bodyWeightKg: number | null;
 }
 
 type SplitFormInput = z.input<typeof splitFormSchema>;
@@ -45,14 +43,16 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
   splits,
   exercises,
   weeklyRules,
-  dateOverrides,
+  bodyWeightKg,
 }) => {
   const [selectedSplitId, setSelectedSplitId] = useState<string>(splits[0]?.id ?? '');
   const activeSplitId = splits.some((s) => s.id === selectedSplitId)
     ? selectedSplitId
     : splits[0]?.id ?? '';
   const activeSplit = splits.find((s) => s.id === activeSplitId) ?? null;
-  const [collapsedSplits, setCollapsedSplits] = useState<Record<string, boolean>>({});
+  const [collapsedSplits, setCollapsedSplits] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(splits.map((split) => [split.id, true]))
+  );
   const isSplitCollapsed = activeSplit ? Boolean(collapsedSplits[activeSplit.id]) : false;
   const toggleSplitCollapsed = (splitId: string) =>
     setCollapsedSplits((prev) => ({ ...prev, [splitId]: !prev[splitId] }));
@@ -67,15 +67,6 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
   const [exerciseToDelete, setExerciseToDelete] = useState<ExerciseItem | null>(null);
 
   const [variationDrafts, setVariationDrafts] = useState<Record<string, string>>({});
-
-  // Custom date override modal state
-  const [overrideModalOpen, setOverrideModalOpen] = useState(false);
-  const [overrideDateKey, setOverrideDateKey] = useState(todayDateKey());
-  const [overrideMode, setOverrideMode] = useState<'split' | 'rest' | 'unscheduled'>('split');
-  const [overrideSplitId, setOverrideSplitId] = useState<string>(splits[0]?.id ?? '');
-  const [overrideNote, setOverrideNote] = useState('');
-
-  const splitMap = useMemo(() => new Map(splits.map((s) => [s.id, s])), [splits]);
 
   const splitExercises = useMemo(
     () =>
@@ -122,8 +113,9 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
       splitId: activeSplitId,
       name: '',
       targetSets: 3,
-      targetReps: '8-12',
+      targetReps: '12',
       weightKg: 0,
+      loadType: 'external',
       notes: '',
     },
   });
@@ -134,8 +126,9 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
       splitId: activeSplitId,
       name: '',
       targetSets: 3,
-      targetReps: '8-12',
+      targetReps: '12',
       weightKg: 0,
+      loadType: 'external',
       notes: '',
     });
     setExerciseModalOpen(true);
@@ -149,6 +142,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
       targetSets: ex.targetSets,
       targetReps: ex.targetReps,
       weightKg: ex.weightKg,
+      loadType: ex.loadType,
       notes: ex.notes,
     });
     setExerciseModalOpen(true);
@@ -161,6 +155,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
         targetSets: values.targetSets,
         targetReps: values.targetReps,
         weightKg: values.weightKg,
+        loadType: values.loadType,
         notes: values.notes,
       });
     } else {
@@ -186,34 +181,6 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
     }
   };
 
-  const openOverrideModal = (existing?: DateScheduleOverride) => {
-    if (existing) {
-      setOverrideDateKey(existing.dateKey);
-      setOverrideMode(
-        existing.isRestDay ? 'rest' : existing.splitId ? 'split' : 'unscheduled'
-      );
-      setOverrideSplitId(existing.splitId ?? splits[0]?.id ?? '');
-      setOverrideNote(existing.note ?? '');
-    } else {
-      setOverrideDateKey(todayDateKey());
-      setOverrideMode('split');
-      setOverrideSplitId(activeSplitId || splits[0]?.id || '');
-      setOverrideNote('');
-    }
-    setOverrideModalOpen(true);
-  };
-
-  const handleSaveOverride = async (e: React.FormEvent) => {
-    e.preventDefault();
-    await programRepository.upsertDateOverride({
-      dateKey: overrideDateKey,
-      mode: overrideMode,
-      splitId: overrideMode === 'split' ? overrideSplitId || splits[0]?.id || null : null,
-      note: overrideNote,
-    });
-    setOverrideModalOpen(false);
-  };
-
   return (
     <div className="space-y-6">
       {/* Splits Selector & Create Split */}
@@ -230,7 +197,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                   'min-h-[44px] sm:min-h-0 sm:h-10 min-w-0 max-w-full px-3.5 py-2 sm:py-0 rounded-lg border text-sm font-medium inline-flex items-center gap-2 transition-all duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                   isActive
                     ? 'border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-semibold shadow-sm'
-                    : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#12161B] text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 hover:border-zinc-300 dark:hover:bg-zinc-800/70 dark:hover:border-zinc-700'
+                    : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-50 hover:border-zinc-300 dark:hover:bg-zinc-800/70 dark:hover:border-zinc-700'
                 )}
               >
                 <span
@@ -256,21 +223,21 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
         </Button>
       </div>
 
-      {/* Main Split Detail (8 cols) + Weekly & Custom Schedule (4 cols) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
-        <Panel className="lg:col-span-8 overflow-hidden">
+      <div className="space-y-5 sm:space-y-6">
+        <Panel className="overflow-hidden">
           {!activeSplit ? (
             <EmptyState
               title="Belum ada program split"
               description="Buat program split pertama Anda untuk menyusun daftar latihan dan jadwal mingguan."
-              actionLabel="Buat Split Pertama"
-              onAction={openCreateSplit}
             />
           ) : (
             <>
               <div
                 className={cn(
-                  'px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3',
+                  'px-4 sm:px-5 py-4 gap-3',
+                  isSplitCollapsed
+                    ? 'flex items-center justify-between'
+                    : 'flex flex-col sm:flex-row sm:items-center sm:justify-between',
                   !isSplitCollapsed && 'border-b border-zinc-200 dark:border-zinc-800/80'
                 )}
               >
@@ -329,7 +296,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                         : `Tutup konten split ${activeSplit.name}`
                     }
                     onClick={() => toggleSplitCollapsed(activeSplit.id)}
-                    className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.95] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] sm:min-h-[36px] sm:min-w-[36px] flex items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 hover:border-zinc-300 dark:hover:bg-zinc-800 dark:hover:border-zinc-700 active:scale-[0.99] transition-[color,background-color,border-color,transform] duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer"
                   >
                     {isSplitCollapsed ? (
                       <ChevronDown className="w-4 h-4" />
@@ -347,15 +314,13 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                    transition={{ duration: 0.14, ease: 'easeOut' }}
                     className="overflow-hidden"
                   >
                     {splitExercises.length === 0 ? (
                       <EmptyState
                         title="Belum ada gerakan di split ini"
                         description="Tambahkan gerakan latihan beserta target set, repetisi, beban, dan variasinya."
-                        actionLabel="Tambah Gerakan"
-                        onAction={openCreateExercise}
                       />
                     ) : (
                       <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70">
@@ -375,7 +340,10 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                                   </h3>
                                 </div>
                                 <p className="mt-1 text-xs font-mono tabular-nums text-zinc-600 dark:text-zinc-400">
-                                  Target: {ex.targetSets} set × {ex.targetReps} rep · Beban {ex.weightKg} kg
+                                  Target: {ex.targetSets} set × {ex.targetReps} rep ·{' '}
+                                  {ex.loadType === 'bodyweight'
+                                    ? `Bodyweight${ex.weightKg > 0 ? ` + ${ex.weightKg} kg` : ''}`
+                                    : `Beban ${ex.weightKg} kg`}
                                 </p>
                                 {ex.notes && (
                                   <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
@@ -504,9 +472,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
           )}
         </Panel>
 
-        {/* Right Column: Weekly Schedule & Custom Date Overrides */}
-        <div className="lg:col-span-4 space-y-5 sm:space-y-6">
-          <Panel className="p-4 sm:p-5 space-y-4">
+        <Panel className="p-4 sm:p-5 space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -544,7 +510,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.14, ease: 'easeOut' }}
                   className="overflow-hidden"
                 >
                   <div className="space-y-3">
@@ -585,77 +551,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                 </motion.div>
               )}
             </AnimatePresence>
-          </Panel>
-
-          {/* Custom Schedule for Specific Dates */}
-          <Panel className="p-4 sm:p-5 space-y-4">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-                  Jadwal Tanggal Khusus
-                </h3>
-                <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400">
-                  Override jadwal untuk tanggal tertentu.
-                </p>
-              </div>
-              <Button variant="outline" size="sm" className="shrink-0" onClick={() => openOverrideModal()}>
-                <CalendarPlus className="w-3.5 h-3.5" />
-                Atur
-              </Button>
-            </div>
-
-            {dateOverrides.length === 0 ? (
-              <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                Belum ada jadwal khusus. Semua tanggal mengikuti pola mingguan.
-              </p>
-            ) : (
-              <div className="divide-y divide-zinc-200 dark:divide-zinc-800/70 border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden">
-                {dateOverrides.slice(0, 8).map((ov) => {
-                  const splitName = ov.isRestDay
-                    ? 'Hari Istirahat'
-                    : (ov.splitId ? splitMap.get(ov.splitId)?.name : null) ??
-                      ov.splitNameSnapshot ??
-                      'Tidak Dijadwalkan';
-                  return (
-                    <div
-                      key={ov.dateKey}
-                      className="px-3.5 py-2.5 flex items-center justify-between gap-2 bg-white dark:bg-[#0F1318]"
-                    >
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                          {formatDateKeyDisplay(ov.dateKey, 'd MMM yyyy')} · {splitName}
-                        </p>
-                        {ov.note && (
-                          <p className="break-words text-[11px] text-zinc-500 dark:text-zinc-400">
-                            {ov.note}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-1 shrink-0">
-                        <button
-                          type="button"
-                          aria-label={`Ubah jadwal ${ov.dateKey}`}
-                          onClick={() => openOverrideModal(ov)}
-                          className="min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-[34px] flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 cursor-pointer"
-                        >
-                          <Edit3 className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          aria-label={`Hapus jadwal khusus ${ov.dateKey}`}
-                          onClick={() => programRepository.deleteDateOverride(ov.dateKey)}
-                          className="min-h-[44px] min-w-[44px] sm:min-h-[34px] sm:min-w-[34px] flex items-center justify-center rounded-lg text-rose-500 hover:text-rose-600 hover:bg-rose-500/10 cursor-pointer"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </Panel>
-        </div>
+        </Panel>
       </div>
 
       {/* Split Modal */}
@@ -726,7 +622,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
             <FieldError message={exerciseForm.formState.errors.name?.message} />
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div>
               <FieldLabel htmlFor="ex-sets">Target Set</FieldLabel>
               <Input id="ex-sets" type="number" {...exerciseForm.register('targetSets')} />
@@ -734,11 +630,22 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
             </div>
             <div>
               <FieldLabel htmlFor="ex-reps">Repetisi</FieldLabel>
-              <Input id="ex-reps" placeholder="8-12" {...exerciseForm.register('targetReps')} />
+              <Input id="ex-reps" placeholder="12" {...exerciseForm.register('targetReps')} />
               <FieldError message={exerciseForm.formState.errors.targetReps?.message} />
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <FieldLabel htmlFor="ex-weight">Beban (kg)</FieldLabel>
+              <FieldLabel htmlFor="ex-load-type">Jenis Beban</FieldLabel>
+              <Select id="ex-load-type" {...exerciseForm.register('loadType')}>
+                <option value="external">Beban eksternal</option>
+                <option value="bodyweight">Bodyweight</option>
+              </Select>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <FieldLabel htmlFor="ex-weight">
+                {exerciseForm.watch('loadType') === 'bodyweight'
+                  ? 'Beban tambahan (kg)'
+                  : 'Beban (kg)'}
+              </FieldLabel>
               <Input
                 id="ex-weight"
                 type="number"
@@ -746,6 +653,13 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                 {...exerciseForm.register('weightKg')}
               />
               <FieldError message={exerciseForm.formState.errors.weightKg?.message} />
+              {exerciseForm.watch('loadType') === 'bodyweight' && (
+                <p className="mt-1 text-[11px] leading-relaxed text-zinc-500 dark:text-zinc-400">
+                  {bodyWeightKg
+                    ? `Berat ${bodyWeightKg} kg dari Profil ditambahkan otomatis saat sesi dimulai.`
+                    : 'Isi berat badan di Profil agar beban bodyweight ikut perhitungan volume.'}
+                </p>
+              )}
             </div>
           </div>
 
@@ -767,78 +681,6 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
               Batal
             </Button>
             <Button type="submit">Simpan Gerakan</Button>
-          </div>
-        </form>
-      </ModalDialog>
-
-      {/* Custom Date Override Modal */}
-      <ModalDialog
-        open={overrideModalOpen}
-        onClose={() => setOverrideModalOpen(false)}
-        title="Jadwal Khusus Tanggal Tertentu"
-        maxWidthClass="max-w-md"
-      >
-        <form onSubmit={handleSaveOverride} className="space-y-4">
-          <div>
-            <FieldLabel htmlFor="prog-ov-date">Tanggal</FieldLabel>
-            <Input
-              id="prog-ov-date"
-              type="date"
-              value={overrideDateKey}
-              onChange={(e) => setOverrideDateKey(e.target.value)}
-              required
-            />
-          </div>
-
-          <div>
-            <FieldLabel htmlFor="prog-ov-mode">Jenis Jadwal</FieldLabel>
-            <Select
-              id="prog-ov-mode"
-              value={overrideMode}
-              onChange={(e) =>
-                setOverrideMode(e.target.value as 'split' | 'rest' | 'unscheduled')
-              }
-            >
-              <option value="split">Program Latihan</option>
-              <option value="rest">Hari Istirahat</option>
-              <option value="unscheduled">Tidak Dijadwalkan</option>
-            </Select>
-          </div>
-
-          {overrideMode === 'split' && (
-            <div>
-              <FieldLabel htmlFor="prog-ov-split">Program Split</FieldLabel>
-              <Select
-                id="prog-ov-split"
-                value={overrideSplitId}
-                onChange={(e) => setOverrideSplitId(e.target.value)}
-              >
-                {splits.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.name}
-                  </option>
-                ))}
-              </Select>
-            </div>
-          )}
-
-          <div>
-            <FieldLabel htmlFor="prog-ov-note" hint="Opsional">
-              Catatan
-            </FieldLabel>
-            <Input
-              id="prog-ov-note"
-              placeholder="Contoh: Tukar hari latihan"
-              value={overrideNote}
-              onChange={(e) => setOverrideNote(e.target.value)}
-            />
-          </div>
-
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2 [&>button]:w-full sm:[&>button]:w-auto">
-            <Button variant="outline" onClick={() => setOverrideModalOpen(false)}>
-              Batal
-            </Button>
-            <Button type="submit">Simpan Jadwal</Button>
           </div>
         </form>
       </ModalDialog>
