@@ -13,13 +13,13 @@ import {
   normalizeSessionV2ToV3,
 } from '../database/migrations';
 
-const REAL_BACKUP_PATH = path.resolve(
+const SYNTHETIC_BACKUP_PATH = path.resolve(
   process.cwd(),
-  'src/data/backup/fixtures/latihanku-backup-2026-11-30_8c6cf0af.json'
+  'src/data/backup/fixtures/synthetic-backup-v2.json'
 );
 
-test('real personal v2 backup JSON parses, preserves all IDs/snapshots/nulls/archived, and round-trips identically', () => {
-  const rawJson = fs.readFileSync(REAL_BACKUP_PATH, 'utf8');
+test('synthetic v2 backup JSON parses, preserves IDs/snapshots/nulls/archived, and round-trips identically', () => {
+  const rawJson = fs.readFileSync(SYNTHETIC_BACKUP_PATH, 'utf8');
   const { payload, preview } = parseAndValidateBackupJson(rawJson);
 
   assert.equal(payload.format, 'latihanku-backup');
@@ -42,27 +42,23 @@ test('real personal v2 backup JSON parses, preserves all IDs/snapshots/nulls/arc
   });
 
   // Preserves archived exercise without dropping or unarchiving it
-  const archivedEx = payload.data.exerciseItems.find(
-    (e) => e.id === 'ex_1641a56a-0bcc-42fb-a369-141813eb706e'
-  );
+  const archivedEx = payload.data.exerciseItems.find((e) => e.isArchived);
   assert.ok(archivedEx);
-  assert.equal(archivedEx.name, 'Bicep Curl');
+  assert.match(archivedEx.name, /^Sample Exercise \d+$/);
   assert.equal(archivedEx.isArchived, true);
   assert.equal(archivedEx.activeVariationId, null);
 
-  // Preserves session note, snapshots, durationSeconds: 1, and zero fabricated historical ratings
-  const rdlSession = payload.data.workoutSessions.find(
-    (s) => s.notes === 'Teknik RDL buruk.'
+  const sampleSession = payload.data.workoutSessions.find(
+    (s) => s.notes === 'Synthetic form note.'
   );
-  assert.ok(rdlSession);
-  assert.equal(rdlSession.rating, undefined);
+  assert.ok(sampleSession);
+  assert.equal(sampleSession.rating, undefined);
 
-  const martialArtSession = payload.data.workoutSessions.find(
-    (s) => s.splitNameSnapshot === 'Martial Art'
+  const shortSession = payload.data.workoutSessions.find(
+    (s) => s.durationSeconds === 1 && s.totalVolumeKg === 0
   );
-  assert.ok(martialArtSession);
-  assert.equal(martialArtSession.durationSeconds, 1);
-  assert.equal(martialArtSession.totalVolumeKg, 0);
+  assert.ok(shortSession);
+  assert.match(shortSession.splitNameSnapshot, /^Sample Plan \d+$/);
 
   for (const sess of payload.data.workoutSessions) {
     assert.equal(sess.rating, undefined);
@@ -76,8 +72,8 @@ test('real personal v2 backup JSON parses, preserves all IDs/snapshots/nulls/arc
   for (const st of incompleteSets) {
     assert.equal(st.completedAt, null);
   }
-  const metricWithBf = payload.data.bodyMetricEntries.find((m) => m.dateKey === '2026-11-21');
-  assert.equal(metricWithBf?.bodyFatPercent, 17);
+  const metricWithBf = payload.data.bodyMetricEntries.find((m) => m.dateKey === '2026-01-02');
+  assert.equal(metricWithBf?.bodyFatPercent, 19);
   assert.equal(metricWithBf?.waistCm, null);
   assert.ok(payload.data.bodyMetricEntries.some((m) => m.bodyFatPercent === null));
 

@@ -1,0 +1,1855 @@
+{
+  "format": "latihanku-backup",
+  "backupVersion": 2,
+  "schemaVersion": 2,
+  "exportedAt": "2026-01-01T09:00:00.000Z",
+  "data": {
+    "workoutSplits": [
+      {
+        "id": "split_1",
+        "name": "Sample Plan 1",
+        "color": "rose",
+        "description": "",
+        "sortOrder": 0,
+        "createdAt": "2026-01-01T06:00:00.000Z",
+        "updatedAt": "2026-01-01T07:00:00.000Z"
+      },
+      {
+        "id": "split_2",
+        "name": "Sample Plan 2",
+        "color": "sky",
+        "description": "",
+        "sortOrder": 1,
+        "createdAt": "2026-01-02T06:00:00.000Z",
+        "updatedAt": "2026-01-02T07:00:00.000Z"
+      },
+      {
+        "id": "split_3",
+        "name": "Sample Plan 3",
+        "color": "amber",
+        "description": "",
+        "sortOrder": 2,
+        "createdAt": "2026-01-03T06:00:00.000Z",
+        "updatedAt": "2026-01-03T07:00:00.000Z"
+      }
+    ],
+    "exerciseItems": [
+      {
+        "id": "ex_1",
+        "splitId": "split_1",
+        "name": "Sample Exercise 1",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 0,
+        "variations": [
+          {
+            "id": "variant_1",
+            "name": "Sample Variant"
+          }
+        ],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 0,
+        "isArchived": false,
+        "createdAt": "2026-01-01T06:00:00.000Z",
+        "updatedAt": "2026-01-01T07:00:00.000Z"
+      },
+      {
+        "id": "ex_2",
+        "splitId": "split_2",
+        "name": "Sample Exercise 2",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 5,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 1,
+        "isArchived": false,
+        "createdAt": "2026-01-02T06:00:00.000Z",
+        "updatedAt": "2026-01-02T07:00:00.000Z"
+      },
+      {
+        "id": "ex_3",
+        "splitId": "split_3",
+        "name": "Sample Exercise 3",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 2,
+        "isArchived": true,
+        "createdAt": "2026-01-03T06:00:00.000Z",
+        "updatedAt": "2026-01-03T07:00:00.000Z"
+      },
+      {
+        "id": "ex_4",
+        "splitId": "split_1",
+        "name": "Sample Exercise 4",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 5,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 3,
+        "isArchived": false,
+        "createdAt": "2026-01-04T06:00:00.000Z",
+        "updatedAt": "2026-01-04T07:00:00.000Z"
+      },
+      {
+        "id": "ex_5",
+        "splitId": "split_2",
+        "name": "Sample Exercise 5",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 4,
+        "isArchived": false,
+        "createdAt": "2026-01-05T06:00:00.000Z",
+        "updatedAt": "2026-01-05T07:00:00.000Z"
+      },
+      {
+        "id": "ex_6",
+        "splitId": "split_3",
+        "name": "Sample Exercise 6",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 5,
+        "variations": [
+          {
+            "id": "variant_2",
+            "name": "Sample Variant"
+          }
+        ],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 5,
+        "isArchived": false,
+        "createdAt": "2026-01-06T06:00:00.000Z",
+        "updatedAt": "2026-01-06T07:00:00.000Z"
+      },
+      {
+        "id": "ex_7",
+        "splitId": "split_1",
+        "name": "Sample Exercise 7",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 6,
+        "isArchived": false,
+        "createdAt": "2026-01-07T06:00:00.000Z",
+        "updatedAt": "2026-01-07T07:00:00.000Z"
+      },
+      {
+        "id": "ex_8",
+        "splitId": "split_2",
+        "name": "Sample Exercise 8",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 5,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 7,
+        "isArchived": false,
+        "createdAt": "2026-01-08T06:00:00.000Z",
+        "updatedAt": "2026-01-08T07:00:00.000Z"
+      },
+      {
+        "id": "ex_9",
+        "splitId": "split_3",
+        "name": "Sample Exercise 9",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 8,
+        "isArchived": false,
+        "createdAt": "2026-01-09T06:00:00.000Z",
+        "updatedAt": "2026-01-09T07:00:00.000Z"
+      },
+      {
+        "id": "ex_10",
+        "splitId": "split_1",
+        "name": "Sample Exercise 10",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 5,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 9,
+        "isArchived": false,
+        "createdAt": "2026-01-10T06:00:00.000Z",
+        "updatedAt": "2026-01-10T07:00:00.000Z"
+      },
+      {
+        "id": "ex_11",
+        "splitId": "split_2",
+        "name": "Sample Exercise 11",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 0,
+        "variations": [
+          {
+            "id": "variant_3",
+            "name": "Sample Variant"
+          }
+        ],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 10,
+        "isArchived": false,
+        "createdAt": "2026-01-11T06:00:00.000Z",
+        "updatedAt": "2026-01-11T07:00:00.000Z"
+      },
+      {
+        "id": "ex_12",
+        "splitId": "split_3",
+        "name": "Sample Exercise 12",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 5,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 11,
+        "isArchived": false,
+        "createdAt": "2026-01-12T06:00:00.000Z",
+        "updatedAt": "2026-01-12T07:00:00.000Z"
+      },
+      {
+        "id": "ex_13",
+        "splitId": "split_1",
+        "name": "Sample Exercise 13",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 12,
+        "isArchived": false,
+        "createdAt": "2026-01-13T06:00:00.000Z",
+        "updatedAt": "2026-01-13T07:00:00.000Z"
+      },
+      {
+        "id": "ex_14",
+        "splitId": "split_2",
+        "name": "Sample Exercise 14",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 5,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 13,
+        "isArchived": false,
+        "createdAt": "2026-01-14T06:00:00.000Z",
+        "updatedAt": "2026-01-14T07:00:00.000Z"
+      },
+      {
+        "id": "ex_15",
+        "splitId": "split_3",
+        "name": "Sample Exercise 15",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "weightKg": 0,
+        "variations": [],
+        "activeVariationId": null,
+        "notes": "",
+        "sortOrder": 14,
+        "isArchived": false,
+        "createdAt": "2026-01-15T06:00:00.000Z",
+        "updatedAt": "2026-01-15T07:00:00.000Z"
+      }
+    ],
+    "weeklyDayRules": [
+      {
+        "dayOfWeek": 1,
+        "splitId": "split_1",
+        "isRestDay": false,
+        "updatedAt": "2026-01-01T07:00:00.000Z"
+      },
+      {
+        "dayOfWeek": 2,
+        "splitId": "split_2",
+        "isRestDay": false,
+        "updatedAt": "2026-01-02T07:00:00.000Z"
+      },
+      {
+        "dayOfWeek": 3,
+        "splitId": "split_3",
+        "isRestDay": false,
+        "updatedAt": "2026-01-03T07:00:00.000Z"
+      },
+      {
+        "dayOfWeek": 4,
+        "splitId": "split_1",
+        "isRestDay": false,
+        "updatedAt": "2026-01-04T07:00:00.000Z"
+      },
+      {
+        "dayOfWeek": 5,
+        "splitId": "split_2",
+        "isRestDay": false,
+        "updatedAt": "2026-01-05T07:00:00.000Z"
+      },
+      {
+        "dayOfWeek": 6,
+        "splitId": null,
+        "isRestDay": true,
+        "updatedAt": "2026-01-06T07:00:00.000Z"
+      },
+      {
+        "dayOfWeek": 7,
+        "splitId": null,
+        "isRestDay": true,
+        "updatedAt": "2026-01-07T07:00:00.000Z"
+      }
+    ],
+    "dateScheduleOverrides": [
+      {
+        "dateKey": "2026-01-11",
+        "splitId": "split_1",
+        "isRestDay": false,
+        "note": "",
+        "expectedExerciseIdsSnapshot": [
+          "ex_1",
+          "ex_2"
+        ],
+        "updatedAt": "2026-01-11T07:00:00.000Z",
+        "splitNameSnapshot": "Sample Plan 1"
+      },
+      {
+        "dateKey": "2026-01-12",
+        "splitId": "split_2",
+        "isRestDay": false,
+        "note": "",
+        "splitNameSnapshot": "Sample Plan 2",
+        "expectedExerciseIdsSnapshot": [
+          "ex_1",
+          "ex_2"
+        ],
+        "updatedAt": "2026-01-12T07:00:00.000Z"
+      },
+      {
+        "dateKey": "2026-01-13",
+        "splitId": null,
+        "isRestDay": true,
+        "note": "",
+        "splitNameSnapshot": "Sample Rest Day",
+        "expectedExerciseIdsSnapshot": [],
+        "updatedAt": "2026-01-13T07:00:00.000Z"
+      }
+    ],
+    "dailyExerciseLogs": [
+      {
+        "id": "log_1",
+        "dateKey": "2026-01-01",
+        "exerciseId": "ex_1",
+        "splitId": "split_1",
+        "variationName": "Sample Variant",
+        "completed": true,
+        "completedAt": "2026-01-01T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_2",
+        "dateKey": "2026-01-02",
+        "exerciseId": "ex_2",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_3",
+        "dateKey": "2026-01-03",
+        "exerciseId": "ex_3",
+        "splitId": "split_3",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-03T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_4",
+        "dateKey": "2026-01-04",
+        "exerciseId": "ex_4",
+        "splitId": "split_1",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_5",
+        "dateKey": "2026-01-05",
+        "exerciseId": "ex_5",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-05T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_6",
+        "dateKey": "2026-01-06",
+        "exerciseId": "ex_6",
+        "splitId": "split_3",
+        "variationName": "Sample Variant",
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_7",
+        "dateKey": "2026-01-07",
+        "exerciseId": "ex_7",
+        "splitId": "split_1",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-07T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_8",
+        "dateKey": "2026-01-08",
+        "exerciseId": "ex_8",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_9",
+        "dateKey": "2026-01-09",
+        "exerciseId": "ex_9",
+        "splitId": "split_3",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-09T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_10",
+        "dateKey": "2026-01-10",
+        "exerciseId": "ex_10",
+        "splitId": "split_1",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_11",
+        "dateKey": "2026-01-11",
+        "exerciseId": "ex_11",
+        "splitId": "split_2",
+        "variationName": "Sample Variant",
+        "completed": true,
+        "completedAt": "2026-01-11T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_12",
+        "dateKey": "2026-01-12",
+        "exerciseId": "ex_12",
+        "splitId": "split_3",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_13",
+        "dateKey": "2026-01-13",
+        "exerciseId": "ex_13",
+        "splitId": "split_1",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-13T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_14",
+        "dateKey": "2026-01-14",
+        "exerciseId": "ex_14",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_15",
+        "dateKey": "2026-01-15",
+        "exerciseId": "ex_15",
+        "splitId": "split_3",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-15T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_16",
+        "dateKey": "2026-01-16",
+        "exerciseId": "ex_1",
+        "splitId": "split_1",
+        "variationName": "Sample Variant",
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_17",
+        "dateKey": "2026-01-17",
+        "exerciseId": "ex_2",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-17T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_18",
+        "dateKey": "2026-01-18",
+        "exerciseId": "ex_3",
+        "splitId": "split_3",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_19",
+        "dateKey": "2026-01-19",
+        "exerciseId": "ex_4",
+        "splitId": "split_1",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-19T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_20",
+        "dateKey": "2026-01-20",
+        "exerciseId": "ex_5",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_21",
+        "dateKey": "2026-01-21",
+        "exerciseId": "ex_6",
+        "splitId": "split_3",
+        "variationName": "Sample Variant",
+        "completed": true,
+        "completedAt": "2026-01-21T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_22",
+        "dateKey": "2026-01-22",
+        "exerciseId": "ex_7",
+        "splitId": "split_1",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_23",
+        "dateKey": "2026-01-23",
+        "exerciseId": "ex_8",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-23T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_24",
+        "dateKey": "2026-01-24",
+        "exerciseId": "ex_9",
+        "splitId": "split_3",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_25",
+        "dateKey": "2026-01-25",
+        "exerciseId": "ex_10",
+        "splitId": "split_1",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-25T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_26",
+        "dateKey": "2026-01-26",
+        "exerciseId": "ex_11",
+        "splitId": "split_2",
+        "variationName": "Sample Variant",
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_27",
+        "dateKey": "2026-01-27",
+        "exerciseId": "ex_12",
+        "splitId": "split_3",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-27T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_28",
+        "dateKey": "2026-01-28",
+        "exerciseId": "ex_13",
+        "splitId": "split_1",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_29",
+        "dateKey": "2026-01-01",
+        "exerciseId": "ex_14",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-01T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_30",
+        "dateKey": "2026-01-02",
+        "exerciseId": "ex_15",
+        "splitId": "split_3",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_31",
+        "dateKey": "2026-01-03",
+        "exerciseId": "ex_1",
+        "splitId": "split_1",
+        "variationName": "Sample Variant",
+        "completed": true,
+        "completedAt": "2026-01-03T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_32",
+        "dateKey": "2026-01-04",
+        "exerciseId": "ex_2",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_33",
+        "dateKey": "2026-01-05",
+        "exerciseId": "ex_3",
+        "splitId": "split_3",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-05T08:00:00.000Z",
+        "notes": ""
+      },
+      {
+        "id": "log_34",
+        "dateKey": "2026-01-06",
+        "exerciseId": "ex_4",
+        "splitId": "split_1",
+        "variationName": null,
+        "completed": false,
+        "completedAt": null,
+        "notes": ""
+      },
+      {
+        "id": "log_35",
+        "dateKey": "2026-01-07",
+        "exerciseId": "ex_5",
+        "splitId": "split_2",
+        "variationName": null,
+        "completed": true,
+        "completedAt": "2026-01-07T08:00:00.000Z",
+        "notes": ""
+      }
+    ],
+    "workoutSessions": [
+      {
+        "id": "session_1",
+        "dateKey": "2026-01-01",
+        "splitId": "split_1",
+        "splitNameSnapshot": "Sample Plan 1",
+        "startedAt": "2026-01-01T06:00:00.000Z",
+        "completedAt": "2026-01-01T07:00:00.000Z",
+        "durationSeconds": 1,
+        "totalVolumeKg": 0,
+        "notes": "Synthetic form note.",
+        "status": "completed"
+      },
+      {
+        "id": "session_2",
+        "dateKey": "2026-01-02",
+        "splitId": "split_2",
+        "splitNameSnapshot": "Sample Plan 2",
+        "startedAt": "2026-01-02T06:00:00.000Z",
+        "completedAt": "2026-01-02T07:00:00.000Z",
+        "durationSeconds": 2100,
+        "totalVolumeKg": 600,
+        "notes": "",
+        "status": "completed"
+      },
+      {
+        "id": "session_3",
+        "dateKey": "2026-01-03",
+        "splitId": "split_3",
+        "splitNameSnapshot": "Sample Plan 3",
+        "startedAt": "2026-01-03T06:00:00.000Z",
+        "completedAt": "2026-01-03T07:00:00.000Z",
+        "durationSeconds": 2400,
+        "totalVolumeKg": 700,
+        "notes": "",
+        "status": "completed"
+      },
+      {
+        "id": "session_4",
+        "dateKey": "2026-01-04",
+        "splitId": "split_1",
+        "splitNameSnapshot": "Sample Plan 1",
+        "startedAt": "2026-01-04T06:00:00.000Z",
+        "completedAt": "2026-01-04T07:00:00.000Z",
+        "durationSeconds": 2700,
+        "totalVolumeKg": 800,
+        "notes": "",
+        "status": "completed"
+      }
+    ],
+    "workoutSessionExercises": [
+      {
+        "id": "session_exercise_1",
+        "sessionId": "session_1",
+        "exerciseId": "ex_1",
+        "exerciseNameSnapshot": "Sample Exercise 1",
+        "variationNameSnapshot": "Sample Variant",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 0,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_2",
+        "sessionId": "session_2",
+        "exerciseId": "ex_2",
+        "exerciseNameSnapshot": "Sample Exercise 2",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 1,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_3",
+        "sessionId": "session_3",
+        "exerciseId": "ex_3",
+        "exerciseNameSnapshot": "Sample Exercise 3",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 2,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_4",
+        "sessionId": "session_4",
+        "exerciseId": "ex_4",
+        "exerciseNameSnapshot": "Sample Exercise 4",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 3,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_5",
+        "sessionId": "session_1",
+        "exerciseId": "ex_5",
+        "exerciseNameSnapshot": "Sample Exercise 5",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 4,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_6",
+        "sessionId": "session_2",
+        "exerciseId": "ex_6",
+        "exerciseNameSnapshot": "Sample Exercise 6",
+        "variationNameSnapshot": "Sample Variant",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 5,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_7",
+        "sessionId": "session_3",
+        "exerciseId": "ex_7",
+        "exerciseNameSnapshot": "Sample Exercise 7",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 6,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_8",
+        "sessionId": "session_4",
+        "exerciseId": "ex_8",
+        "exerciseNameSnapshot": "Sample Exercise 8",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 7,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_9",
+        "sessionId": "session_1",
+        "exerciseId": "ex_9",
+        "exerciseNameSnapshot": "Sample Exercise 9",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 8,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_10",
+        "sessionId": "session_2",
+        "exerciseId": "ex_10",
+        "exerciseNameSnapshot": "Sample Exercise 10",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 9,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_11",
+        "sessionId": "session_3",
+        "exerciseId": "ex_11",
+        "exerciseNameSnapshot": "Sample Exercise 11",
+        "variationNameSnapshot": "Sample Variant",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 10,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_12",
+        "sessionId": "session_4",
+        "exerciseId": "ex_12",
+        "exerciseNameSnapshot": "Sample Exercise 12",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 11,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_13",
+        "sessionId": "session_1",
+        "exerciseId": "ex_13",
+        "exerciseNameSnapshot": "Sample Exercise 13",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 12,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_14",
+        "sessionId": "session_2",
+        "exerciseId": "ex_14",
+        "exerciseNameSnapshot": "Sample Exercise 14",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 13,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_15",
+        "sessionId": "session_3",
+        "exerciseId": "ex_15",
+        "exerciseNameSnapshot": "Sample Exercise 15",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 14,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_16",
+        "sessionId": "session_4",
+        "exerciseId": "ex_1",
+        "exerciseNameSnapshot": "Sample Exercise 1",
+        "variationNameSnapshot": "Sample Variant",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 15,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_17",
+        "sessionId": "session_1",
+        "exerciseId": "ex_2",
+        "exerciseNameSnapshot": "Sample Exercise 2",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 16,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_18",
+        "sessionId": "session_2",
+        "exerciseId": "ex_3",
+        "exerciseNameSnapshot": "Sample Exercise 3",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 17,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_19",
+        "sessionId": "session_3",
+        "exerciseId": "ex_4",
+        "exerciseNameSnapshot": "Sample Exercise 4",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 18,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_20",
+        "sessionId": "session_4",
+        "exerciseId": "ex_5",
+        "exerciseNameSnapshot": "Sample Exercise 5",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 19,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_21",
+        "sessionId": "session_1",
+        "exerciseId": "ex_6",
+        "exerciseNameSnapshot": "Sample Exercise 6",
+        "variationNameSnapshot": "Sample Variant",
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 20,
+        "notes": ""
+      },
+      {
+        "id": "session_exercise_22",
+        "sessionId": "session_2",
+        "exerciseId": "ex_7",
+        "exerciseNameSnapshot": "Sample Exercise 7",
+        "variationNameSnapshot": null,
+        "targetSets": 3,
+        "targetReps": "8-12",
+        "sortOrder": 21,
+        "notes": ""
+      }
+    ],
+    "workoutSets": [
+      {
+        "id": "set_1",
+        "sessionExerciseId": "session_exercise_1",
+        "sessionId": "session_1",
+        "setNumber": 1,
+        "reps": 8,
+        "weightKg": 5,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_2",
+        "sessionExerciseId": "session_exercise_2",
+        "sessionId": "session_2",
+        "setNumber": 2,
+        "reps": 9,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_3",
+        "sessionExerciseId": "session_exercise_3",
+        "sessionId": "session_3",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_4",
+        "sessionExerciseId": "session_exercise_4",
+        "sessionId": "session_4",
+        "setNumber": 1,
+        "reps": 11,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_5",
+        "sessionExerciseId": "session_exercise_5",
+        "sessionId": "session_1",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 10,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_6",
+        "sessionExerciseId": "session_exercise_6",
+        "sessionId": "session_2",
+        "setNumber": 3,
+        "reps": 8,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_7",
+        "sessionExerciseId": "session_exercise_7",
+        "sessionId": "session_3",
+        "setNumber": 1,
+        "reps": 9,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_8",
+        "sessionExerciseId": "session_exercise_8",
+        "sessionId": "session_4",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_9",
+        "sessionExerciseId": "session_exercise_9",
+        "sessionId": "session_1",
+        "setNumber": 3,
+        "reps": 11,
+        "weightKg": 15,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_10",
+        "sessionExerciseId": "session_exercise_10",
+        "sessionId": "session_2",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_11",
+        "sessionExerciseId": "session_exercise_11",
+        "sessionId": "session_3",
+        "setNumber": 2,
+        "reps": 8,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_12",
+        "sessionExerciseId": "session_exercise_12",
+        "sessionId": "session_4",
+        "setNumber": 3,
+        "reps": 9,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_13",
+        "sessionExerciseId": "session_exercise_13",
+        "sessionId": "session_1",
+        "setNumber": 1,
+        "reps": 10,
+        "weightKg": 5,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_14",
+        "sessionExerciseId": "session_exercise_14",
+        "sessionId": "session_2",
+        "setNumber": 2,
+        "reps": 11,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_15",
+        "sessionExerciseId": "session_exercise_15",
+        "sessionId": "session_3",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_16",
+        "sessionExerciseId": "session_exercise_16",
+        "sessionId": "session_4",
+        "setNumber": 1,
+        "reps": 8,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_17",
+        "sessionExerciseId": "session_exercise_17",
+        "sessionId": "session_1",
+        "setNumber": 2,
+        "reps": 9,
+        "weightKg": 10,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_18",
+        "sessionExerciseId": "session_exercise_18",
+        "sessionId": "session_2",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_19",
+        "sessionExerciseId": "session_exercise_19",
+        "sessionId": "session_3",
+        "setNumber": 1,
+        "reps": 11,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_20",
+        "sessionExerciseId": "session_exercise_20",
+        "sessionId": "session_4",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_21",
+        "sessionExerciseId": "session_exercise_21",
+        "sessionId": "session_1",
+        "setNumber": 3,
+        "reps": 8,
+        "weightKg": 15,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_22",
+        "sessionExerciseId": "session_exercise_22",
+        "sessionId": "session_2",
+        "setNumber": 1,
+        "reps": 9,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_23",
+        "sessionExerciseId": "session_exercise_1",
+        "sessionId": "session_1",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_24",
+        "sessionExerciseId": "session_exercise_2",
+        "sessionId": "session_2",
+        "setNumber": 3,
+        "reps": 11,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_25",
+        "sessionExerciseId": "session_exercise_3",
+        "sessionId": "session_3",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_26",
+        "sessionExerciseId": "session_exercise_4",
+        "sessionId": "session_4",
+        "setNumber": 2,
+        "reps": 8,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_27",
+        "sessionExerciseId": "session_exercise_5",
+        "sessionId": "session_1",
+        "setNumber": 3,
+        "reps": 9,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_28",
+        "sessionExerciseId": "session_exercise_6",
+        "sessionId": "session_2",
+        "setNumber": 1,
+        "reps": 10,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_29",
+        "sessionExerciseId": "session_exercise_7",
+        "sessionId": "session_3",
+        "setNumber": 2,
+        "reps": 11,
+        "weightKg": 10,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_30",
+        "sessionExerciseId": "session_exercise_8",
+        "sessionId": "session_4",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_31",
+        "sessionExerciseId": "session_exercise_9",
+        "sessionId": "session_1",
+        "setNumber": 1,
+        "reps": 8,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_32",
+        "sessionExerciseId": "session_exercise_10",
+        "sessionId": "session_2",
+        "setNumber": 2,
+        "reps": 9,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_33",
+        "sessionExerciseId": "session_exercise_11",
+        "sessionId": "session_3",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 15,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_34",
+        "sessionExerciseId": "session_exercise_12",
+        "sessionId": "session_4",
+        "setNumber": 1,
+        "reps": 11,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_35",
+        "sessionExerciseId": "session_exercise_13",
+        "sessionId": "session_1",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_36",
+        "sessionExerciseId": "session_exercise_14",
+        "sessionId": "session_2",
+        "setNumber": 3,
+        "reps": 8,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_37",
+        "sessionExerciseId": "session_exercise_15",
+        "sessionId": "session_3",
+        "setNumber": 1,
+        "reps": 9,
+        "weightKg": 5,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_38",
+        "sessionExerciseId": "session_exercise_16",
+        "sessionId": "session_4",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_39",
+        "sessionExerciseId": "session_exercise_17",
+        "sessionId": "session_1",
+        "setNumber": 3,
+        "reps": 11,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_40",
+        "sessionExerciseId": "session_exercise_18",
+        "sessionId": "session_2",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_41",
+        "sessionExerciseId": "session_exercise_19",
+        "sessionId": "session_3",
+        "setNumber": 2,
+        "reps": 8,
+        "weightKg": 10,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_42",
+        "sessionExerciseId": "session_exercise_20",
+        "sessionId": "session_4",
+        "setNumber": 3,
+        "reps": 9,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_43",
+        "sessionExerciseId": "session_exercise_21",
+        "sessionId": "session_1",
+        "setNumber": 1,
+        "reps": 10,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_44",
+        "sessionExerciseId": "session_exercise_22",
+        "sessionId": "session_2",
+        "setNumber": 2,
+        "reps": 11,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_45",
+        "sessionExerciseId": "session_exercise_1",
+        "sessionId": "session_1",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 15,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_46",
+        "sessionExerciseId": "session_exercise_2",
+        "sessionId": "session_2",
+        "setNumber": 1,
+        "reps": 8,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_47",
+        "sessionExerciseId": "session_exercise_3",
+        "sessionId": "session_3",
+        "setNumber": 2,
+        "reps": 9,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_48",
+        "sessionExerciseId": "session_exercise_4",
+        "sessionId": "session_4",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_49",
+        "sessionExerciseId": "session_exercise_5",
+        "sessionId": "session_1",
+        "setNumber": 1,
+        "reps": 11,
+        "weightKg": 5,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_50",
+        "sessionExerciseId": "session_exercise_6",
+        "sessionId": "session_2",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_51",
+        "sessionExerciseId": "session_exercise_7",
+        "sessionId": "session_3",
+        "setNumber": 3,
+        "reps": 8,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_52",
+        "sessionExerciseId": "session_exercise_8",
+        "sessionId": "session_4",
+        "setNumber": 1,
+        "reps": 9,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_53",
+        "sessionExerciseId": "session_exercise_9",
+        "sessionId": "session_1",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 10,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_54",
+        "sessionExerciseId": "session_exercise_10",
+        "sessionId": "session_2",
+        "setNumber": 3,
+        "reps": 11,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_55",
+        "sessionExerciseId": "session_exercise_11",
+        "sessionId": "session_3",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_56",
+        "sessionExerciseId": "session_exercise_12",
+        "sessionId": "session_4",
+        "setNumber": 2,
+        "reps": 8,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_57",
+        "sessionExerciseId": "session_exercise_13",
+        "sessionId": "session_1",
+        "setNumber": 3,
+        "reps": 9,
+        "weightKg": 15,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_58",
+        "sessionExerciseId": "session_exercise_14",
+        "sessionId": "session_2",
+        "setNumber": 1,
+        "reps": 10,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_59",
+        "sessionExerciseId": "session_exercise_15",
+        "sessionId": "session_3",
+        "setNumber": 2,
+        "reps": 11,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_60",
+        "sessionExerciseId": "session_exercise_16",
+        "sessionId": "session_4",
+        "setNumber": 3,
+        "reps": 12,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_61",
+        "sessionExerciseId": "session_exercise_17",
+        "sessionId": "session_1",
+        "setNumber": 1,
+        "reps": 8,
+        "weightKg": 5,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_62",
+        "sessionExerciseId": "session_exercise_18",
+        "sessionId": "session_2",
+        "setNumber": 2,
+        "reps": 9,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_63",
+        "sessionExerciseId": "session_exercise_19",
+        "sessionId": "session_3",
+        "setNumber": 3,
+        "reps": 10,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_64",
+        "sessionExerciseId": "session_exercise_20",
+        "sessionId": "session_4",
+        "setNumber": 1,
+        "reps": 11,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_65",
+        "sessionExerciseId": "session_exercise_21",
+        "sessionId": "session_1",
+        "setNumber": 2,
+        "reps": 12,
+        "weightKg": 10,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_66",
+        "sessionExerciseId": "session_exercise_22",
+        "sessionId": "session_2",
+        "setNumber": 3,
+        "reps": 8,
+        "weightKg": 15,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      },
+      {
+        "id": "set_67",
+        "sessionExerciseId": "session_exercise_1",
+        "sessionId": "session_1",
+        "setNumber": 1,
+        "reps": 9,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-03T08:00:00.000Z"
+      },
+      {
+        "id": "set_68",
+        "sessionExerciseId": "session_exercise_2",
+        "sessionId": "session_2",
+        "setNumber": 2,
+        "reps": 10,
+        "weightKg": 10,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-04T08:00:00.000Z"
+      },
+      {
+        "id": "set_69",
+        "sessionExerciseId": "session_exercise_3",
+        "sessionId": "session_3",
+        "setNumber": 3,
+        "reps": 11,
+        "weightKg": 15,
+        "completed": false,
+        "restSeconds": 60,
+        "completedAt": null
+      },
+      {
+        "id": "set_70",
+        "sessionExerciseId": "session_exercise_4",
+        "sessionId": "session_4",
+        "setNumber": 1,
+        "reps": 12,
+        "weightKg": 5,
+        "completed": true,
+        "restSeconds": 60,
+        "completedAt": "2026-01-02T08:00:00.000Z"
+      }
+    ],
+    "userProfileGoal": [
+      {
+        "displayName": "Sample Athlete",
+        "age": 30,
+        "currentWeightKg": 70,
+        "currentHeightCm": 175,
+        "targetWeightKg": 68,
+        "targetHeightCm": 175,
+        "targetDurationWeeks": 8,
+        "trackingStartDate": "2026-01-01",
+        "id": "sample-profile",
+        "updatedAt": "2026-01-01T07:00:00.000Z"
+      }
+    ],
+    "bodyMetricEntries": [
+      {
+        "dateKey": "2026-01-01",
+        "weightKg": 70,
+        "heightCm": 175,
+        "bodyFatPercent": 18,
+        "waistCm": 80,
+        "chestCm": 95,
+        "armCm": 30,
+        "notes": "",
+        "id": "metric_1",
+        "createdAt": "2026-01-01T06:00:00.000Z",
+        "updatedAt": "2026-01-01T07:00:00.000Z"
+      },
+      {
+        "dateKey": "2026-01-02",
+        "weightKg": 71,
+        "heightCm": 175,
+        "bodyFatPercent": 19,
+        "waistCm": null,
+        "chestCm": 95,
+        "armCm": 30,
+        "notes": "",
+        "id": "metric_2",
+        "createdAt": "2026-01-02T06:00:00.000Z",
+        "updatedAt": "2026-01-02T07:00:00.000Z"
+      },
+      {
+        "dateKey": "2026-01-03",
+        "weightKg": 72,
+        "heightCm": 175,
+        "bodyFatPercent": 20,
+        "waistCm": 82,
+        "chestCm": 95,
+        "armCm": 30,
+        "notes": "",
+        "id": "metric_3",
+        "createdAt": "2026-01-03T06:00:00.000Z",
+        "updatedAt": "2026-01-03T07:00:00.000Z"
+      },
+      {
+        "dateKey": "2026-01-04",
+        "weightKg": 73,
+        "heightCm": 175,
+        "bodyFatPercent": null,
+        "waistCm": 83,
+        "chestCm": 95,
+        "armCm": 30,
+        "notes": "",
+        "id": "metric_4",
+        "createdAt": "2026-01-04T06:00:00.000Z",
+        "updatedAt": "2026-01-04T07:00:00.000Z"
+      }
+    ],
+    "appSettings": [
+      {
+        "id": "sample-settings",
+        "theme": "light",
+        "countRestDaysInDiscipline": true,
+        "defaultRestTimerSeconds": 60,
+        "backupReminderIntervalDays": 7,
+        "lastBackupAt": "2026-01-01T09:00:00.000Z",
+        "updatedAt": "2026-01-01T07:00:00.000Z"
+      }
+    ]
+  }
+}
