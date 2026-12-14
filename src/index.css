@@ -21,6 +21,7 @@
   --app-trend-sessions: #087E8B;
   --app-trend-streak: #9A5A00;
   --app-trend-volume: #7252A0;
+  --app-card-shadow: 0 2px 8px rgba(24, 34, 26, 0.06);
   --color-zinc-50: var(--app-background);
   --color-zinc-100: var(--app-surface-secondary);
   --color-zinc-200: var(--app-border);
@@ -50,6 +51,7 @@
   --app-trend-sessions: #63D5E5;
   --app-trend-streak: #F6C66A;
   --app-trend-volume: #C4A6F5;
+  --app-card-shadow: none;
   --color-zinc-50: var(--app-text);
   --color-zinc-100: var(--app-text);
   --color-zinc-200: #C6D1C2;
@@ -74,6 +76,13 @@
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     overflow-x: clip;
+  }
+
+  button,
+  a,
+  [role='button'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {

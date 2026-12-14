@@ -52,7 +52,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       type={type}
       className={cn(
-        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-100 ease-out active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950 disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none',
+        'inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-100 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-950 disabled:opacity-50 disabled:pointer-events-none cursor-pointer select-none',
         variants[variant],
         sizes[size],
         className
@@ -70,7 +70,7 @@ export const Panel: React.FC<{
 }> = ({ children, className }) => (
   <section
     className={cn(
-      'rounded-xl border border-zinc-200/90 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-[0_2px_8px_rgba(24,34,26,0.06)] dark:shadow-none transition-colors duration-150',
+      'rounded-xl border border-zinc-200/90 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-[var(--app-card-shadow)] transition-colors duration-150',
       className
     )}
   >
@@ -194,7 +194,7 @@ export const ModalDialog: React.FC<{
             exit={{ opacity: 0, scale: 0.99, y: 2 }}
             transition={{ duration: 0.14, ease: 'easeOut' }}
             className={cn(
-              'relative z-10 w-full rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-lg max-h-[90dvh] overflow-y-auto overscroll-contain',
+              'relative z-10 w-full rounded-t-2xl sm:rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-xl max-h-[90dvh] overflow-y-auto overscroll-contain',
               maxWidthClass
             )}
           >

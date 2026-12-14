@@ -177,8 +177,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+    <div className="space-y-4 sm:space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         {/* Profile & Optional Body Targets */}
         <Panel className="lg:col-span-7 p-4 sm:p-6 space-y-5">
           <div className="flex items-start justify-between gap-3">

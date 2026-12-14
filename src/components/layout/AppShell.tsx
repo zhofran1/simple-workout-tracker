@@ -74,7 +74,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       }}
     >
       {/* Three-Zone Top Header */}
-      <header className="sticky top-0 z-30 pt-safe border-b border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-900/95">
+      <header className="sticky top-0 z-30 pt-safe border-b border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-[0_1px_3px_rgba(24,34,26,0.04)] dark:shadow-none">
         <div className="max-w-7xl mx-auto h-14 sm:h-16 px-3.5 sm:px-4 lg:px-8 flex items-center justify-between gap-2 sm:gap-8">
           {/* Zone 1: Wordmark */}
           <a
@@ -162,7 +162,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       </header>
 
       {/* Main Content */}
-      <main className="min-w-0 flex-1 w-full max-w-7xl mx-auto px-3.5 sm:px-4 lg:px-8 py-4 sm:py-6 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-10 space-y-5">
+      <main className="min-w-0 flex-1 w-full max-w-7xl mx-auto px-3.5 sm:px-4 lg:px-8 py-4 sm:py-6 pb-[calc(5.25rem+env(safe-area-inset-bottom,0px))] md:pb-10 space-y-4 sm:space-y-5">
         {/* Contextual Status Strip (Offline / App Update / Install) */}
         {(!isOnline ||
           updateAvailable ||
@@ -232,7 +232,7 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Mobile Bottom 3-Tab Bar */}
       <nav
         aria-label="Navigasi seluler"
-        className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-30 pb-safe border-t border-zinc-200 dark:border-zinc-800/80 bg-white/95 dark:bg-zinc-900/95"
+        className="mobile-bottom-nav md:hidden fixed bottom-0 left-0 right-0 z-30 pb-safe border-t border-zinc-200 dark:border-zinc-800/80 bg-white dark:bg-zinc-900 shadow-[0_-2px_10px_rgba(24,34,26,0.05)] dark:shadow-none"
       >
         <div className="h-16 grid grid-cols-3 items-center">
           {PRIMARY_TABS.map((tab) => {

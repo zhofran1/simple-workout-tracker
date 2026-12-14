@@ -786,8 +786,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <Panel className="order-2 p-3.5 sm:p-4">
+    <div className="flex flex-col gap-4 sm:gap-6">
+      <Panel className="order-2 p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -815,22 +815,22 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           </Button>
         </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <div className="rounded-lg bg-zinc-50 dark:bg-zinc-900/70 px-2.5 py-2">
-            <p className="text-[10px] leading-tight text-zinc-500 dark:text-zinc-400">Minggu ini</p>
-            <p className="mt-1 text-sm font-semibold font-mono tabular-nums">
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          <div className="min-w-0 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-3">
+            <p className="text-[11px] leading-tight text-zinc-500 dark:text-zinc-400">Minggu ini</p>
+            <p className="mt-1.5 text-base font-semibold font-mono tabular-nums text-emerald-700 dark:text-emerald-300">
               {weekSummary.totalEvaluatedDays > 0 ? `${weekSummary.percentage}%` : '—'}
             </p>
           </div>
-          <div className="rounded-lg bg-zinc-50 dark:bg-zinc-900/70 px-2.5 py-2">
-            <p className="text-[10px] leading-tight text-zinc-500 dark:text-zinc-400">Streak aktif</p>
-            <p className="mt-1 text-sm font-semibold font-mono tabular-nums">
+          <div className="min-w-0 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-3">
+            <p className="text-[11px] leading-tight text-zinc-500 dark:text-zinc-400">Streak aktif</p>
+            <p className="mt-1.5 text-base font-semibold font-mono tabular-nums">
               {streaks.currentStreak} hari
             </p>
           </div>
-          <div className="rounded-lg bg-zinc-50 dark:bg-zinc-900/70 px-2.5 py-2">
-            <p className="text-[10px] leading-tight text-zinc-500 dark:text-zinc-400">Sesi total</p>
-            <p className="mt-1 text-sm font-semibold font-mono tabular-nums">
+          <div className="min-w-0 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 p-3">
+            <p className="text-[11px] leading-tight text-zinc-500 dark:text-zinc-400">Sesi total</p>
+            <p className="mt-1.5 text-base font-semibold font-mono tabular-nums">
               {completedSessions.length}
             </p>
           </div>
@@ -937,7 +937,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
       </Panel>
 
       {/* Activity Calendar + Selected Day Detail */}
-      <div className="order-1 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+      <div className="order-1 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
         <Panel className="lg:col-span-7 p-3.5 sm:p-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 pb-3.5 sm:pb-4 border-b border-zinc-200 dark:border-zinc-800/80">
             <div className="flex items-center justify-between sm:justify-start gap-2">
@@ -1069,7 +1069,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   aria-label={`Tanggal ${formatDateKeyDisplay(key, 'd MMMM yyyy')}${sp?.name ? `, ${sp.name}` : ''}`}
                   title={sp?.name}
                   className={cn(
-                    'min-h-[54px] sm:min-h-[64px] p-1 sm:p-1.5 rounded-lg border flex flex-col items-start justify-between text-left transition-[background-color,border-color,box-shadow,transform] duration-100 hover:-translate-y-px active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
+                    'min-h-[52px] sm:min-h-[64px] p-1 sm:p-1.5 rounded-lg border flex flex-col items-start justify-between text-left transition-[background-color,border-color,box-shadow,transform] duration-100 hover:-translate-y-px active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer',
                     statusColor,
                     !inCurrentMonth && 'opacity-40',
                     isSelected &&
@@ -1378,7 +1378,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
                               {sess.splitNameSnapshot}
                             </p>
-                            <p className="text-xs text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
+                            <p className="mt-1.5 rounded-lg bg-zinc-50 dark:bg-zinc-900/70 px-2.5 py-1.5 text-[11px] text-zinc-500 dark:text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
                               <span>{formatDateKeyDisplay(sess.dateKey, 'EEE, d MMM yyyy')}</span>
                               <span aria-hidden="true">·</span>
                               <span className="inline-flex items-center gap-1 font-mono tabular-nums">

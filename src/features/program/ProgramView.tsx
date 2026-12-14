@@ -182,7 +182,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
       {/* Splits Selector & Create Split */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0 flex flex-wrap items-center gap-2">
@@ -223,7 +223,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
         </Button>
       </div>
 
-      <div className="space-y-5 sm:space-y-6">
+      <div className="space-y-4 sm:space-y-6">
         <Panel className="overflow-hidden">
           {!activeSplit ? (
             <EmptyState
@@ -327,7 +327,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                         {splitExercises.map((ex, index) => (
                           <div
                             key={ex.id}
-                            className="p-4 sm:p-5 space-y-3 transition-colors duration-150 hover:bg-zinc-50/70 dark:hover:bg-white/[0.015]"
+                            className="p-3.5 sm:p-5 space-y-3 transition-colors duration-150 hover:bg-zinc-50/70 dark:hover:bg-white/[0.015]"
                           >
                             <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                               <div className="min-w-0">
@@ -513,7 +513,7 @@ export const ProgramView: React.FC<ProgramViewProps> = ({
                   transition={{ duration: 0.14, ease: 'easeOut' }}
                   className="overflow-hidden"
                 >
-                  <div className="space-y-3">
+                  <div className="space-y-2.5 sm:space-y-3">
                     {([1, 2, 3, 4, 5, 6, 7] as DayOfWeek[]).map((dayNum) => {
                       const rule = weeklyRules.find((r) => r.dayOfWeek === dayNum);
                       const val = rule?.isRestDay
