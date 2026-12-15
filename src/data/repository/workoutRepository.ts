@@ -314,6 +314,54 @@ export const workoutRepository = {
     );
   },
 
+  async resumeWorkoutSession(sessionId: string): Promise<void> {
+    await db.transaction(
+      'rw',
+      [db.workoutSessions, db.workoutSessionExercises, db.dailyExerciseLogs],
+      async () => {
+        const session = await db.workoutSessions.get(sessionId);
+        if (!session) throw new Error('Sesi latihan tidak ditemukan.');
+        if (session.status === 'in_progress') return;
+
+        const activeSession = await db.workoutSessions
+          .where('status')
+          .equals('in_progress')
+          .first();
+        if (activeSession) {
+          throw new Error('Selesaikan atau batalkan sesi yang sedang berlangsung sebelum melanjutkan sesi ini.');
+        }
+
+        const finishedAt = session.completedAt;
+        const resumedAt = new Date();
+        const elapsedSeconds = Math.max(0, Math.round(session.durationSeconds));
+        await db.workoutSessions.update(sessionId, {
+          status: 'in_progress',
+          startedAt: new Date(resumedAt.getTime() - elapsedSeconds * 1000).toISOString(),
+          completedAt: null,
+        });
+
+        if (finishedAt) {
+          const sessionExercises = await db.workoutSessionExercises
+            .where('sessionId')
+            .equals(sessionId)
+            .toArray();
+          for (const sessionExercise of sessionExercises) {
+            const logs = await db.dailyExerciseLogs
+              .where('[dateKey+exerciseId]')
+              .equals([session.dateKey, sessionExercise.exerciseId])
+              .toArray();
+            const resumedSessionLogs = logs
+              .filter((log) => log.completedAt === finishedAt)
+              .map((log) => log.id);
+            if (resumedSessionLogs.length > 0) {
+              await db.dailyExerciseLogs.bulkDelete(resumedSessionLogs);
+            }
+          }
+        }
+      }
+    );
+  },
+
   async updateSessionRating(sessionId: string, rating: number | null): Promise<void> {
     if (rating !== null && (!Number.isInteger(rating) || rating < 1 || rating > 5)) {
       throw new Error('Rating harus antara 1 sampai 5.');

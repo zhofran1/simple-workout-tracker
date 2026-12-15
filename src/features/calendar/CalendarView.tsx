@@ -20,6 +20,7 @@ import {
   Clock,
   Moon,
   Plus,
+  Play,
   RotateCcw,
   Star,
   Timer,
@@ -196,6 +197,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   const [sessionToDelete, setSessionToDelete] = useState<WorkoutSession | null>(null);
   const [disciplineDetailsOpen, setDisciplineDetailsOpen] = useState(false);
   const [trendMetric, setTrendMetric] = useState<DisciplineTrendMetric>('disciplinePercent');
+  const [resumingSessionId, setResumingSessionId] = useState<string | null>(null);
+  const [resumeError, setResumeError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!activeSession) {
@@ -406,6 +409,20 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
     setRestRunning(false);
     setRestRemaining(0);
     setSessionRating(null);
+  };
+
+  const handleResumeSession = async (session: WorkoutSession) => {
+    setResumeError(null);
+    setResumingSessionId(session.id);
+    try {
+      await workoutRepository.resumeWorkoutSession(session.id);
+    } catch (error) {
+      setResumeError(
+        error instanceof Error ? error.message : 'Sesi latihan tidak dapat dilanjutkan.'
+      );
+    } finally {
+      setResumingSessionId(null);
+    }
   };
 
   const navigatePeriod = (dir: -1 | 1) => {
@@ -787,6 +804,14 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
   return (
     <div className="flex flex-col gap-4 sm:gap-6">
+      {resumeError && (
+        <p
+          role="alert"
+          className="rounded-lg border border-rose-500/30 bg-rose-500/5 px-3 py-2 text-xs text-rose-700 dark:text-rose-300"
+        >
+          {resumeError}
+        </p>
+      )}
       <Panel className="order-2 p-4 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -1282,21 +1307,34 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                           {sess.rating ? ` · ★ ${sess.rating}/5` : ''}
                         </p>
                       </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => {
-                          setIsHistoryCollapsed(false);
-                          setExpandedHistoryId(sess.id);
-                          window.setTimeout(() => {
-                            document
-                              .getElementById(`history-sess-${sess.id}`)
-                              ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                          }, 50);
-                        }}
-                      >
-                        Lihat
-                      </Button>
+                      <div className="flex items-center gap-1.5">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            setIsHistoryCollapsed(false);
+                            setExpandedHistoryId(sess.id);
+                            window.setTimeout(() => {
+                              document
+                                .getElementById(`history-sess-${sess.id}`)
+                                ?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                            }, 50);
+                          }}
+                        >
+                          Lihat
+                        </Button>
+                        {!activeSession && (
+                          <Button
+                            variant="primary"
+                            size="sm"
+                            disabled={resumingSessionId !== null}
+                            onClick={() => handleResumeSession(sess)}
+                          >
+                            <Play className="w-3.5 h-3.5" />
+                            {resumingSessionId === sess.id ? 'Membuka...' : 'Lanjutkan'}
+                          </Button>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
